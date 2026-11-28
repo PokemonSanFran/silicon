@@ -6964,3 +6964,82 @@ bool32 IsCurrentBattleAlolaExhibition(void)
 {
     return (FlagGet(FLAG_ALOLA_BATTLE));
 }
+
+// ***********************************************************************
+// Quest: Building an Exhibit
+// ***********************************************************************
+
+void Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_BUILDINGANEXHIBIT);
+}
+
+void BuildingAExhibit_BufferUsulMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_NONE;
+    u32 movePower = GetMovePower(MOVE_NONE), species = SPECIES_NONE, trainer = TRAINER_CHAMPION_USUL;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower <= movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
+
+void BuildingAExhibit_BufferTalaMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_HEAT_WAVE;
+    u32 level = 0;
+    u32 movePower = GetMovePower(move), species = SPECIES_NONE, trainer = TRAINER_TALA;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        if (mon.lvl <= level)
+            continue;
+
+        level = mon.lvl;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+
+            if (GetMoveType(tempMove) != TYPE_FIRE)
+                continue;
+
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower < movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
