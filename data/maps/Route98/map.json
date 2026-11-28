@@ -89,18 +89,20 @@
   ],
   "warp_events": [
     {
+      "warp_id": "WARP_ID_ROUTE_98_TO_GROTTO_A",
       "x": 65,
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_ROUTE98_GROTTO",
-      "dest_warp_id": "0"
+      "dest_warp_id": "WARP_ID_ROUTE_98_TO_GROTTO_A"
     },
     {
+      "warp_id": "WARP_ID_ROUTE_98_TO_GROTTO_B",
       "x": 66,
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_ROUTE98_GROTTO",
-      "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE_98_A"
+      "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE_98_B"
     }
   ],
   "coord_events": [],
