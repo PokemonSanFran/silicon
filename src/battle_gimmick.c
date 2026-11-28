@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "event_data.h" // siliconQuests
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_gimmick.h"
@@ -390,6 +391,28 @@ void CreateIndicatorSprite(enum BattlerId battler)
     gSprites[spriteId].tBattler = battler;
     gSprites[spriteId].tPosX = x;
     gSprites[spriteId].invisible = FALSE;
+}
+
+bool32 HasPlayerUnlockedGimmick(enum Gimmick gimmick)
+{
+    switch (gimmick)
+    {
+        default:
+            return FALSE;
+        case GIMMICK_MEGA:
+            // Start siliconQuests
+            return (VarGet(VAR_LEAVERRA_FOREST_STATE) >= MET_FRANK);
+        case GIMMICK_ULTRA_BURST:
+        case GIMMICK_Z_MOVE:
+            return (ReturnQuestState(QUEST_ALOHAFROMALOLA) > FLAG_GET_INACTIVE);
+            //return CheckBagHasItem(ITEM_Z_POWER_RING, 1);
+        case GIMMICK_DYNAMAX:
+            //return CheckBagHasItem(ITEM_DYNAMAX_BAND, 1);
+        case GIMMICK_TERA:
+            return TRUE;
+            //return CheckBagHasItem(ITEM_TERA_ORB, 1);
+            // End siliconQuests
+    }
 }
 
 #undef tBattler

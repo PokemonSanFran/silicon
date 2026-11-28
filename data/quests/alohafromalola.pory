@@ -1,200 +1,349 @@
-const PLAYER = OBJ_EVENT_ID_PLAYER
-const EMRYS = 1
-const GUARD = 2
-
-const FLAG_HIDE_EMRYS = FLAG_TEMP_3
-const FLAG_HIDE_GUARD = FLAG_TEMP_2
-// gText_Alohafromalola_
-// Quest_Alohafromalola_
-
-script Quest_Alohafromalola_SetGuardPosition_Script{
-    returnqueststate(QUEST_ALOHAFROMALOLA)
-
-        if (var(VAR_RESULT) != QUEST_MENU_SET_ACTIVE && var(VAR_RESULT) != QUEST_MENU_SET_REWARD){
-            setflag(FLAG_HIDE_GUARD)
-        }
-}
-
-script Quest_Alohafromalola_GuardInteract_Script{
-    lock
-        returnqueststate(QUEST_ALOHAFROMALOLA)
-
-        if (var(VAR_RESULT) == QUEST_MENU_SET_ACTIVE){
-            msgbox(format("We are preparing for a private exhibition opening. Please come back another time."),,SPEAKER_GUARD)
-        }else{
-            msgbox(format("There is a private exhibition opening tonight. Please come back another time."),,SPEAKER_GUARD)
-                msgbox(format("Wait, I can perform at the opening but I can't be there?"),,SPEAKER_ALICIA,TAIL_THOUGHT,EMOTE_ANGRY)
-        }
-    closemessage
-        release
-        end
-}
-
-script Quest_Alohafromalola_HideLeader_Script{
-
-        if ((var(VAR_EMRYS_STATE) != BATTLE_1_COMPLETE))
+script AlohaFromAlola_Script_InteractPerlacia
 {
-            setflag(FLAG_HIDE_EMRYS)
-        }
-    return
-}
-
-//talk to emrys, gives you quest
-//come back at night, check your party for 3 alola mons
-//battle can be lost
-//if nighttiem and has 3 alola mons and no other mons, warp to an arena with hella people
-//warp back to lobby, give you set a z crystals
-//
-
-script Quest_Alohafromalola_Interact_Event_Script{
     lock
-        faceplayer
-        returnqueststate(QUEST_ALOHAFROMALOLA)
-
-        if (var(VAR_RESULT) == QUEST_MENU_SET_ACTIVE){
-            goto(Quest_Alohafromalola_CheckTime_Script)
-        }else{
-            goto(Quest_Alohafromalola_StartQuest_Dialogue)
-        }
+    goto_if_quest_not_active(QUEST_ALOHAFROMALOLA,AlohaFromAlola_Dialogue_QuestInactve)
+    faceplayer
+    goto(AlohaFromAlola_Script_GiveMonStartBattle)
 }
 
-script Quest_Alohafromalola_StartQuest_Dialogue{
-        msgbox(format("Oh, this is an absolute mess. Worse than the blunder of Tohjo Falls, I'll say."),,SPEAKER_EMRYS,TAIL_WHISPER,EMOTE_SAD)
-        msgbox(format("Oh, {PLAYER}!"),,SPEAKER_EMRYS,,EMOTE_SHOCK)
-        msgbox(format("Hey Emrys, you seem... stressed?"),,SPEAKER_ALICIA,,EMOTE_CONFUSE)
-        msgbox(format("I'm supposed to have an exhibition battle against one of the Alola Island Kahunas tonight for the opening of our 'Aloha from Alola' exhibit. I just recived a call telling me they're cancelling! People were coming for a real battle demonstration, and I don't have a suitable substiute..."),,SPEAKER_EMRYS,,EMOTE_ANGRY)
-        msgbox(format("Oh! You! You're skilled!"),,SPEAKER_EMRYS,TAIL_SHOUT,EMOTE_SHOCK)
-
-        msgbox(format("Come back tonight, with 3 Pokémon that can be found in Alola. You'll have to do on such short notice!"),,SPEAKER_EMRYS,,EMOTE_HAPPY)
-        closemessage
-        startquest(QUEST_ALOHAFROMALOLA)
-        clearflag(FLAG_HIDE_GUARD)
-        addobject(GUARD)
-        release
-        end
+script AlohaFromAlola_Dialogue_QuestInactve
+{
+    lock
+    setvar(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_LOST_EMRYS_Z_RING)
+    special(SavePlayerParty)
+    msgbox(format("Oh, this is an absolute mess. Worse than the blunder of Tohjo Falls."),,SPEAKER_EMRYS,TAIL_WHISPER,EMOTE_ANGRY)
+    closemessage
+    faceplayer
+    msgbox(format("Oh! {PLAYER}. Pleasure to cross paths again."),,SPEAKER_EMRYS)
+    msgbox(format("You okay Emrys? You seem… stressed."),,SPEAKER_PLAYER)
+    msgbox(format("I’ve been looking to expand our museum beyond the culture of Resido, and show artifacts from around the world. Tonight is the first step towards that."),,SPEAKER_EMRYS)
+    msgbox(format("I'm supposed to have an exhibition battle against one of Alola’s Kahunas tonight for the opening of our 'Aloha from Alola' exhibit."),,SPEAKER_EMRYS)
+    msgbox(format("But they cancelled at the last minute!"),,SPEAKER_EMRYS)
+    msgbox(format("People were coming for a real battle demonstration and I don't have a suitable substitute…"),,SPEAKER_EMRYS)
+    msgbox(format("Oh! You! You’re skilled!"),,SPEAKER_EMRYS,,EMOTE_SHOCK)
+    msgbox(format("Splendid! You’ll perform in the exhibition instead of Olivia!"),,SPEAKER_EMRYS)
+    closemessage
+    startquest(QUEST_ALOHAFROMALOLA)
+    lock
+    msgbox(format("Shouldn’t it be a Trainer from Alola?"),,SPEAKER_PLAYER,,EMOTE_CONFUSE)
+    msgbox(format("No no, it’s quite fine."),,SPEAKER_EMRYS)
+    closemessage
+    cueobjectplayer(LOCALID_PERLACIA_EMRYS)
+    waitmovement(LOCALID_PERLACIA_EMRYS)
+    call(EventScript_InstallZMoves)
+    goto(AlohaFromAlola_Script_GiveMonStartBattle)
 }
 
-script Quest_Alohafromalola_GenerateRandomZCrystal_Script{
-    additem(ITEM_Z_POWER_RING,1)
-        random(18)
-
-        switch(var(VAR_RESULT)){
-            case 0: additem(ITEM_BUGINIUM_Z,1)
-            case 1: additem(ITEM_DARKINIUM_Z,1)
-            case 2: additem(ITEM_DRAGONIUM_Z,1)
-            case 3: additem(ITEM_ELECTRIUM_Z,1)
-            case 4: additem(ITEM_FAIRIUM_Z,1)
-            case 5: additem(ITEM_FIGHTINIUM_Z,1)
-            case 6: additem(ITEM_FIRIUM_Z,1)
-            case 7: additem(ITEM_FLYINIUM_Z,1)
-            case 8: additem(ITEM_GHOSTIUM_Z,1)
-            case 9: additem(ITEM_GRASSIUM_Z,1)
-            case 10: additem(ITEM_GROUNDIUM_Z,1)
-            case 11: additem(ITEM_ICIUM_Z,1)
-            case 12: additem(ITEM_NORMALIUM_Z,1)
-            case 13: additem(ITEM_POISONIUM_Z,1)
-            case 14: additem(ITEM_PSYCHIUM_Z,1)
-            case 15: additem(ITEM_ROCKIUM_Z,1)
-            case 16: additem(ITEM_STEELIUM_Z,1)
-            case 17: additem(ITEM_WATERIUM_Z,1)
-        }
-    return
+script AlohaFromAlola_Script_GiveMonStartBattle
+{
+    msgbox(format("Let’s begin the instruction and demonstration of Z-Moves!"),,SPEAKER_EMRYS)
+    callnative(ZeroPlayerPartyMons)
+    callnative(AlolaFromAlolaGenerateMon)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ALOHA_FROM_ALOLA)
+    msgbox(format("Here, you use my {STR_VAR_1}."),,SPEAKER_EMRYS)
+    closemessage
+    cueobjectplayer(LOCALID_PERLACIA_EMRYS)
+    waitmovement(LOCALID_PERLACIA_EMRYS)
+    trainerbattle_continue_after_lose(TRAINER_EMRYS_ALOHAFROMALOLA_1,format("You learn so quickly!"))
+    callnative(ZeroPlayerPartyMons)
+    special(LoadPlayerParty)
+    goto_if_ge(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_USED_Z_MOVE,AlohaFromAlola_Dialogue_InstructPlayer)
+    msgbox(format("Hmm. That’s not quite right. Come talk to me when you’re ready for another go!"),,SPEAKER_EMRYS)
+    closemessage
+    release
+    end
 }
 
-script Quest_Alohafromalola_CheckTime_Script{
-    gettime
-        if (var(VAR_0x8000) < 21 && (var(VAR_0x8000) > 5)) {
-            msgbox(format("Come back tonight, with 3 Pokémon that can be found in Alola. You'll have to do on such short notice!"))
-                release
-                end
-        }
-    goto(Quest_Alohafromalola_CheckParty_Script)
+script AlohaFromAlola_Dialogue_StateRequirements
+{
+    buffernumberstring(STR_VAR_1,ALOHAFROMALOLA_PARTY_REQUIREMENT)
+    msgbox(format("Your party needs at least {STR_VAR_1} Pokémon from Alola."),,SPEAKER_EMRYS)
+    msgbox(format("If you need a reference, your Pokedex lets you search for Pokemon that are native to Alola. It's part of the promotion for this exhibition! I believe somebody designed a cute icon too..."),,SPEAKER_EMRYS)
+    buffernumberstring(STR_VAR_1,ALOHAFROMALOLA_PARTY_REQUIREMENT)
 }
 
-script Quest_Alohafromalola_CheckParty_Script{
-    specialvar(VAR_RESULT, AlohaFromAlolaCheck)
-
-        if (var(VAR_RESULT) == TRUE){
-            goto(Quest_Alohafromalola_MoveToExhibition_Dialogue)
-        }
-        msgbox(format("Your party needs to be 3 Pokémon, and only those that can be found in Alola. You can look at the exhibit posters around the lobby if you're unsure of what Pokémon are found there."),,SPEAKER_EMRYS)
-        release
-        end
+script AlohaFromAlola_Dialogue_InstructPlayer
+{
+    msgbox(format("Was all of that clear?"),,SPEAKER_EMRYS)
+    msgbox(format("I think so! Z-Crystal, once per battle, same type…?"),,SPEAKER_PLAYER)
+    msgbox(format("You’ll get there with practice. Now, for tonight!"),,SPEAKER_EMRYS)
+    msgbox(format("The exhibition battle is designed to showcase Pokémon from the Alola Region using Z-Moves."),,SPEAKER_EMRYS)
+    call(AlohaFromAlola_Dialogue_StateRequirements)
+    msgbox(format("Once your party has at least {STR_VAR_1} Pokémon from Alola, locate me in the exhibition hall."),,SPEAKER_EMRYS)
+    msgbox(format("Make haste!"),,SPEAKER_EMRYS)
+    closemessage
+    moveobjecttocoords(LOCALID_PERLACIA_EMRYS,28,24,DIR_NORTH)
+    waitmovement(LOCALID_PERLACIA_EMRYS)
+    opendoor(28,23)
+    waitdooranim
+    applymovement(LOCALID_PERLACIA_EMRYS,moves(walk_up))
+    waitmovement(LOCALID_PERLACIA_EMRYS)
+    playse(SE_EXIT)
+    waitse
+    removeobject(LOCALID_PERLACIA_EMRYS)
+    closedoor(28,23)
+    waitdooranim
+    release
+    end
 }
 
-script Quest_Alohafromalola_MoveToExhibition_Dialogue{
-    msgbox(format("Your party looks perfect, and your timing is excellent. Let's get in there!"),,SPEAKER_EMRYS,,EMOTE_HAPPY)
-        setvar(VAR_EMRYS_STATE,EXHIBITION_READY)
-        setflag(FLAG_HIDE_MAP_NAME_POPUP)
-        fadeblackandsetremovewarpfadeflag
-        warpsilent(MAP_PERLACIA_CITY_GYM,255,11,6)
-		waitstate
+script AlohaFromAlola_HidePerlaciaLeader
+{
+    setobjectflagfromlocalid(LOCALID_PERLACIA_EMRYS)
 }
 
-script Quest_Alohafromalola_CreateCrowd_Script{
-    createvobject(OBJ_EVENT_GFX_WOMAN_5,5,11,3,3,DIR_EAST)
-        createvobject(OBJ_EVENT_GFX_WOMAN_5,6,11,4,3,DIR_EAST)
-        createvobject(OBJ_EVENT_GFX_WOMAN_5,7,11,5,3,DIR_EAST)
-        createvobject(OBJ_EVENT_GFX_WOMAN_5,8,11,6,3,DIR_EAST)
-        applymovement(PLAYER,Common_Movement_FaceRight)
-        waitmovement(PLAYER)
-        return
+script AlohaFromAlola_Script_InteractEmrysExhibition
+{
+    lock
+    goto_if_quest_reward(QUEST_ALOHAFROMALOLA,AlohaFromAlola_Dialogue_EmrysHobnob)
+    faceplayer
+    callnative(Script_AlohaFromAlola_GetPartyStatus)
+    goto_if_eq(VAR_RESULT,FALSE,AlohaFromAlola_Dialogue_PartyNotReady)
+    goto(AlohaFromAlola_Dialogue_PartyReady)
+    release
+    end
 }
 
-script Quest_Alohafromalola_SetLeaderPosition_Battle_Script{
-    if (var(VAR_EMRYS_STATE) == EXHIBITION_READY){
-        setobjectmovementtype(EMRYS,MOVEMENT_TYPE_FACE_LEFT)
-            setobjectxy(EMRYS,15,6)
-            setobjectxyperm(EMRYS,15,6)
-            return
-    }
+script AlohaFromAlola_Dialogue_Donor2
+{
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_SHARPRISE_SPIRE_1F)
+    msgbox(format("The last time I was in Resido, the {STR_VAR_1} wasn't even built. Now it's taller than the previous tallest building in Resido by one foot!"),,SPEAKER_MUSEUM_DONOR2)
+    msgbox(format("I've heard some of the locas hate what its done to the skyline... but its one more tower!"),,SPEAKER_MUSEUM_DONOR2)
+    closemessage
+    release
+    end
 }
 
-script Quest_Alohafromalola_StartBattle_Dialogue{
-        call(Quest_Alohafromalola_CreateCrowd_Script)
-        msgbox(format("Thank you all for attending our exhibition! For our finale, {PLAYER} has graceiously offered to battle against the Alolan might of Z-Moves!"),,SPEAKER_EMRYS,TAIL_SHOUT,EMOTE_HAPPY)
-        closemessage
-        applymovement(PLAYER,Common_Movement_WalkRight)
-        applymovement(EMRYS,Common_Movement_WalkLeft)
-        waitmovement(EMRYS)
-        setvar(VAR_EMRYS_STATE,EXHIBITION_COMPLETE)
-		trainerbattle_continue_after_lose(TRAINER_ALOHAFROMALOLA_EMRYS,format("Not even Z-Moves can stop you!"))
-        delay(60)
-        fadeblackandsetremovewarpfadeflag
-        warpsilent(MAP_PERLACIA_CITY_GYM_ENTRANCE,255,9,13)
-		waitstate
+script AlohaFromAlola_Dialogue_Donor3
+{
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_PERLACIA_CITY_GYM_ENTRANCE)
+    msgbox(format("Each member of the museum's board come from a different discipline. We constantly have to advocate for areas to get expansion or research funding, which is why the museum covers so much - arts,biology, history and more."),,SPEAKER_MUSEUM_DONOR3)
+    msgbox(format("We have our disagreements, but I know the board knows deep down that the arts are why the {STR_VAR_1} Museum are the region's cultural touchstone!"),,SPEAKER_MUSEUM_DONOR3)
+    closemessage
+    release
+    end
 }
 
-script Quest_Alohafromalola_SetLeaderPosition_Thanks_Script{
-    if (var(VAR_EMRYS_STATE) == EXHIBITION_COMPLETE){
-        clearflag(FLAG_HIDE_EMRYS)
-        setobjectxy(EMRYS,9,12)
-        setobjectxyperm(EMRYS,9,12)
-        setobjectmovementtype(EMRYS,MOVEMENT_TYPE_FACE_DOWN)
-    }
-    return
+script AlohaFromAlola_Dialogue_PartyReady
+{
+    callnative(PreparePartyForAlolaBattle)
+    msgbox(format("Your party is exquisite!"),,SPEAKER_EMRYS,,EMOTE_LOVE)
+    msgbox(format("You’re right on time - people are starting to get impatient!"),,SPEAKER_EMRYS,,EMOTE_HAPPY)
+    closemessage
+    goto(AlohaFromAlola_Dialogue_BeforeBattle)
 }
 
-script Quest_Alohafromalola_PostBattle_Script{
-        lock
-        clearflag(FLAG_HIDE_MAP_NAME_POPUP)
-        applymovement(PLAYER,Common_Movement_FaceUp)
-        msgbox(format("You were astounding! Thank you so much."),,SPEAKER_EMRYS,,EMOTE_HAPPY)
-        msgbox(format("You won even though we weren't on an even playing field... but you can take this! I can get another one."),,SPEAKER_EMRYS)
-        call(Quest_Alohafromalola_GenerateRandomZCrystal_Script)
-        playfanfare(MUS_OBTAIN_ITEM)
-        msgbox(format("{PLAYER} obtained a Z-Power Ring and a Z-Crystal!"))
-        msgbox(format("And now for some Alolan libations!"),,SPEAKER_EMRYS,,EMOTE_SWEAT)
-        closemessage
-        applymovement(EMRYS, moves(walk_up * 7, step_end))
-        fadescreenswapbuffers(FADE_TO_BLACK)
-        delay(15)
-        removeobject(EMRYS)
-        fadescreenswapbuffers(FADE_FROM_BLACK)
-
-        setvar(VAR_EMRYS_STATE,QUEST_1_COMPLETE)
-        completequest(QUEST_ALOHAFROMALOLA)
-        release
-        end
+script AlohaFromAlola_Dialogue_PartyNotReady
+{
+    msgbox(format("You’re not ready yet?"),,SPEAKER_EMRYS)
+    call(AlohaFromAlola_Dialogue_StateRequirements)
+    msgbox(format("Talk to me once you're ready!"),,SPEAKER_EMRYS)
+    closemessage
+    release
+    end
 }
 
+const LOCALID_PERLACIA_EXHIBITION_CROWD1 = (LOCALID_CAMERA + 1)
+const LOCALID_PERLACIA_EXHIBITION_CROWD2 = (LOCALID_CAMERA + 2)
+const LOCALID_PERLACIA_EXHIBITION_CROWD3 = (LOCALID_CAMERA + 3)
+const LOCALID_PERLACIA_EXHIBITION_CROWD4 = (LOCALID_CAMERA + 4)
+const LOCALID_PERLACIA_EXHIBITION_CROWD5 = (LOCALID_CAMERA + 5)
+const LOCALID_PERLACIA_EXHIBITION_CROWD6 = (LOCALID_CAMERA + 6)
+const LOCALID_PERLACIA_EXHIBITION_CROWD7 = (LOCALID_CAMERA + 7)
+const LOCALID_PERLACIA_EXHIBITION_CROWD8 = (LOCALID_CAMERA + 8)
+const LOCALID_PERLACIA_EXHIBITION_CROWD9 = (LOCALID_CAMERA + 9)
+const LOCALID_PERLACIA_EXHIBITION_CROWD10 = (LOCALID_CAMERA + 10)
+const LOCALID_PERLACIA_EXHIBITION_CROWD11 = (LOCALID_CAMERA + 11)
+const LOCALID_PERLACIA_EXHIBITION_CROWD12 = (LOCALID_CAMERA + 12)
+const LOCALID_PERLACIA_EXHIBITION_CROWD13 = (LOCALID_CAMERA + 13)
+const LOCALID_PERLACIA_EXHIBITION_CROWD14 = (LOCALID_CAMERA + 14)
+const LOCALID_PERLACIA_EXHIBITION_CROWD15 = (LOCALID_CAMERA + 15)
+
+script AlohaFromAlola_Script_CreateCrowd
+{
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD1,2,2,3,DIR_SOUTH)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD2,3,1,3,DIR_SOUTH)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD3,5,2,3,DIR_SOUTH)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD4,7,1,3,DIR_SOUTH)
+
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD5,8,3,3,DIR_WEST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD6,8,4,3,DIR_WEST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD7,9,5,3,DIR_WEST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD8,8,7,3,DIR_WEST)
+
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD9,1,2,3,DIR_EAST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD10,1,4,3,DIR_EAST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD11,0,6,3,DIR_EAST)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD12,1,6,3,DIR_EAST)
+
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD13,3,8,3,DIR_NORTH)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD14,4,7,3,DIR_NORTH)
+    createvobject(OBJ_EVENT_GFX_BOY_2,LOCALID_PERLACIA_EXHIBITION_CROWD15,7,8,3,DIR_NORTH)
+}
+
+script AlohaFromAlola_Script_RemoveCrowd
+{
+    callnative(DestroyVirtualObjects)
+}
+
+script AlohaFromAlola_Dialogue_BeforeBattle
+{
+    moveobjecttocoords(LOCALID_PERLACIA_EXHIBITION_EMRYS,3,3,DIR_NORTH)
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    delay(8)
+    moveobjecttocoords(LOCALID_PERLACIA_EXHIBITION_EMRYS,3,6,DIR_SOUTH)
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    applymovement(LOCALID_PERLACIA_EXHIBITION_EMRYS,moves(face_player))
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    msgbox(format("{PLAYER}, I’d be willing to make it worth your while if you could… tip the scales of battle in my favor. Understood?"),,SPEAKER_EMRYS,TAIL_WHISPER)
+    msgbox(format("You want me to lose?"),,SPEAKER_PLAYER,,EMOTE_CONFUSE)
+    msgbox(format("Oh, {PLAYER}!"),,SPEAKER_EMRYS,TAIL_SHOUT,EMOTE_SHOCK)
+    msgbox(format("I would never demand you sully your reputation. Just a mere…suggestion!"),,SPEAKER_EMRYS)
+    closemessage
+    moveobjecttocoords(LOCALID_PERLACIA_EXHIBITION_EMRYS,4,4,DIR_EAST)
+    delay(16)
+    fadescreen(FADE_TO_BLACK)
+    call(AlohaFromAlola_Script_CreateCrowd)
+    setobjectxy(LOCALID_PLAYER,7,4)
+    TeleportCamera(7,4)
+    turnobject(LOCALID_PLAYER,DIR_WEST)
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    setobjectxy(LOCALID_PERLACIA_EXHIBITION_EMRYS,4,4)
+    setobjectxyperm(LOCALID_PERLACIA_EXHIBITION_EMRYS,4,4)
+    msgbox(format("Several hours later…"))
+    closemessage
+    fadescreen(FADE_FROM_BLACK)
+    bufferspeciesname(STR_VAR_1,SPECIES_NECROZMA)
+    msgbox(format("The modern people of Alola have finally learned to wield {STR_VAR_1}’s light in battle, known as Zenith Power, or to the layperson, Z-Power."),,SPEAKER_EMRYS)
+    msgbox(format("And to help me in this endeavor, {PLAYER} has volunteered to help me demonstrate Zenith Power!"),,SPEAKER_EMRYS)
+    closemessage
+    applymovement(LOCALID_PLAYER,(moves(walk_left)))
+    applymovement(LOCALID_PERLACIA_EXHIBITION_EMRYS,(moves(walk_right)))
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    setvar(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_EXHIBITION_BATTLE_START)
+    trainerbattle_continue_after_lose(TRAINER_EMRYS_ALOHAFROMALOLA_2,format("Quite a demonstration, no?"))
+    goto(AlohaFromAlola_Script_DoBattleCleanup)
+}
+
+script AlohaFromAlola_Script_DoBattleCleanup
+{
+    setvar(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_EXHIBITION_BATTLE_END)
+    questmenu(QUEST_MENU_SET_REWARD,QUEST_ALOHAFROMALOLA)
+    applymovement(LOCALID_PERLACIA_EXHIBITION_EMRYS,moves(walk_down))
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    moveobjecttocoords(LOCALID_PLAYER,7,6,DIR_WEST)
+    msgbox(format("Thank you all for coming out! And thanks again to {PLAYER} for their assistance!"),,SPEAKER_EMRYS)
+    playse(SE_APPLAUSE)
+    closemessage
+    applymovement(LOCALID_PERLACIA_EXHIBITION_EMRYS,moves(walk_up))
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    delay(24)
+    waitmovement(LOCALID_PLAYER)
+    moveobjecttocoords(LOCALID_PERLACIA_EXHIBITION_EMRYS,6,6,DIR_EAST)
+    waitmovement(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    msgbox(format("{PLAYER}!"),,SPEAKER_EMRYS)
+    closemessage
+    specialvar(VAR_RESULT,GetBattleOutcome)
+    call_if_eq(VAR_RESULT,B_OUTCOME_LOST,AlohaFromAlola_Dialogue_Secret)
+    msgbox(format("I need to hobnob with the principal donors of the museum. Come see me in the lobby later."),,SPEAKER_EMRYS)
+    closemessage
+    moveobjecttocoords(LOCALID_PERLACIA_EXHIBITION_EMRYS,4,9,DIR_SOUTH)
+    delay(16)
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    call(AlohaFromAlola_Script_RemoveCrowd)
+    removeobject(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+    fadescreen(FADE_FROM_BLACK)
+    release
+    end
+}
+
+script AlohaFromAlola_Script_HideEmrysExhibition
+{
+    setobjectflagfromlocalid(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+}
+
+script AlohaFromAlola_Dialogue_Secret
+{
+    msgbox(format("I appreciate your willingness to stage a… less favorable outcome. Take this."),,SPEAKER_EMRYS,TAIL_WHISPER)
+    closemessage
+    cueobjectplayer(LOCALID_PERLACIA_EXHIBITION_EMRYS)
+	showmoneybox(0,0)
+    delay(16)
+	playse(SE_SHOP)
+	addmoney(MONEY_QUEST_ALOHA_FROM_ALOLA_REWARD,TRUE)
+	waitse
+	waitbuttonpress
+	hidemoneybox
+    msgbox(format("I assume that will also pay for your discretion in this matter."),,SPEAKER_EMRYS,TAIL_WHISPER)
+}
+
+script AlohaFromAlola_Dialogue_EmrysHobnob
+{
+    lock
+    moveobjecttocoords(LOCALID_PLAYER,12,13,DIR_NORTH)
+    msgbox(format("Given the advances of high temporal proximity in synthetic Mega Stones, I've seen voracious appetites develop around novel employments of Infinity Energy..."),,SPEAKER_EMRYS)
+    msgbox(format("I heard some rumors about creating Galarian armor made from Infinity Energy!"),,SPEAKER_MUSEUM_DONOR1)
+    msgbox(format("Ah, but mere scuttlebutt cannot be given acceditation!"),,SPEAKER_EMRYS)
+    closemessage
+    applymovement(LOCALID_PERLACIA_LOBBY_EMRYS,moves(face_player))
+    waitmovement(LOCALID_PERLACIA_LOBBY_EMRYS)
+    goto(AlohaFromAlola_Script_Reward)
+}
+
+script AlohaFromAlola_Script_HideEmrysMuseumLobby
+{
+    setobjectflagfromlocalid(LOCALID_PERLACIA_LOBBY_EMRYS)
+}
+
+script AlohaFromAlola_Script_Reward
+{
+    lock
+    checkitemspace(ITEM_QUEST_ALOHA_FROM_ALOLA_REWARD,1)
+    goto_if_eq(VAR_RESULT,TRUE,AlohaFromAlola_Script_GiveReward)
+    faceplayer
+    msgbox(format("{PLAYER}! I have something quite fascinating for you. Make room in your bag and come talk to me!"),,SPEAKER_EMRYS)
+    closemessage
+    release
+    end
+}
+
+script AlohaFromAlola_Script_GiveReward
+{
+    msgbox(format("{PLAYER}! Thank you again for your help with the exhibition."),,SPEAKER_EMRYS)
+    moveobjecttocoords(LOCALID_PERLACIA_LOBBY_DONOR,9,2,DIR_NORTH)
+    msgbox(format("It was quite successful, and I’m thrilled that the people of Resido are learning more about the cultures of the world through my efforts."),,SPEAKER_EMRYS)
+    msgbox(format("Do you recall my portion of the lecture regarding species specific Zenith…?"),,SPEAKER_EMRYS)
+    msgbox(format("Which hour was that during…? It was so long…"),,SPEAKER_PLAYER,TAIL_THOUGHT,EMOTE_CONFUSE)
+    msgbox(format("No? It’s fine, it was quite dense."),,SPEAKER_EMRYS)
+    msgbox(format("Some Pokémon have special Z-Crystals that only work on them, and give them a very special move. Most of the Pokémon that receive this opportunity aren’t found in Resido, with one exception!"),,SPEAKER_EMRYS)
+    closemessage
+    removeobject(LOCALID_PERLACIA_LOBBY_DONOR)
+    cueobjectplayer(LOCALID_PERLACIA_LOBBY_EMRYS)
+    giveitem(ITEM_QUEST_ALOHA_FROM_ALOLA_REWARD,1)
+    bufferspeciesname(STR_VAR_1,SPECIES_PRIMARINA)
+    bufferitemname(STR_VAR_2,ITEM_QUEST_ALOHA_FROM_ALOLA_REWARD)
+    buffermovename(STR_VAR_3,MOVE_SPARKLING_ARIA)
+    msgbox(format("Give the {STR_VAR_2} to a {STR_VAR_1} knows the move {STR_VAR_3}."),,SPEAKER_EMRYS)
+
+    buffermovename(STR_VAR_3,MOVE_OCEANIC_OPERETTA)
+    msgbox(format("If you activate your Zenith Power during battle, you'll unleash the fearsome {STR_VAR_3}!"),,SPEAKER_EMRYS)
+    msgbox(format("I hope it proves useful."),,SPEAKER_EMRYS)
+    msgbox(format("Presto sells more Z-Crystals too, but I hear those with a discerning eye might find them around the region too!"),,SPEAKER_EMRYS)
+    msgbox(format("Now, I have other exhibits to work on. I’m sure our paths will cross again. Farewell!"),,SPEAKER_EMRYS)
+    closemessage
+    callnative(AlolaFromAlola_ShowAllOverworldZCrystals)
+    moveobjecttocoords(LOCALID_PERLACIA_LOBBY_EMRYS,9,16,DIR_SOUTH)
+    completequest(QUEST_ALOHAFROMALOLA)
+    fadescreen(FADE_TO_BLACK)
+    playse(SE_EXIT)
+    removeobject(LOCALID_PERLACIA_LOBBY_EMRYS)
+    waitse
+    fadescreen(FADE_FROM_BLACK)
+    release
+    end
+}

@@ -981,12 +981,10 @@ static bool32 ShopInventory_IsPlayerWithinARoute(void)
         || (mapNum == MAP_NUM(MAP_ROUTE4) && mapGroup == MAP_GROUP(MAP_ROUTE4))
         || (mapNum == MAP_NUM(MAP_ROUTE10) && mapGroup == MAP_GROUP(MAP_ROUTE10))
         || (mapNum == MAP_NUM(MAP_ROUTE8) && mapGroup == MAP_GROUP(MAP_ROUTE8))
-        || (mapNum == MAP_NUM(MAP_PSFROUTE7E17FDD1) && mapGroup == MAP_GROUP(MAP_PSFROUTE7E17FDD1))
         || (mapNum == MAP_NUM(MAP_ROUTE14) && mapGroup == MAP_GROUP(MAP_ROUTE14))
         || (mapNum == MAP_NUM(MAP_ROUTE5) && mapGroup == MAP_GROUP(MAP_ROUTE5))
         || (mapNum == MAP_NUM(MAP_ROUTE6) && mapGroup == MAP_GROUP(MAP_ROUTE6))
         || (mapNum == MAP_NUM(MAP_ROUTE3) && mapGroup == MAP_GROUP(MAP_ROUTE3))
-        || (mapNum == MAP_NUM(MAP_PSFROUTE9F45DA86) && mapGroup == MAP_GROUP(MAP_PSFROUTE9F45DA86))
         || (mapNum == MAP_NUM(MAP_ROUTE1) && mapGroup == MAP_GROUP(MAP_ROUTE1))
         || (mapNum == MAP_NUM(MAP_ROUTE2) && mapGroup == MAP_GROUP(MAP_ROUTE2))
         || (mapNum == MAP_NUM(MAP_SECRET_PATH) && mapGroup == MAP_GROUP(MAP_SECRET_PATH))
@@ -1168,9 +1166,7 @@ u32 ShopInventory_ProcessCategoryCounts(u8 *categoryCounts)
 
 bool32 ShopPurchase_IsCategoryOneTimePurchase(enum ShopMenuCategories category)
 {
-    return (category == SHOP_CATEGORY_TMS
-            || category == SHOP_CATEGORY_MEGA_STONES
-            || category == SHOP_CATEGORY_Z_CRYSTALS);
+    return (category == SHOP_CATEGORY_TMS);
 }
 
 bool32 ShopPurchase_IsItemOneTimePurchase(u32 itemId)

@@ -11,7 +11,6 @@ mapscripts PetarosaBorough_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call_if_lt(VAR_FORT_YOBU_STATE,MET_KEIYING_OUTSIDE_GYM,FriendsForDinner_BlockMansionAccess_Script)
         call_if_set(FLAG_TIMELINE_TRUE,FriendsForDinner_BlockMansionAccess_Script)
-        call(Quest_BuildingScope_MoveEmployee_Script)
         call(Quest_Breaktheinternet_WarehouseGuard_Script)
     }
 }

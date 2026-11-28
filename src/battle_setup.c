@@ -1319,7 +1319,11 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 #if FREE_MATCH_CALL == FALSE
     if (battleParams->params.isRematch)
     {
-        battleParams->params.opponentA = GetRematchTrainerId(battleParams->params.opponentA);
+        // Start rematch_action
+        //battleParams->params.opponentA = GetRematchTrainerId(battleParams->params.opponentA);
+        if (battleParams->params.opponentA == TRAINER_NONE)
+            battleParams->params.opponentA = GetRematchTrainerId(battleParams->params.opponentA);
+        // End rematch_action
     }
 #endif //FREE_MATCH_CALL
 
@@ -1642,8 +1646,13 @@ void HandleBattleVariantEndParty(void)
     ResetTemporaryLittleCupVar();
 
     //if (B_FLAG_SKY_BATTLE == 0 || !FlagGet(B_FLAG_SKY_BATTLE))
-    if (!FlagGet(B_FLAG_SKY_BATTLE) && !(IsCurrentBattleLittleCup()))
+    if (!FlagGet(B_FLAG_SKY_BATTLE) && !(IsCurrentBattleLittleCup()) && !(IsCurrentBattleAlolaExhibition()))
         return;
+
+    if (IsCurrentBattleAlolaExhibition())
+    {
+        SaveChangesToPlayerParty();
+    }
 
     if (FlagGet(B_FLAG_SKY_BATTLE))
     { // flyEncounters
@@ -1658,6 +1667,7 @@ void HandleBattleVariantEndParty(void)
     // End littlecup
     LoadPlayerParty();
     FlagClear(B_FLAG_SKY_BATTLE);
+    FlagClear(FLAG_ALOLA_BATTLE);
 }
 
 static void CB2_EndTrainerBattle(void)
@@ -2271,6 +2281,9 @@ bool8 ShouldTryRematchBattle(void)
 
 bool8 ShouldTryRematchBattleForTrainerId(u16 trainerId)
 {
+    // Start rematch_action
+    return (IsFirstTrainerIdReadyForRematch(gRematchTable, trainerId));
+    // End rematch_action
     if (IsFirstTrainerIdReadyForRematch(gRematchTable, trainerId))
         return TRUE;
 

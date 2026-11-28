@@ -45,6 +45,7 @@
       "flag": "FLAG_TEMP_1"
     },
     {
+      "local_id": "LOCALID_BERRY_TREE_ROUTE_98_1",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 38,
       "y": 48,
@@ -58,6 +59,7 @@
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_BERRY_TREE_ROUTE_98_2",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 39,
       "y": 48,
@@ -98,7 +100,7 @@
       "y": 18,
       "elevation": 0,
       "dest_map": "MAP_ROUTE98_GROTTO",
-      "dest_warp_id": "0"
+      "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE_98_A"
     }
   ],
   "coord_events": [],

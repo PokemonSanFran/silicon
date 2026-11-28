@@ -3095,6 +3095,48 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_GIRL,
     },
+    [SPEAKER_BAIYA_ROOMMATE_1] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate1"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
+    [SPEAKER_BAIYA_ROOMMATE_2] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate2"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = FEMALE,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
+    [SPEAKER_BAIYA_ROOMMATE_3] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate3"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
+    [SPEAKER_BAIYA_ROOMMATE_4] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate4"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = FEMALE,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
+    [SPEAKER_BAIYA_ROOMMATE_5] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate5"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
+    [SPEAKER_BAIYA_ROOMMATE_6] =
+    {
+        .name = COMPOUND_STRING("Baiyahousemate6"),
+        .title = COMPOUND_STRING("Baiya's Housemate"),
+        .gender = NON_BINARY,
+        .speakerIcon = SPEAKER_ICON_ROCKET_GRUNT_F,
+    },
     [SPEAKER_KEIYINGGARDENER] =
     {
         .name = COMPOUND_STRING("Keiyinggardener"),
@@ -3132,7 +3174,7 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
     },
     [SPEAKER_KEIYINGMAIDCOOK] =
     {
-        .name = COMPOUND_STRING("Keiyingcook"),
+        .name = COMPOUND_STRING("Keiyingcook0"),
         .title = COMPOUND_STRING("Cook"),
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_POLICEMAN,
@@ -3160,9 +3202,30 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
     },
     [SPEAKER_KEIYINGMAID2] =
     {
-        .name = COMPOUND_STRING("Keiyingmaid"),
+        .name = COMPOUND_STRING("Keiyingmaid2"),
         .title = COMPOUND_STRING("House Staff"),
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_WOMAN,
+    },
+    [SPEAKER_MUSEUM_DONOR1] =
+    {
+        .name = COMPOUND_STRING("Museumdonor1"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_JANINE,
+    },
+    [SPEAKER_MUSEUM_DONOR2] =
+    {
+        .name = COMPOUND_STRING("Museumdonor2"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_JUGGLER,
+    },
+    [SPEAKER_MUSEUM_DONOR3] =
+    {
+        .name = COMPOUND_STRING("Museumdonor3"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_EUSINE,
     },
 };

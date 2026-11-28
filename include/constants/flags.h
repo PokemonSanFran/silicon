@@ -130,7 +130,7 @@
 //#define FLAG_ADVENTURE_STARTED                                     0x43 // RECEIVED                                                     Pokédex.
 #define FLAG_HIDE_FACILITY_OPPONENT                                  0x44
 #define FLAG_IS_RESIDO_CHAMPION                                      0x45
-#define FLAG_LOCKEDOUT_PLAYED                                        0x46
+#define FLAG_LOCKEDOUT_PLAYER                                        0x46
 #define FLAG_PLAYED_CATCH_TUTORIAL                                   0x47
 #define FLAG_PLAYER_HAS_SEEN_SHINY                                   0x48
 #define FLAG_QUEST_PERSUASIVE_PASSENGER_PLAYER_KIDNAPPED             0x49
@@ -168,8 +168,8 @@
 #define FLAG_FIRST_STEP_OUTSIDE                                      0x57
 #define FLAG_PLAYER_USING_TAXI                                       0x58
 #define FLAG_QUEST_WALLACEARMY_WALLACEARMYSTANF_READY                0x59
-#define FLAG_SILICON_UNUSED_0x5A                                     0x5A
-#define FLAG_SILICON_UNUSED_0x5B                                     0x5B
+#define FLAG_ITEM_HODOU_CITY_TUNNELS_TREASURE                        0x5A
+#define FLAG_ALOLA_BATTLE                                            0x5B
 #define FLAG_SILICON_UNUSED_0x5C                                     0x5C
 #define FLAG_SILICON_UNUSED_0x5D                                     0x5D
 #define FLAG_SILICON_UNUSED_0x5E                                     0x5E
@@ -1353,22 +1353,22 @@
 #define FLAG_ITEM_ROUTE_133_BIG_PEARL                                0x28E
 #define FLAG_ITEM_ROUTE_133_STAR_PIECE                               0x28F
 
-#define FLAG_SILICON_UNUSED_0x280                                    0x280
-#define FLAG_SILICON_UNUSED_0x281                                    0x281
-#define FLAG_SILICON_UNUSED_0x282                                    0x282
-#define FLAG_SILICON_UNUSED_0x283                                    0x283
-#define FLAG_SILICON_UNUSED_0x284                                    0x284
-#define FLAG_SILICON_UNUSED_0x285                                    0x285
-#define FLAG_SILICON_UNUSED_0x286                                    0x286
-#define FLAG_SILICON_UNUSED_0x287                                    0x287
-#define FLAG_SILICON_UNUSED_0x288                                    0x288
-#define FLAG_SILICON_UNUSED_0x289                                    0x289
-#define FLAG_SILICON_UNUSED_0x28A                                    0x28A
-#define FLAG_SILICON_UNUSED_0x28B                                    0x28B
-#define FLAG_SILICON_UNUSED_0x28C                                    0x28C
-#define FLAG_SILICON_UNUSED_0x28D                                    0x28D
-#define FLAG_SILICON_UNUSED_0x28E                                    0x28E
-#define FLAG_SILICON_UNUSED_0x28F                                    0x28F
+#define FLAG_ITEM_NORMALIUM_Z                                        0x280
+#define FLAG_ITEM_FIRIUM_Z                                           0x281
+#define FLAG_ITEM_WATERIUM_Z                                         0x282
+#define FLAG_ITEM_ELECTRIUM_Z                                        0x283
+#define FLAG_ITEM_GRASSIUM_Z                                         0x284
+#define FLAG_ITEM_ICIUM_Z                                            0x285
+#define FLAG_ITEM_FIGHTINIUM_Z                                       0x286
+#define FLAG_ITEM_POISONIUM_Z                                        0x287
+#define FLAG_ITEM_GROUNDIUM_Z                                        0x288
+#define FLAG_ITEM_FLYINIUM_Z                                         0x289
+#define FLAG_ITEM_PSYCHIUM_Z                                         0x28A
+#define FLAG_ITEM_BUGINIUM_Z                                         0x28B
+#define FLAG_ITEM_ROCKIUM_Z                                          0x28C
+#define FLAG_ITEM_GHOSTIUM_Z                                         0x28D
+#define FLAG_ITEM_DRAGONIUM_Z                                        0x28E
+#define FLAG_ITEM_DARKINIUM_Z                                        0x28F
 
 #define FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE                          0x290
 #define FLAG_ITEM_PETALBURG_CITY_ETHER                               0x291
@@ -1387,8 +1387,8 @@
 #define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                             0x29E
 #define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                        0x29F
 
-#define FLAG_SILICON_UNUSED_0x290                                    0x290
-#define FLAG_SILICON_UNUSED_0x291                                    0x291
+#define FLAG_ITEM_STEELIUM_Z                                         0x290
+#define FLAG_ITEM_FAIRIUM_Z                                          0x291
 #define FLAG_SILICON_UNUSED_0x292                                    0x292
 #define FLAG_SILICON_UNUSED_0x293                                    0x293
 #define FLAG_SILICON_UNUSED_0x294                                    0x294
@@ -2570,7 +2570,7 @@
 #define FLAG_VISITED_OROLAND                                         (SYSTEM_FLAGS + 0x48)
 #define FLAG_VISITED_OROLAND_COLISEUM                                (SYSTEM_FLAGS + 0x49)
 #define FLAG_VISITED_OROLANDFERRY                                    (SYSTEM_FLAGS + 0x4A)
-#define FLAG_VISITED_PALACEFINEARTS                                  (SYSTEM_FLAGS + 0x4B)
+#define FLAG_VISITED_SYSTEM_FLAGS_0x4B                               (SYSTEM_FLAGS + 0x4B)
 #define FLAG_VISITED_PARC                                            (SYSTEM_FLAGS + 0x4C)
 #define FLAG_VISITED_PERLACIA_CITY                                   (SYSTEM_FLAGS + 0x4D)
 #define FLAG_VISITED_PETAROSA_BOROUGH                                (SYSTEM_FLAGS + 0x4E)

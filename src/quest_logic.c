@@ -579,34 +579,10 @@ void Script_Quest_Rockcollector_CountNumberOfStonesToAsk(void)
 }
 
 // ***********************************************************************
-// Quest: Hidden Grotto Mapping
-// ***********************************************************************
-
-u16 Quest_Hiddengrottomapping_CountCompletedSubquests(void){
-    return Quest_Generic_CountAndBufferRemainingSubquests(QUEST_HIDDENGROTTOMAPPING);
-}
-
-bool8 Quest_Hiddengrottomapping_CheckForJournalPage(void){
-    u16 currentJournalPage;
-    bool8 hasJournalPages = FALSE;
-    u8 i;
-
-    for (i = 0; i < QUEST_HIDDENGROTTOMAPPING_SUB_COUNT; i++){
-        currentJournalPage = ITEM_PANNEN_JOURNAL_PAGE_1 + i;
-
-        if (CheckBagHasItem(currentJournalPage,1)){
-            RemoveBagItem(currentJournalPage,1);
-            QuestMenu_GetSetSubquestState(QUEST_HIDDENGROTTOMAPPING,FLAG_SET_COMPLETED,i);
-            hasJournalPages = TRUE;
-        }
-    }
-    return hasJournalPages;
-}
-
-// ***********************************************************************
 // Quest: Ultra Wormhole Research
 // ***********************************************************************
 
+/*
 #define BEAST  0
 #define TOTEM  1
 #define NUM_TOTEM_MON (QUEST_ULTRAWORMHOLERESEARCH_SUB_COUNT)
@@ -624,6 +600,7 @@ static const u32 TOTEM_POKEMON_LIST[NUM_TOTEM_MON][9]=
     {MAP_ROUTE9, TOTEM_POKEMON_8, ITEM_LEFTOVERS, 1, 4, 6, 2, 3, (FLAG_QUEST_ULTRAWORMHOLE_FIRST_TOTEM + 9)},
     {MAP_ROUTE9, TOTEM_POKEMON_9, ITEM_LEFTOVERS, 1, 4, 6, 2, 3, (FLAG_QUEST_ULTRAWORMHOLE_FIRST_TOTEM + 9)},
 };
+
 
 static const u32 ULTRA_BEAST_LIST[QUEST_ULTRAWORMHOLERESEARCH_SUB_COUNT][9]=
 {
@@ -779,6 +756,7 @@ void Quest_Ultrawormholeresearch_SetSubquestForUltraBeast(void){
 u16 Quest_Ultrawormholeresearch_CountRemainingSubquests(void){
     return Quest_Generic_CountAndBufferRemainingSubquests(QUEST_ULTRAWORMHOLERESEARCH);
 }
+*/
 
 // ***********************************************************************
 // Quest: Taxicabturnaround
@@ -1565,56 +1543,6 @@ void Quest_Persuasivepassenger_TakeNeededItems(void){
         RemoveBagItem(ITEM_WATMEL_BERRY,1);
         RemoveBagItem(ITEM_LEMONADE,2);
     }
-}
-
-// ***********************************************************************
-// Quest: Skill Library
-// ***********************************************************************
-
-u32 Quest_Skilllibrary_CountObtainedTechnicalMachines(void)
-{
-    u32 count = 0, machineIndex = 0;
-    u32 machineRange = (ITEM_TM001 + NUM_TECHNICAL_MACHINES);
-
-    for (machineIndex = ITEM_TM001; machineIndex < machineRange; machineIndex++)
-        if (CheckBagHasItem(machineIndex,1))
-            count++;
-
-    return count;
-}
-
-void Quest_Skilllibrary_StoreAndCompare(void)
-{
-    u32 numMachines = Quest_Skilllibrary_CountObtainedTechnicalMachines();
-    u32 previousNumMachines = VarGet(VAR_QUEST_SKILLLIBRARY_TM_COUNT);
-    u32 diff = (numMachines - previousNumMachines);
-    u32 remainingMachines = (NUM_TECHNICAL_MACHINES - numMachines);
-    bool32 hasMoreMachines = (diff > 0);
-
-    gSpecialVar_Result = hasMoreMachines;
-    ConvertIntToDecimalStringN(gStringVar1, numMachines, STR_CONV_MODE_LEFT_ALIGN, 3);
-
-    if (!hasMoreMachines)
-        return;
-
-    VarSet(VAR_QUEST_SKILLLIBRARY_TM_COUNT,numMachines);
-    ConvertIntToDecimalStringN(gStringVar2, diff, STR_CONV_MODE_LEFT_ALIGN, 3);
-    ConvertIntToDecimalStringN(gStringVar3, remainingMachines, STR_CONV_MODE_LEFT_ALIGN, 3);
-}
-
-u32 Quest_Skilllibrary_GetPercentage(void)
-{
-    return (Quest_Skilllibrary_CountObtainedTechnicalMachines() / NUM_TECHNICAL_MACHINES) * 100;
-}
-
-void Quest_Skilllibrary_Debug(void)
-{
-    u32 machineIndex = 0;
-    u32 machineRange = (ITEM_TM001 + NUM_TECHNICAL_MACHINES);
-
-    for (machineIndex = ITEM_TM001; machineIndex < machineRange; machineIndex++)
-        if (!CheckBagHasItem(machineIndex,1))
-            AddBagItem(machineIndex,1);
 }
 
 // ***********************************************************************
@@ -6375,6 +6303,12 @@ void Script_ShouldUpdateMusicForRave(void)
 
 void UpdateMusicForRave(void)
 {
+    if (GetCurrentMap() == MAP_HALAI_ISLAND_BAIYA2F && IsHalaiIslandUnderCrisis() == FALSE)
+    {
+        SetMediumLowPassFilter();
+        return;
+    }
+
     if (GetCurrentMap() != MAP_CURENO_PORT)
         return;
 
@@ -6830,4 +6764,203 @@ void DebugQuest_WallaceArmy(u8 state)
             QuestMenu_ScriptSetComplete(QUEST_WALLACEARMY);
             break;
     }
+}
+
+// ***********************************************************************
+// Quest: Alola from Alola
+// ***********************************************************************
+
+void DebugQuest_AlohaFromAlola_GiveMon(void)
+{
+    struct PokemonTemplate monTemplate =
+    {
+        .level = 50,
+        .nature = NATURE_RANDOM,
+        .abilityNum = NUM_ABILITY_PERSONALITY,
+        .gender = MON_GENDER_RANDOM,
+        .isShiny = SHINY_MODE_RANDOM,
+        .moves= {MOVE_CELEBRATE,MOVE_NONE,MOVE_NONE,MOVE_NONE},
+        .evs = {85,85,85,85,85,85},
+        .ivs = {0,0,0,0,0,0},
+        .origin = GIFTMON_ORIGIN,
+    };
+
+    for (u32 monIndex = 0; monIndex < ALOHAFROMALOLA_PARTY_REQUIREMENT; monIndex++)
+    {
+        u32 species = SPECIES_MEWTWO;
+        while (IsSpeciesFromAlola(species) == FALSE)
+            species = Random() % RESIDO_DEX_COUNT;
+
+        monTemplate.species = species;
+        ScriptGiveMonParameterized(B_SIDE_PLAYER,PARTY_SIZE,&monTemplate);
+    }
+}
+
+void AlolaFromAlola_ChangeAllOverworldZCrystals(bool32 shouldHide)
+{
+    for (u32 crystalIndex = 0; crystalIndex < NUMBER_OF_MON_TYPES; crystalIndex++)
+    {
+        u32 flag = gTypesInfo[crystalIndex].zCrystalItemFlag;
+
+        if (flag == 0)
+            continue;
+
+        if (shouldHide)
+            FlagSet(flag);
+        else
+            FlagClear(flag);
+    }
+}
+
+void AlolaFromAlola_HideAllOverworldZCrystals(void)
+{
+    AlolaFromAlola_ChangeAllOverworldZCrystals(TRUE);
+}
+
+void AlolaFromAlola_ShowAllOverworldZCrystals(void)
+{
+    AlolaFromAlola_ChangeAllOverworldZCrystals(FALSE);
+}
+
+
+void DebugQuest_AlohaFromAlola(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_ALOHAFROMALOLA_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_YoungPadawan(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_STARTED:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_LOST_EMRYS_Z_RING);
+            SetTrainerDiscovered(TRAINER_EMRYS_ALOHAFROMALOLA_1);
+            QuestMenu_ScriptSetActive(QUEST_ALOHAFROMALOLA);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_NOT_READY:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_USED_Z_MOVE);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_HAS_MONS:
+            DebugQuest_AlohaFromAlola_GiveMon();
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_REWARD:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_EXHIBITION_BATTLE_END);
+            SetTrainerDiscovered(TRAINER_EMRYS_ALOHAFROMALOLA_2);
+            AddMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_ALOHA_FROM_ALOLA_REWARD);
+            QuestMenu_ScriptSetReward(QUEST_ALOHAFROMALOLA);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_COMPLETE:
+            AlolaFromAlola_ShowAllOverworldZCrystals();
+            AddBagItem(ITEM_QUEST_ALOHA_FROM_ALOLA_REWARD,1);
+            QuestMenu_ScriptSetComplete(QUEST_ALOHAFROMALOLA);
+            break;
+    }
+}
+bool8 AlohaFromAlola_GetPartyStatus(void)
+{
+    u32 partyCount = gPartiesCount[B_TRAINER_PLAYER];
+    u32 alolaCount = 0;
+
+    for (u32 partySlot = 0; partySlot < partyCount; partySlot++)
+    {
+        struct Pokemon *pokemon = &gParties[B_TRAINER_PLAYER][partySlot];
+
+        if (!GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES))
+            continue;
+
+        if (GetMonData(pokemon, MON_DATA_IS_EGG))
+            continue;
+
+        enum Species species = (GetMonData(pokemon,MON_DATA_SPECIES));
+
+        if (IsSpeciesFromAlola(species) == FALSE)
+            continue;
+
+        alolaCount++;
+    }
+
+    return (alolaCount >= ALOHAFROMALOLA_PARTY_REQUIREMENT);
+}
+
+void Script_AlohaFromAlola_GetPartyStatus(void)
+{
+    gSpecialVar_Result = AlohaFromAlola_GetPartyStatus();
+}
+
+void AlolaFromAlolaGenerateMon(void)
+{
+    enum Species species = SPECIES_QUEST_ALOHA_FROM_ALOLA;
+    u32 level = LEVEL_QUEST_ALOHA_FROM_ALOLA;
+    u32 power = 0;
+    enum Move generatedMove = MOVE_NONE;
+
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].level > level)
+            break;
+
+        enum Move move = learnset[i].move;
+        u32 tempPower = GetMovePower(move);
+
+        if (tempPower <= power)
+            continue;
+
+        generatedMove = move;
+        power = tempPower;
+    }
+
+    const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
+    for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
+    {
+        enum Move move = teachableLearnset[i];
+        u32 tempPower = GetMovePower(move);
+
+        if (tempPower <= power)
+            continue;
+
+        generatedMove = move;
+        power = tempPower;
+    }
+
+    enum Item generatedItem = gTypesInfo[GetMoveType(generatedMove)].zCrystal;
+
+    struct PokemonTemplate monTemplate =
+    {
+        .species = SPECIES_QUEST_ALOHA_FROM_ALOLA,
+        .level = level,
+        .heldItem = generatedItem,
+        .ball = BALL_TIMER,
+        .nature = NATURE_RANDOM,
+        .abilityNum = NUM_ABILITY_PERSONALITY,
+        .gender = MON_GENDER_RANDOM,
+        .isShiny = SHINY_MODE_RANDOM,
+        .moves= {generatedMove,MOVE_NONE,MOVE_NONE,MOVE_NONE},
+        .evs = {6,252,0,252,0,0},
+        .ivs = {31,31,31,31,31,31},
+        .origin = GIFTMON_ORIGIN,
+    };
+
+    ScriptGiveMonParameterized(B_SIDE_PLAYER,PARTY_SIZE,&monTemplate);
+}
+
+void TryIncrementAlohaFromAlolaQuestState(enum BattlerId battler)
+{
+    if (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) != battler)
+        return;
+
+    if (IsQuestActiveState(QUEST_ALOHAFROMALOLA) == FALSE)
+        return;
+
+    if (TRAINER_BATTLE_PARAM.opponentA != TRAINER_EMRYS_ALOHAFROMALOLA_1 && TRAINER_BATTLE_PARAM.opponentB != TRAINER_EMRYS_ALOHAFROMALOLA_1)
+        return;
+
+    if (VarGet(VAR_EMRYS_STATE) >= EMRYS_QUEST_PROGRESS_USED_Z_MOVE)
+        return;
+
+    VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_USED_Z_MOVE);
+}
+
+bool32 IsCurrentBattleAlolaExhibition(void)
+{
+    return (FlagGet(FLAG_ALOLA_BATTLE));
 }

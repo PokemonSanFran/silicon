@@ -1847,14 +1847,14 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
                 .name = COMPOUND_STRING("Complete Improv Battling"),
                 .setupFunc = DebugQuest_RestoreZenzuIslandGym,
                 side_quest_map(MAP_QUEST_RESTOREZENZUISLAND_3),
-                .warpId = WARP_ID_THEATER_TO_PETAROSA_LEFT,
+                .warpId = WARP_ID_THEATER_TO_PETAROSA_BOROUGH_LEFT,
             },
             [STATE_QUEST_RESTOREZENZUISLANDGYM_RECRUIT_FROM_IMPROV_BATTLING] =
             {
                 .name = COMPOUND_STRING("Recruit From Improv Battling"),
                 .setupFunc = DebugQuest_RestoreZenzuIslandGym,
                 side_quest_map(MAP_QUEST_RESTOREZENZUISLAND_3),
-                .warpId = WARP_ID_THEATER_TO_PETAROSA_LEFT,
+                .warpId = WARP_ID_THEATER_TO_PETAROSA_BOROUGH_LEFT,
             },
             [STATE_QUEST_RESTOREZENZUISLANDGYM_BEFORE_MINIARCADE] =
             {
@@ -1950,14 +1950,14 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
                 .name = COMPOUND_STRING("Started Quest"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_OUTSIDE),
-                .warpId = WARP_ID_HODOU_GYM_ENTRANCE,
+                .warpId = WARP_ID_HODOU_CITY_TO_GYM,
             },
             [STATE_QUEST_RESTOREHODOUGYM_AFTER_BATTLE]=
             {
                 .name = COMPOUND_STRING("After Battle"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_ORIGIN),
-                .warpId = WARP_ID_HODOU_GYM_TO_CITY_RIGHT,
+                .warpId = WARP_ID_HODOU_GYM_TO_HODOU_CITY_LEFT,
             },
             [STATE_QUEST_RESTOREHODOUGYM_BEFORE_FINDING_JOHNNY]=
             {
@@ -1982,14 +1982,14 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
                 .name = COMPOUND_STRING("Asked To Find Blackbelts"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_OUTSIDE),
-                .warpId = WARP_ID_HODOU_GYM_ENTRANCE,
+                .warpId = WARP_ID_HODOU_CITY_TO_GYM,
             },
             [STATE_QUEST_RESTOREHODOUGYM_BEFORE_ASKED_TO_FIND_BLACKBELTS]=
             {
                 .name = COMPOUND_STRING("Asked To Find Blackbelts"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_ORIGIN),
-                .warpId = WARP_ID_HODOU_GYM_TO_CITY_RIGHT,
+                .warpId = WARP_ID_HODOU_GYM_TO_HODOU_CITY_LEFT,
             },
             [STATE_QUEST_RESTOREHODOUGYM_BEFORE_BATTLED_ADAM]=
             {
@@ -2122,14 +2122,14 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
                 .name = COMPOUND_STRING("Reward"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_ORIGIN),
-                .warpId = WARP_ID_HODOU_GYM_TO_CITY_RIGHT,
+                .warpId = WARP_ID_HODOU_GYM_TO_HODOU_CITY_LEFT,
             },
             [STATE_QUEST_RESTOREHODOUGYM_COMPLETE]=
             {
                 .name = COMPOUND_STRING("Complete"),
                 .setupFunc = DebugQuest_RestoreHodouCityGym,
                 side_quest_map(MAP_QUEST_RESTOREHODOUGYM_ORIGIN),
-                .warpId = WARP_ID_HODOU_GYM_TO_CITY_RIGHT,
+                .warpId = WARP_ID_HODOU_GYM_TO_HODOU_CITY_LEFT,
             },
         },
     },
@@ -3848,14 +3848,60 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_ALOHAFROMALOLA] =
     {
-        .name = gText_Quest_AlohaFromAlola_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_AlohaFromAlola_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_AlohaFromAlola_DoneDesc,
-        .map = gText_Quest_AlohaFromAlola_Map,
+        .name = COMPOUND_STRING("Aloha From Alola"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Defeat Emrys in a practice battle to demonstrate you can handle the power of Z-Moves."),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You performed in Emrys’ Z-Power Exhibition!"),
+        .descFunc = GetQuestDesc_AlohaFromAlola,
+        .map = COMPOUND_STRING("Perlacia City Museum"),
         .sprite = OBJ_EVENT_GFX_EMRYS,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
         .subquests = NULL,
-        .numSubquests = 0
+        .numSubquests = 0,
+        .states =
+        {
+            [STATE_QUEST_ALOHAFROMALOLA_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BEGINNING),
+                .warpId = WARP_ID_PERLACIA_CITY_TO_GYM_1,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BEGINNING),
+                .warpId = WARP_ID_PERLACIA_CITY_TO_GYM_1,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_NOT_READY] =
+            {
+                .name = COMPOUND_STRING("Not Ready"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BATTLE),
+                .warpId = WARP_ID_PERLACIA_EXHIBITION_TO_MUSEUM,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_HAS_MONS] =
+            {
+                .name = COMPOUND_STRING("Has Mons"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BATTLE),
+                .warpId = WARP_ID_PERLACIA_EXHIBITION_TO_MUSEUM,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_REWARD),
+                .warpId = WARP_ID_PERLACIA_MUSEUM_TO_EXHIBITION,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_REWARD),
+                .warpId = WARP_ID_PERLACIA_MUSEUM_TO_EXHIBITION,
+            },
+        },
     },
     [QUEST_BUILDINGANEXHIBIT] =
     {
@@ -5435,14 +5481,14 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
                 .name = COMPOUND_STRING("Spoken Growing Up"),
                 .setupFunc = DebugQuest_Diggingupadaorasdirt,
                 side_quest_map(MAP_QUEST_DIGGINGUPADAORASDIRT_GROWING_UP),
-                .warpId = WARP_ID_QIUVILLAGE_APARTMENT_2F_ENTRANCE,
+                .warpId = WARP_ID_QIU_VILLAGE_APARTMENT_2F_TO_1F,
             },
             [STATE_QUEST_DIGGINGUPADAORASDIRT_SPOKEN_KEIYING] =
             {
                 .name = COMPOUND_STRING("Spoken Keiying"),
                 .setupFunc = DebugQuest_Diggingupadaorasdirt,
                 side_quest_map(MAP_QUEST_DIGGINGUPADAORASDIRT_KEIYING),
-                .warpId = WARP_ID_HODOU_GYM_ENTRANCE,
+                .warpId = WARP_ID_HODOU_GYM_TO_HODOU_CITY_LEFT,
             },
             [STATE_QUEST_DIGGINGUPADAORASDIRT_REWARD] =
             {
