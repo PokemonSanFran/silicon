@@ -1629,3 +1629,14 @@ const struct Tileset gTileset_Volcano =
     .metatileAttributes = gMetatileAttributes_PorytilesManaged_Volcano,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_Mermereza =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_PorytilesManaged_Mermereza,
+    .palettes = gTilesetPalettes_PorytilesManaged_Mermereza,
+    .metatiles = gMetatiles_PorytilesManaged_Mermereza,
+    .metatileAttributes = gMetatileAttributes_PorytilesManaged_Mermereza,
+    .callback = NULL,
+};

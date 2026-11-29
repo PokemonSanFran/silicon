@@ -10422,7 +10422,7 @@
       "border_width": 3,
       "border_height": 2,
       "primary_tileset": "gTileset_GeneralSilicon",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_Mermereza",
       "border_filepath": "data/layouts/Route10/border.bin",
       "blockdata_filepath": "data/layouts/Route10/map.bin",
       "layout_version": "emerald"

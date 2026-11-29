@@ -206,7 +206,7 @@
   ],
   "warp_events": [
     {
-        "warp_id": "WARP_ID_ROUTE12_TO_GROTTO_LEFT",
+      "warp_id": "WARP_ID_ROUTE12_TO_GROTTO_LEFT",
       "x": 47,
       "y": 2,
       "elevation": 0,
@@ -214,12 +214,12 @@
       "dest_warp_id": "0"
     },
     {
-        "warp_id": "WARP_ID_ROUTE12_TO_GROTTO_RIGHT",
+      "warp_id": "WARP_ID_ROUTE12_TO_GROTTO_RIGHT",
       "x": 46,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_ROUTE12_GROTTO",
-        "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE12_A"
+      "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE12_A"
     }
   ],
   "coord_events": [
