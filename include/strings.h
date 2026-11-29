@@ -2161,10 +2161,6 @@ extern const u8 gText_DontCare[];
 extern const u8 gText_WantToUseDig[];
 // End Secret Lab Discovery
 
-// Start QuestAnnounce
-extern const u8 gText_QuestActive[];
-extern const u8 gText_QuestComplete[];
-// End QuestAnnounce
 // Naming Screen
 extern const u8 gText_MoveOkBack[];
 extern const u8 gText_YourName[];
