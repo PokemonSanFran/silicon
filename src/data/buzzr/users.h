@@ -1,5 +1,10 @@
 const struct Users gBuzzrUsers[] =
 {
+  [BUZZR_USER_PLAYER] =
+  {
+    .username = COMPOUND_STRING("{PLAYER}"),
+    .isVerified = TRUE,
+  },
   [BUZZR_USER_AMI] =
   {
     .username = COMPOUND_STRING("ami_argento"),
