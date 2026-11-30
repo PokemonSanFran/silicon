@@ -61,11 +61,13 @@ script Route98_Script_Interact_Quest_GetthebandbacktogetherbikerA
 
 script Route98_EventScript_Sign1
 {
-    
+
 	buffermapname(STR_VAR_1,MAP_ROUTE98)
+    msgbox(format("▶ {STR_VAR_1}\n"), MSGBOX_SIGN)
 	buffermapname(STR_VAR_2,MAP_OROLAND)
 	buffermapname(STR_VAR_3,MAP_OROLAND_COLISEUM_OUTSIDE)
-    //buffermapname(STR_VAR_4,MAP_WISHAAST_LAKE)
+    buffermapname(STR_VAR_1,MAP_WISHAAST_LAKE)
+    msgbox(format("{DOWN_ARROW}{RIGHT_ARROW} {STR_VAR_3}\n{RIGHT_ARROW}{UP_ARROW} {STR_VAR_1}\l{LEFT_ARROW} {STR_VAR_2}"), MSGBOX_SIGN)
     //msgbox(format("▶ {STR_VAR_1}\n{RIGHT_ARROW}{RIGHT_ARROW} {STR_VAR_3}\n{RIGHT_ARROW}{UP_ARROW} {STR_VAR_4}\l{LEFT_ARROW} {STR_VAR_2}"), MSGBOX_SIGN)
     closemessage
     end
@@ -74,11 +76,13 @@ script Route98_EventScript_Sign1
 
 script Route98_EventScript_Sign2
 {
-    
+
 	buffermapname(STR_VAR_1,MAP_ROUTE98)
+    msgbox(format("▶ {STR_VAR_1}"), MSGBOX_SIGN)
 	buffermapname(STR_VAR_2,MAP_OROLAND)
 	buffermapname(STR_VAR_3,MAP_OROLAND_COLISEUM_OUTSIDE)
-    //buffermapname(STR_VAR_4,MAP_WISHAAST_LAKE)
+    buffermapname(STR_VAR_1,MAP_WISHAAST_LAKE)
+    msgbox(format("{RIGHT_ARROW} {STR_VAR_3}\n{LEFT_ARROW} {STR_VAR_2}\l{RIGHT_ARROW} {UP_ARROW} {STR_VAR_1}"), MSGBOX_SIGN)
     //msgbox(format("▶ {STR_VAR_3}\n{LEFT_ARROW} {STR_VAR_1}\n{LEFT_ARROW}{LEFT_ARROW} {STR_VAR_2}\l{LEFT_ARROW} {UP_ARROW} {STR_VAR_4}"), MSGBOX_SIGN)
     closemessage
     end
@@ -86,12 +90,12 @@ script Route98_EventScript_Sign2
 
 script Route98_EventScript_Sign3
 {
-    
 	buffermapname(STR_VAR_1,MAP_ROUTE98)
-	buffermapname(STR_VAR_2,MAP_OROLAND)
-	buffermapname(STR_VAR_3,MAP_OROLAND_COLISEUM_OUTSIDE)
-    //buffermapname(STR_VAR_4,MAP_WISHAAST_LAKE)
-    //msgbox(format("▶ {STR_VAR_4}\n{DOWN_ARROW} {STR_VAR_1}\n{DOWN_ARROW}{LEFT_ARROW} {STR_VAR_2}\l{DOWN_ARROW}{RIGHT_ARROW} {STR_VAR_3}"), MSGBOX_SIGN)
+    msgbox(format("▶ {STR_VAR_1}"), MSGBOX_SIGN)
+	buffermapname(STR_VAR_1,MAP_OROLAND)
+	buffermapname(STR_VAR_2,MAP_OROLAND_COLISEUM_OUTSIDE)
+    buffermapname(STR_VAR_3,MAP_WISHAAST_LAKE)
+    msgbox(format("{DOWN_ARROW} {STR_VAR_2}\n{DOWN_ARROW}{LEFT_ARROW} {STR_VAR_1}\l{RIGHT_ARROW} {STR_VAR_3}"), MSGBOX_SIGN)
     closemessage
     end
 
