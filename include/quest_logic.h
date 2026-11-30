@@ -76,6 +76,7 @@ void DebugQuest_ManOfManyHats(u8 state);
 void DebugQuest_WallaceArmy(u8 state);
 void DebugQuest_BoyWhoCriesWithWolves(u8 state);
 void DebugQuest_AlohaFromAlola(u8 state);
+void DebugQuest_BuildingAExhibit(u8 state);
 
 void AwardPartyMonChampionRibbon(void);
 void Script_CheckIfAnyMonHasChampionRibbon(void);

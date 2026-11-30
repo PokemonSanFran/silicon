@@ -6964,3 +6964,129 @@ bool32 IsCurrentBattleAlolaExhibition(void)
 {
     return (FlagGet(FLAG_ALOLA_BATTLE));
 }
+
+// ***********************************************************************
+// Quest: Building an Exhibit
+// ***********************************************************************
+
+void Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_BUILDINGANEXHIBIT);
+}
+
+void BuildingAExhibit_BufferUsulMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_NONE;
+    u32 movePower = GetMovePower(MOVE_NONE), species = SPECIES_NONE, trainer = TRAINER_CHAMPION_USUL;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower <= movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
+
+void BuildingAExhibit_BufferTalaMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_HEAT_WAVE;
+    u32 level = 0;
+    u32 movePower = GetMovePower(move), species = SPECIES_NONE, trainer = TRAINER_TALA;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        if (mon.lvl <= level)
+            continue;
+
+        level = mon.lvl;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+
+            if (GetMoveType(tempMove) != TYPE_FIRE)
+                continue;
+
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower < movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
+
+void DebugQuest_BuildingAExhibit(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_YoungPadawan(JUMP_DEBUG);
+            QuestMenu_SetupQuestState(QUEST_ALOHAFROMALOLA,STATE_QUEST_ALOHAFROMALOLA_COMPLETE);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_STARTED:
+            AddMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_BUILDINGANEXHIBIT);
+            QuestMenu_ScriptSetActive(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE:
+            QuestMenu_ScriptSetComplete(QUEST_BUILDINGANEXHIBIT);
+            break;
+            break;
+    }
+}

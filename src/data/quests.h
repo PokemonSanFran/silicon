@@ -178,34 +178,34 @@ static const struct SubQuest sHybridCulture_Sub[QUEST_HYBRIDCULTURE_SUB_COUNT] =
 
 static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_COUNT] = {
     sub_quest(19,
-            gText_Quest_BuildingAnExhibit_Sub1_Name,
-            gText_Quest_BuildingAnExhibit_Sub1_Desc,
-            gText_Quest_BuildingAnExhibit_Sub1_Map,
-            OBJ_EVENT_GFX_YOUNGSTER,
+            COMPOUND_STRING("Bobblehead"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Halerba City"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERA,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(20,
-            gText_Quest_BuildingAnExhibit_Sub2_Name,
-            gText_Quest_BuildingAnExhibit_Sub2_Desc,
-            gText_Quest_BuildingAnExhibit_Sub2_Map,
-            OBJ_EVENT_GFX_HIKER,
+            COMPOUND_STRING("Cape"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Irisina Town"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERB,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(21,
-            gText_Quest_BuildingAnExhibit_Sub3_Name,
-            gText_Quest_BuildingAnExhibit_Sub3_Desc,
-            gText_Quest_BuildingAnExhibit_Sub3_Map,
-            OBJ_EVENT_GFX_BEAUTY,
+            COMPOUND_STRING("Glass"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Cresalta Vista"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERC,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(22,
-            gText_Quest_BuildingAnExhibit_Sub4_Name,
-            gText_Quest_BuildingAnExhibit_Sub4_Desc,
-            gText_Quest_BuildingAnExhibit_Sub4_Map,
-            OBJ_EVENT_GFX_OLD_MAN,
+            COMPOUND_STRING("Ticket Stub"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Oroland"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERD,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -3711,7 +3711,7 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     {
         .name = COMPOUND_STRING("Hybrid Culture"),
         .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING(""),
-        .desc[FLAG_GET_REWARD] = COMPOUND_STRING("Shinzo is waiting to thank you outside the Tora Town Gym."),
+        .desc[FLAG_GET_REWARD] = COMPOUND_STRING("Shinzo is waiting to thank you outside the {STR_VAR_1} Gym."),
         .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You helped Shinzo see the value of Resido culture."),
         .descFunc = GetQuestDesc_HybridCulture,
         .map = COMPOUND_STRING("Tora Town"),
@@ -3905,14 +3905,115 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_BUILDINGANEXHIBIT] =
     {
-        .name = gText_Quest_BuildingAnExhibit_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_BuildingAnExhibit_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_BuildingAnExhibit_DoneDesc,
-        .map = gText_Quest_BuildingAnExhibit_Map,
+        .name = COMPOUND_STRING("Building an Exhibit"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Track down all of the items for Emrys’ {STR_VAR_1} exhibit."),
+        .desc[FLAG_GET_REWARD] = COMPOUND_STRING(""),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You weren’t able to get any of Emrys’ items, but they didn’t seem too upset about it."),
+        .descFunc = GetQuestDesc_BuildingAnExhibit,
+        .map = COMPOUND_STRING("Route 98"),
         .sprite = OBJ_EVENT_GFX_EMRYS,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
         .subquests = sBuildingAnExhibit_Sub,
-        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT
+        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+        },
     },
     [QUEST_PEN_TEST] =
     {
