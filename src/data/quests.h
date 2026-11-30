@@ -181,7 +181,7 @@ static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_
             COMPOUND_STRING("Bobblehead"),
             COMPOUND_STRING(""),
             COMPOUND_STRING("Halerba City"),
-            OBJ_EVENT_GFX_BUILDINGANEXHIBITA,
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERA,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -189,7 +189,7 @@ static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_
             COMPOUND_STRING("Cape"),
             COMPOUND_STRING(""),
             COMPOUND_STRING("Irisina Town"),
-            OBJ_EVENT_GFX_BUILDINGANEXHIBITB,
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERB,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -197,7 +197,7 @@ static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_
             COMPOUND_STRING("Glass"),
             COMPOUND_STRING(""),
             COMPOUND_STRING("Cresalta Vista"),
-            OBJ_EVENT_GFX_BUILDINGANEXHIBITC,
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERC,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -205,7 +205,7 @@ static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_
             COMPOUND_STRING("Ticket Stub"),
             COMPOUND_STRING(""),
             COMPOUND_STRING("Oroland"),
-            OBJ_EVENT_GFX_BUILDINGANEXHIBITD,
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERD,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -3914,7 +3914,106 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
         .sprite = OBJ_EVENT_GFX_EMRYS,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
         .subquests = sBuildingAnExhibit_Sub,
-        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT
+        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+        },
     },
     [QUEST_PEN_TEST] =
     {

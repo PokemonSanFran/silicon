@@ -7043,3 +7043,50 @@ void BuildingAExhibit_BufferTalaMostPowerfulAttackAndMove(void)
     StringCopy(gStringVar1,GetSpeciesName(species));
     StringCopy(gStringVar2,GetMoveName(move));
 }
+
+void DebugQuest_BuildingAExhibit(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_YoungPadawan(JUMP_DEBUG);
+            QuestMenu_SetupQuestState(QUEST_ALOHAFROMALOLA,STATE_QUEST_ALOHAFROMALOLA_COMPLETE);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_STARTED:
+            AddMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_BUILDINGANEXHIBIT);
+            QuestMenu_ScriptSetActive(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE:
+            QuestMenu_ScriptSetComplete(QUEST_BUILDINGANEXHIBIT);
+            break;
+            break;
+    }
+}
