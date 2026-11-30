@@ -38,3 +38,14 @@ script WishaastLake_InteractEleanor_Event_Script {
     release
 	end
 }
+
+script WishaastLake_Dialogue_Vendor
+{
+    lock
+    faceplayer
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
+    bufferitemprice(STR_VAR_2,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
+    msgbox(format("Want a cold {STR_VAR_1}? Only {STR_VAR_2}."),MSGBOX_YESNO)
+    closemessage
+    end
+}
