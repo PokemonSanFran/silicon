@@ -4026,3 +4026,19 @@ bool8 ScrCmd_normalmsg(struct ScriptContext *ctx)
     gMsgIsSignPost = FALSE;
     return FALSE;
 }
+
+// Start siliconQuests
+bool8 ScrCmd_bufferitemprice(struct ScriptContext *ctx)
+{
+    u8 stringVarIndex = ScriptReadByte(ctx);
+    enum Item itemId = VarGet(ScriptReadHalfword(ctx));
+
+    DebugPrintf("string %d and item %d",stringVarIndex,itemId);
+
+    Script_RequestEffects(SCREFF_V1);
+
+    u32 price = GetItemPrice(itemId);
+    ConvertIntToDecimalStringN(GetStringVar(stringVarIndex), price, STR_CONV_MODE_LEFT_ALIGN, CountDigits(price));
+    return FALSE;
+}
+// End siliconQuests

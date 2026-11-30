@@ -3940,4 +3940,12 @@
 	.4byte \str
 	.2byte \numOrVar
 	.endm
+
+	@ Writes the price of the specified item to the specified buffer. If itemId is >= ITEMS_COUNT,
+	@ then the price of ITEM_NONE is buffered instead.
+	.macro bufferitemprice stringVarId:req, item:req
+	.byte SCR_OP_BUFFERITEMPRICE
+	stringvar \stringVarId
+	.2byte \item
+	.endm
 // End siliconQuests

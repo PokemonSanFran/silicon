@@ -280,6 +280,7 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_SETOBJECTFLAGFROMLOCALID                 ScrCmd_setobjectflagfromlocalid,                requests_effects=1  @ 0xfd // setObjectFlag
 	script_cmd_table_entry SCR_OP_CLEAROBJECTFLAGFROMLOCALID                 ScrCmd_clearobjectflagfromlocalid,                requests_effects=1  @ 0xfe // setObjectFlag
     script_cmd_table_entry SCR_OP_GETBRAILLESTRINGWIDTH         ScrCmd_getbraillestringwidth,       requests_effects=1  @ 0xff
+    script_cmd_table_entry SCR_OP_BUFFERITEMPRICE               ScrCmd_bufferitemprice,             requests_effects=1 @ 0x100 // siliconQuests
 
 	.if ALLOCATE_SCRIPT_CMD_TABLE
 gScriptCmdTableEnd::
