@@ -70,7 +70,6 @@ script Route98_EventScript_Sign1
 	buffermapname(STR_VAR_3,MAP_OROLAND_COLISEUM_OUTSIDE)
     buffermapname(STR_VAR_1,MAP_WISHAAST_LAKE)
     msgbox(format("{DOWN_ARROW}{RIGHT_ARROW} {STR_VAR_3}\n{RIGHT_ARROW}{UP_ARROW} {STR_VAR_1}\l{LEFT_ARROW} {STR_VAR_2}"), MSGBOX_SIGN)
-    //msgbox(format("▶ {STR_VAR_1}\n{RIGHT_ARROW}{RIGHT_ARROW} {STR_VAR_3}\n{RIGHT_ARROW}{UP_ARROW} {STR_VAR_4}\l{LEFT_ARROW} {STR_VAR_2}"), MSGBOX_SIGN)
     closemessage
     end
 
@@ -85,7 +84,6 @@ script Route98_EventScript_Sign2
 	buffermapname(STR_VAR_3,MAP_OROLAND_COLISEUM_OUTSIDE)
     buffermapname(STR_VAR_1,MAP_WISHAAST_LAKE)
     msgbox(format("{RIGHT_ARROW} {STR_VAR_3}\n{LEFT_ARROW} {STR_VAR_2}\l{RIGHT_ARROW} {UP_ARROW} {STR_VAR_1}"), MSGBOX_SIGN)
-    //msgbox(format("▶ {STR_VAR_3}\n{LEFT_ARROW} {STR_VAR_1}\n{LEFT_ARROW}{LEFT_ARROW} {STR_VAR_2}\l{LEFT_ARROW} {UP_ARROW} {STR_VAR_4}"), MSGBOX_SIGN)
     closemessage
     end
 }
