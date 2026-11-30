@@ -1,12 +1,24 @@
 MysteryGiftScript_BattleCard::
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	setvaddress MysteryGiftScript_BattleCard
 	vgoto_if_set FLAG_MYSTERY_GIFT_DONE, MysteryGiftScript_BattleCardInfo
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	setorcopyvar VAR_RESULT, GET_CARD_BATTLES_WON
 	specialvar VAR_0x8008, GetMysteryGiftCardStat
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_ne VAR_0x8008, REQUIRED_CARD_BATTLES, MysteryGiftScript_BattleCardInfo
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	lock
 	faceplayer
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftBattleCountCard_WonPrize
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	giveitem ITEM_POTION
@@ -17,7 +29,11 @@ MysteryGiftScript_BattleCard::
 MysteryGiftScript_BattleCardInfo:
 	lock
 	faceplayer
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftBattleCountCard
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release

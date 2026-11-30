@@ -1713,6 +1713,8 @@
 	.4byte \pointer
 	.endm
 
+    // Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	@ Equivalent to goto using the relative address set by setvaddress.
 	.macro vgoto destination:req
 	.byte SCR_OP_VGOTO
@@ -1757,6 +1759,8 @@
 	stringvar \stringVarIndex
 	.4byte \text
 	.endm
+.endif //FREE_MYSTERY_GIFT
+    // End siliconQuests
 
 	@ Create a window showing how many Coins the player has.
 	.macro showcoinsbox x:req, y:req
@@ -2140,6 +2144,8 @@
 	trycompare call_if, NOT_EQUAL, \a, \b, \c
 	.endm
 
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	.macro vgoto_if_eq a:req, b, c
 	trycompare vgoto_if, TRUE, \a, \b, \c
 	.endm
@@ -2157,6 +2163,8 @@
 	checkflag \flag
 	vgoto_if TRUE, \dest
 	.endm
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 
 	.macro goto_if_defeated trainer:req, dest:req
 	checktrainerflag \trainer

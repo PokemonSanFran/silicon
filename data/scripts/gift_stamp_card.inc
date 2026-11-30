@@ -1,5 +1,9 @@
 MysteryGiftScript_StampCard::
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	setvaddress MysteryGiftScript_StampCard
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	setorcopyvar VAR_RESULT, GET_MAX_STAMPS
 	specialvar VAR_0x8008, GetMysteryGiftCardStat
 	setorcopyvar VAR_RESULT, GET_NUM_STAMPS
@@ -8,7 +12,11 @@ MysteryGiftScript_StampCard::
 	buffernumberstring STR_VAR_1, VAR_0x8008
 	lock
 	faceplayer
+// Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftStampCard
+.endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release

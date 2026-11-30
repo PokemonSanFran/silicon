@@ -250,6 +250,8 @@ bool8 ScrCmd_call_if(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Start siliconQuests
+#if FREE_MYSTERY_GIFT == FALSE
 bool8 ScrCmd_setvaddress(struct ScriptContext *ctx)
 {
     u32 addr1 = (u32)ctx->scriptPtr - 1;
@@ -304,6 +306,8 @@ bool8 ScrCmd_vcall_if(struct ScriptContext *ctx)
         ScriptCall(ctx, ptr);
     return FALSE;
 }
+#endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 
 bool8 ScrCmd_gotostd(struct ScriptContext *ctx)
 {
@@ -2253,6 +2257,8 @@ bool8 ScrCmd_bufferstring(struct ScriptContext *ctx)
     return FALSE;
 }
 
+// Start siliconQuests
+#if FREE_MYSTERY_GIFT == FALSE
 bool8 ScrCmd_vbuffermessage(struct ScriptContext *ctx)
 {
     const u8 *ptr = (u8 *)(ScriptReadWord(ctx) - sAddressOffset);
@@ -2275,6 +2281,8 @@ bool8 ScrCmd_vbufferstring(struct ScriptContext *ctx)
     StringCopy(dest, src);
     return FALSE;
 }
+#endif //FREE_MYSTERY_GIFT
+// End siliconQuests
 
 bool8 ScrCmd_bufferboxname(struct ScriptContext *ctx)
 {
@@ -4032,8 +4040,6 @@ bool8 ScrCmd_bufferitemprice(struct ScriptContext *ctx)
 {
     u8 stringVarIndex = ScriptReadByte(ctx);
     enum Item itemId = VarGet(ScriptReadHalfword(ctx));
-
-    DebugPrintf("string %d and item %d",stringVarIndex,itemId);
 
     Script_RequestEffects(SCREFF_V1);
 
