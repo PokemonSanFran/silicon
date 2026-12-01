@@ -1,22 +1,10 @@
 MysteryGiftScript_VisitingTrainer::
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	setvaddress MysteryGiftScript_VisitingTrainer
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	special ValidateEReaderTrainer
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_eq VAR_RESULT, 0, MysteryGiftScript_VisitingTrainerArrived
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	lock
 	faceplayer
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftVisitingTrainerInstructions
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release
@@ -25,11 +13,7 @@ MysteryGiftScript_VisitingTrainer::
 MysteryGiftScript_VisitingTrainerArrived:
 	lock
 	faceplayer
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftVisitingTrainerArrived
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release

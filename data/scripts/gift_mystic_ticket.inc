@@ -1,63 +1,35 @@
 MysteryGiftScript_MysticTicket::
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	setvaddress MysteryGiftScript_MysticTicket
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	lock
 	faceplayer
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_set FLAG_RECEIVED_MYSTIC_TICKET, MysticTicket_Obtained
 	vgoto_if_set FLAG_CAUGHT_LUGIA, MysticTicket_Obtained
 	vgoto_if_set FLAG_CAUGHT_HO_OH, MysticTicket_Obtained
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	checkitem ITEM_MYSTIC_TICKET
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_eq VAR_RESULT, TRUE, MysticTicket_Obtained
 	vmessage sText_MysticTicketForYou
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	checkitemspace ITEM_MYSTIC_TICKET
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_eq VAR_RESULT, FALSE, MysticTicket_NoBagSpace
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	giveitem ITEM_MYSTIC_TICKET
 	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
 	setflag FLAG_RECEIVED_MYSTIC_TICKET
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysticTicketUseAtPort
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
 MysticTicket_NoBagSpace:
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysticTicketBagFull
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release
 	end
 
 MysticTicket_Obtained:
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysticTicketThankYou
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release

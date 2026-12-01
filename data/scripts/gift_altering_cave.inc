@@ -1,24 +1,12 @@
 MysteryGiftScript_AlteringCave::
-// Start siliconQuests
-.if FREE_MYSTERY_GIFT == FALSE
 	setvaddress MysteryGiftScript_AlteringCave
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	addvar VAR_ALTERING_CAVE_WILD_SET, 1
-    // Start siliconQuests
-    .if FREE_MYSTERY_GIFT == FALSE
 	vgoto_if_ne VAR_ALTERING_CAVE_WILD_SET, (NUM_ALTERING_CAVE_TABLES + 1), MysteryGiftScript_AlteringCave_
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	setvar VAR_ALTERING_CAVE_WILD_SET, 0
 MysteryGiftScript_AlteringCave_:
 	lock
 	faceplayer
-    // Start siliconQuests
-    .if FREE_MYSTERY_GIFT == FALSE
 	vmessage sText_MysteryGiftAlteringCave
-.endif //FREE_MYSTERY_GIFT
-// End siliconQuests
 	waitmessage
 	waitbuttonpress
 	release
