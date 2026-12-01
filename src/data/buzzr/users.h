@@ -140,9 +140,9 @@ const struct Users gBuzzrUsers[] =
     .username = COMPOUND_STRING("SharpestRiser"),
     .isVerified = TRUE,
   },
-  [BUZZR_USER_SHARPRISECAPTIAL] =
+  [BUZZR_USER_SHARPRISECAPITAL] =
   {
-    .username = COMPOUND_STRING("SharpRiseCaptial"),
+    .username = COMPOUND_STRING("SharpRiseCapital"),
     .isVerified = TRUE,
   },
   [BUZZR_USER_SHARPRISE_LEAGUE_A] =

@@ -313,7 +313,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_STORY_FALSETIMELINE] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("Our operations at Sharprise have long been hindered by the criminal actions of The Tide - as have, we believe, the wellbeing and prosperity of Resido. (1/2)"),
         .isPrivate = FALSE,
         .criteria = NULL,
@@ -323,7 +323,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_STORY_FALSETIMELINE_2] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("Our organisation no longer believes we can sit idly by whilst they continue, and will begin co-operating with authorities to see them disbanded. Thank you for your attention to this matter. (2/2)"),
         .isPrivate = FALSE,
         .criteria = NULL,
@@ -1623,7 +1623,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_SHAPRIRSE_HACK_2] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("Here at Sharprise we believe in one thing; nothing. We just want to make money because we're soulless hacks. Check out our profile for more incredible insights!"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_HackStartedProgress,
@@ -1633,7 +1633,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_SHAPRRISE_HACK_3] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("From the people that brought you airdropped nepo babies with free travel passes, check out rampant unchecked capitalism and homelessness! Find out more at your local depressing Sharprise skyscraper!"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_HackStartedProgress,
@@ -1643,7 +1643,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_SHAPRRISE_HACK_4] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("I hope no one finds out about all our weird freaky science experiments that are polluting the rivers and maybe also enraging really powerful wild Pokemon. Good thing I'm not posting about it online"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_HackStartedProgress,
@@ -2362,7 +2362,7 @@ const struct Zap gZaps[] =
     },
     [ZAP_QUEST_WALLACEARMY_CANCEL_ANNOUNCE] =
     {
-        .userId = BUZZR_USER_SHARPRISECAPTIAL,
+        .userId = BUZZR_USER_SHARPRISECAPITAL,
         .content = COMPOUND_STRING("The Resido leg of the Wallace World Tour has been cancelled due to safety concerns in relation to a planned protest on the same day. We apologize for any inconvenience."),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsChampion,
