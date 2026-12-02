@@ -1040,4 +1040,29 @@ const struct Users gBuzzrUsers[] =
     .username = COMPOUND_STRING("???"),
     .isVerified = FALSE,
   },
+  [BUZZR_USER_SHUTDOWNMEDICINEMANDEALERA] =
+  {
+    .username = COMPOUND_STRING("igotthegoods"),
+    .isVerified = FALSE,
+  },
+  [BUZZR_USER_SHUTDOWNMEDICINEMANDEALERB] =
+  {
+    .username = COMPOUND_STRING("cooperativedriver11"),
+    .isVerified = FALSE,
+  },
+  [BUZZR_USER_ENCHANTINGESTATE1] =
+  {
+    .username = COMPOUND_STRING("enchantingestate1"),
+    .isVerified = FALSE,
+  },
+  [BUZZR_USER_SUCCESSFULLYGROCERY16] =
+  {
+    .username = COMPOUND_STRING("successfullygrocery16"),
+    .isVerified = FALSE,
+  },
+  [BUZZR_USER_ADAMANTROAD86] =
+  {
+    .username = COMPOUND_STRING("adamantroad86"),
+    .isVerified = FALSE,
+  },
 };

@@ -2396,4 +2396,49 @@ const struct Zap gZaps[] =
         .dislikeCount = COMPOUND_STRING(""),
         .likeCount = COMPOUND_STRING(""),
     },
+    [ZAP_QUEST_SHUTDOWNMEDICINEMAN_AD] =
+    {
+        .userId = BUZZR_USER_SHUTDOWNMEDICINEMANDEALERA,
+        .content = COMPOUND_STRING("Resido! Anytime ya’ll need the hook up, come on down to {STR_VAR_1}! "),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsShutdownMedicineManIncomplete,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_SHUTDOWNMEDICINEMAN_SUPPORT] =
+    {
+        .userId = BUZZR_USER_SHUTDOWNMEDICINEMANDEALERB,
+        .content = COMPOUND_STRING("Support community dealers, and don’t give any more cash to those sellouts! #BDSoldOut"),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsShutdownMedicineManIncomplete,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_SHUTDOWNMEDICINEMAN_ARREST_FALLOUT_1] =
+    {
+        .userId = BUZZR_USER_ENCHANTINGESTATE1,
+        .content = COMPOUND_STRING("I saw ShutdownmedicinemandealerD getting arrested the other day. They finally got busted…"),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsShutdownMedicineManComplete,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_LOOKING_FOR_PLUG] =
+    {
+        .userId = BUZZR_USER_SUCCESSFULLYGROCERY16,
+        .content = COMPOUND_STRING("I haven’t seen my plug around {STR_VAR_1}!"),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsShutdownMedicineManComplete,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_SHUTDOWNMEDICINEMAN_ARREST_FALLOUT_2] =
+    {
+        .userId = BUZZR_USER_ADAMANTROAD86,
+        .content = COMPOUND_STRING("Do you guys know where I get some supplies? I’m not trying to buy from #TraitorBD, and it looks like a bunch of them got cleaned up."),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsShutdownMedicineManComplete,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
 };

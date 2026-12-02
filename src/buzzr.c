@@ -2371,5 +2371,11 @@ static void Buzzr_ExpandStrings(enum BuzzrZapIds zapId)
             GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_PERLACIA_CITY_EXHIBITION),MAP_NUM(MAP_PERLACIA_CITY_EXHIBITION))->regionMapSectionId,0);
             GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_BUILDINGANEXHIBIT_SUBJECT),MAP_NUM(MAP_QUEST_BUILDINGANEXHIBIT_SUBJECT))->regionMapSectionId,0);
             break;
+        case ZAP_QUEST_SHUTDOWNMEDICINEMAN_AD:
+            GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_SHUTDOWNMEDICINEMAN_A),MAP_NUM(MAP_QUEST_SHUTDOWNMEDICINEMAN_A))->regionMapSectionId,0);
+            break;
+        case ZAP_QUEST_LOOKING_FOR_PLUG:
+            GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_SHUTDOWNMEDICINEMAN_C),MAP_NUM(MAP_QUEST_SHUTDOWNMEDICINEMAN_C))->regionMapSectionId,0);
+            break;
     }
 }

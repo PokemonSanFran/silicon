@@ -722,3 +722,15 @@ void ZapCriteria_HasPlayerBattledEmrysWithZMoves(void)
 {
     gSpecialVar_Result = (VarGet(VAR_EMRYS_STATE) >= EMRYS_QUEST_PROGRESS_USED_Z_MOVE);
 }
+
+void ZapCriteria_IsShutdownMedicineManComplete(void)
+{
+    gSpecialVar_Result = (IsQuestCompletedState(QUEST_SHUTDOWNMEDICINEMAN));
+}
+
+void ZapCriteria_IsShutdownMedicineManIncomplete(void)
+{
+    if (IsQuestCompletedState(QUEST_SHUTDOWNMEDICINEMAN) == FALSE)
+        gSpecialVar_Result = ZapCriteria_CheckSteps(ZAP_CHATTER_STEPS);
+}
+

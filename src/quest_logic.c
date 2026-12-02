@@ -7090,3 +7090,69 @@ void DebugQuest_BuildingAExhibit(u8 state)
             break;
     }
 }
+
+// ***********************************************************************
+// Quest: Shutdown Medicine Man
+// ***********************************************************************
+
+void Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_SHUTDOWNMEDICINEMAN);
+}
+
+void DebugQuest_ShutdownMedicineMan(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_TheStrikeStrikesBack(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_STARTED:
+            QuestMenu_ScriptSetActive(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERA:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERA:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERB:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERB:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERC:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERC:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERD:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERD:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_COMPLETE:
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,1);
+            QuestMenu_ScriptSetComplete(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+            break;
+    }
+}
