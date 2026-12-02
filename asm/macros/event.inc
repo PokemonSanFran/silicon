@@ -1713,8 +1713,12 @@
 
 	@ Sets a relative address to be used by the other vcommands as part of a Mystery Gift script.
 	.macro setvaddress pointer:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_SETVADDRESS
 	.4byte \pointer
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to goto using the relative address set by setvaddress.
