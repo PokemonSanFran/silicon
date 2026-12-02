@@ -1521,7 +1521,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_CASTELIACONE] =
     {
       .name = ITEM_NAME("Casteliacone"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 100,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 100,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1537,7 +1540,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_LUMIOSE_GALETTE] =
     {
       .name = ITEM_NAME("Lumiose Galette"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1553,7 +1559,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_SHALOUR_SABLE] =
     {
       .name = ITEM_NAME("Shalour Sable"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1569,7 +1578,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_BIG_MALASADA] =
     {
       .name = ITEM_NAME("Big Malasada"),
-      .price = 350,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = 350,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -22683,7 +22695,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Pasta,
         .iconPalette = gItemIconPalette_Pasta,
     },
-    [ITEM_PUFF_PUFF_PASTRY] =
+    [ITEM_PUFF_PASS_PASTRY] =
     {
         .name = ITEM_NAME("Puff Puff Pastry"),
         .price = 0,
