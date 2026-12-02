@@ -74,26 +74,26 @@ script ShutdownMedicineMan_Dialogue_Reward
         release
         end
     }
-    bufferitemname(STR_VAR_1,ITEM_CHRONIC_CREPE)
-    bufferitemname(STR_VAR_2,ITEM_SIMPLE_SABLE)
-    bufferitemname(STR_VAR_3,ITEM_PUFF_PUFF_PASTRY)
+    removeitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A,1)
+    removeitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_B,1)
+    removeitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C,1)
+    removeitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_B)
+    bufferitemname(STR_VAR_2,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C)
+    bufferitemname(STR_VAR_3,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D)
     msgbox(format("Yeah. One {STR_VAR_1}, one {STR_VAR_2}, a {STR_VAR_3}…"),,SPEAKER_PLAYER)
-    bufferitemname(STR_VAR_1,ITEM_CHILL_OUT_CONE)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
     msgbox(format("Oh, and a {STR_VAR_1}. I think it might have melted."),,SPEAKER_PLAYER)
     closemessage
-    removeitem(ITEM_CHRONIC_CREPE,1)
-    removeitem(ITEM_SIMPLE_SABLE,1)
-    removeitem(ITEM_PUFF_PUFF_PASTRY,1)
-    removeitem(ITEM_CHILL_OUT_CONE,1)
     cueobjecttalking(LOCALID_PLAYER)
     msgbox(format("Thank you so much! Now with this, filing those reports should be so easy…"),,SPEAKER_BD,,EMOTE_HAPPY)
     msgbox(format("Reports? On your analysis of those?"),,SPEAKER_PLAYER)
     msgbox(format("…yeah! My analysis. Perfect."),,SPEAKER_BD)
     msgbox(format("And for your help, you can take this."),,SPEAKER_BD)
     closemessage
+    cueobjecttalking(LOCALID_CRESALTA_BD)
     giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_REWARD,1)
     showmoneybox(0,0)
-    cueobjecttalking(LOCALID_CRESALTA_BD)
     playse(SE_SHOP)
     addmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN,TRUE)
     waitse
@@ -102,7 +102,7 @@ script ShutdownMedicineMan_Dialogue_Reward
     msgbox(format("That should also cover the costs."),,SPEAKER_BD)
     buffermapname(STR_VAR_1,MAP_TIRABUDIN_PLACE)
     msgbox(format("I’m working on a whole new product at the {STR_VAR_1} Gym. Come check it out!"),,SPEAKER_BD,,EMOTE_HAPPY)
-    moveobjecttocoords(LOCALID_CRESALTA_BD,31,28,DIR_SOUTH)
+    moveobjecttocoords(LOCALID_CRESALTA_BD,24,34,DIR_SOUTH)
     closemessage
     completequest(QUEST_SHUTDOWNMEDICINEMAN)
     delay(24)
@@ -113,6 +113,165 @@ script ShutdownMedicineMan_Dialogue_Reward
     end
 }
 
-script ShutdownMedicineMan_Dialogue_
+script ShutdownMedicineMan_Dialogue_AskDrugs
 {
+    callnative(Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward)
+    switch (var(VAR_RESULT))
+    {
+        case 0: msgbox(format("Do you have… enhanced snacks?"),,SPEAKER_PLAYER,TAIL_WHISPER)
+        case 1: msgbox(format("I heard you’ve something more potent."),,SPEAKER_PLAYER,TAIL_WHISPER)
+        case 2: msgbox(format("What about snacks I can’t get ANYWHERE else?"),,SPEAKER_PLAYER)
+        case 3: msgbox(format("I’m looking for REAL snacks."),,SPEAKER_PLAYER)
+    }
+}
+
+script ShutdownMedicineMan_Script_HideShutdownMedicineManDealerD
+{
+    setobjectflagfromlocalid(LOCALID_MERMEREZA_CITY_VENDOR)
+}
+
+script ShutdownMedicineMan_Script_TryOfferDrugsD
+{
+    goto_if_subquest_not_complete(QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_4,ShutdownMedicineMan_Script_OfferDrugsD)
+    return
+}
+
+script ShutdownMedicineMan_Script_OfferDrugsD
+{
+    call(ShutdownMedicineMan_Dialogue_AskDrugs)
+    msgbox(format("Absolutely."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERD)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    msgbox(format("You need a {STR_VAR_1}. It'll run you ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERD)
+    msgbox(format("A different price bracket, but a different experience too!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERD)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughMoney)
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_4)
+    callnative(Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_SHARPRISESTADIUM_ENTRANCE_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D)
+    release
+    end
+}
+
+script ShutdownMedicineMan_Script_HideShutdownMedicineManDealerC
+{
+    setobjectflagfromlocalid(LOCALID_OROLAND_VENDOR)
+}
+
+script ShutdownMedicineMan_Script_TryOfferDrugsC
+{
+    goto_if_subquest_not_complete(QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_3,ShutdownMedicineMan_Script_OfferDrugsC)
+    return
+}
+
+script ShutdownMedicineMan_Script_OfferDrugsC
+{
+    call(ShutdownMedicineMan_Dialogue_AskDrugs)
+    msgbox(format("Hmmm."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    msgbox(format("You're probably looking for a {STR_VAR_1}, but its ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    msgbox(format("It’s an entirely different vibe from the regular ones, but the price difference is worth it."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughMoney)
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_3)
+    callnative(Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_OROLAND_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C)
+    release
+    end
+}
+
+script ShutdownMedicineMan_Script_HideShutdownMedicineManDealerB
+{
+    setobjectflagfromlocalid(LOCALID_SHARPRISESTADIUM_ENTRANCE_VENDOR)
+}
+
+script ShutdownMedicineMan_Script_TryOfferDrugsB
+{
+    goto_if_subquest_not_complete(QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_2,ShutdownMedicineMan_Script_OfferDrugsB)
+    return
+}
+
+script ShutdownMedicineMan_Script_OfferDrugsB
+{
+    call(ShutdownMedicineMan_Dialogue_AskDrugs)
+    msgbox(format("Oh......"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    msgbox(format("Resido meets Lumoise and hits you with the {STR_VAR_1}. It's ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B)
+    goto_if_eq(VAR_RESULT,FALSE,SharpriseStadium_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    goto_if_eq(VAR_RESULT,FALSE,SharpriseStadium_Dialogue_VendorNotEnoughMoney)
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_2)
+    callnative(Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_SHARPRISESTADIUM_ENTRANCE_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B)
+    release
+    end
+}
+
+script ShutdownMedicineMan_Script_HideShutdownMedicineManDealerA
+{
+    setobjectflagfromlocalid(LOCALID_LAKE_WISHAAST_VIGRIM)
+}
+
+script ShutdownMedicineMan_Script_TryOfferDrugsA
+{
+    goto_if_subquest_not_complete(QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_1,ShutdownMedicineMan_Script_OfferDrugsA)
+    return
+}
+
+script ShutdownMedicineMan_Script_OfferDrugsA
+{
+    call(ShutdownMedicineMan_Dialogue_AskDrugs)
+    msgbox(format("Yeahhhhhhhhhhhhhhhhhh!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    msgbox(format("Resido’s own {STR_VAR_1}, ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    msgbox(format("It’s more expensive, but it’s worth it."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughMoney)
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_SHUTDOWNMEDICINEMAN,SUB_QUEST_1)
+    callnative(Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_WISHAAST_LAKE_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A)
+    release
+    end
 }
