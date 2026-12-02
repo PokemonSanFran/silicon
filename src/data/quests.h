@@ -1504,6 +1504,42 @@ static const struct SubQuest sFreeTheInnocent_Sub[QUEST_FREETHEINNOCENT_SUB_COUN
     sub_quest(187, COMPOUND_STRING("Boba in Trash"), COMPOUND_STRING("FindtheguiltyvictimB's cup of boba was in the trash. It's from the shop in Cresalta Vista!"), COMPOUND_STRING("???"), ITEM_QUEST_FREETHEINNOCENT_BOBA, QUEST_SPRITE_TYPE_ITEM, COMPOUND_STRING("")),
     sub_quest(188, COMPOUND_STRING("Cresalta Boba"), COMPOUND_STRING("Freetheinnocentbobacashier remembers FindtheguiltyvictimB eating a Spiked Concha that day."), COMPOUND_STRING("???"), ITEM_QUEST_FREETHEINNOCENT_ALIBI, QUEST_SPRITE_TYPE_ITEM, COMPOUND_STRING("")),
 };
+
+static const struct SubQuest sShutdownMedicineMan_Sub[QUEST_SHUTDOWNMEDICINEMAN_SUB_COUNT] = {
+    sub_quest(189,
+            COMPOUND_STRING("Chill Out Cone"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Wishaast Lake"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(190,
+            COMPOUND_STRING("Chronic Crepe"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Sharprise Stadium"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(191,
+            COMPOUND_STRING("Simple Sable"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Oroland"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(192,
+            COMPOUND_STRING("Puff Pass Pastry"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Mermereza City"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+};
+
 ////////////////////////END SUBQUEST CUSTOMIZATION/////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -3113,14 +3149,109 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_SHUTDOWNMEDICINEMAN] =
     {
-        .name = gText_Quest_ShutDownMedicineMan_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_ShutDownMedicineMan_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_ShutDownMedicineMan_DoneDesc,
-        .map = gText_Quest_ShutDownMedicineMan_Map,
-        .sprite = OBJ_EVENT_GFX_RICH_BOY,
+        .name = COMPOUND_STRING("Shutdown Medicine Man"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Buy from all the different vendors around Resido to help BD improve her product!"),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("BD is going to use your market research to improve her products."),
+        .map = COMPOUND_STRING("Cresalta Vista"),
+        .sprite = OBJ_EVENT_GFX_BD,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
-        .subquests = NULL,
-        .numSubquests = 0
+        .subquests = sShutdownMedicineMan_Sub,
+        .numSubquests = QUEST_SHUTDOWNMEDICINEMAN_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERA] =
+            {
+                .name = COMPOUND_STRING("Before A"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_A),
+                .x = 6,
+                .y = 26,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERA] =
+            {
+                .name = COMPOUND_STRING("After A"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_A),
+                .x = 6,
+                .y = 26,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERB] =
+            {
+                .name = COMPOUND_STRING("Before B"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_B),
+                .x = 7,
+                .y = 12,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERB] =
+            {
+                .name = COMPOUND_STRING("After B"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_B),
+                .x = 7,
+                .y = 12,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERC] =
+            {
+                .name = COMPOUND_STRING("Before C"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_C),
+                .x = 25,
+                .y = 19,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERC] =
+            {
+                .name = COMPOUND_STRING("After C"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_C),
+                .x = 25,
+                .y = 19,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERD] =
+            {
+                .name = COMPOUND_STRING("Before D"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_D),
+                .x = 10,
+                .y = 16,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERD] =
+            {
+                .name = COMPOUND_STRING("After D"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_D),
+                .x = 10,
+                .y = 16,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+        },
     },
     [QUEST_BUILDINGSCOPE] =
     {
