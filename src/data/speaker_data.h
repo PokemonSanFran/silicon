@@ -3256,4 +3256,32 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_LI,
     },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERA] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerA"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ACE_TRAINER_F,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERB] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerB"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_FIREBREATHER,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERC] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerC"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ACE_TRAINER_M,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERD] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerD"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_FISHERMAN,
+    },
 };
