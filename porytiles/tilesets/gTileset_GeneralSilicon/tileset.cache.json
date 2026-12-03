@@ -1,10 +1,10 @@
 {
   "data/tilesets/primary/general_silicon/porytiles_bin/metatile_attributes.bin": "b8266162e5fe2ffed6f3cb0c042a677b",
-  "data/tilesets/primary/general_silicon/porytiles_bin/metatiles.bin": "926907a1ab6ea015bec535b8172215a2",
+  "data/tilesets/primary/general_silicon/porytiles_bin/metatiles.bin": "8ad386f43692715926bb4b2ab1ecf158",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/00.pal": "7f81a1409f4330b0358050bcf36660c4",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/01.pal": "5b47fc4d67bf776efbc06c58a3890cf0",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/02.pal": "2231306584733106272fcbf2454f3f5d",
-  "data/tilesets/primary/general_silicon/porytiles_bin/palettes/03.pal": "ce55dcc277f40506c56538cd513b327c",
+  "data/tilesets/primary/general_silicon/porytiles_bin/palettes/03.pal": "6b665111b526c6f5ca99e7c9e51787a5",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/04.pal": "ea5df0981b990cfb51e70ddf094bf20b",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/05.pal": "ea458800eda3e28477b31277eee48594",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/06.pal": "43d19bfcf749c92ba698b4a91e2cda64",
@@ -17,9 +17,9 @@
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/13.pal": "59f83737350efeb148a299bdbf87e97f",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/14.pal": "59f83737350efeb148a299bdbf87e97f",
   "data/tilesets/primary/general_silicon/porytiles_bin/palettes/15.pal": "59f83737350efeb148a299bdbf87e97f",
-  "data/tilesets/primary/general_silicon/porytiles_bin/tiles.png": "6ae1c99cb15925a1dec269be2644b3b8",
+  "data/tilesets/primary/general_silicon/porytiles_bin/tiles.png": "74617fb9d86f8d8394591bb5f93e86c0",
   "data/tilesets/primary/general_silicon/porytiles_src/attributes.csv": "10363bbe397cbe2137d4c1a748c12e9e",
-  "data/tilesets/primary/general_silicon/porytiles_src/bottom.png": "b7cc959cc92e6b55ee4708790134a50c",
-  "data/tilesets/primary/general_silicon/porytiles_src/middle.png": "7fa8964f07d2368362ac74e472a8e334",
+  "data/tilesets/primary/general_silicon/porytiles_src/bottom.png": "3c5347a9b5814606244a4a09900cec4e",
+  "data/tilesets/primary/general_silicon/porytiles_src/middle.png": "8d45bd5486b193d84ad79f2df739c2fd",
   "data/tilesets/primary/general_silicon/porytiles_src/top.png": "4d03d9096adcaa6b4f7f889c97ed4fb6"
 }

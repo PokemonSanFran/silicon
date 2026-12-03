@@ -24,7 +24,7 @@
       "direction": "right"
     },
     {
-      "map": "MAP_ROUTE1",
+      "map": "MAP_ROUTE6",
       "offset": -23,
       "direction": "down"
     }
@@ -221,7 +221,7 @@
   ],
   "warp_events": [
     {
-        "warp_id": "WARP_ID_ROUTE1_TO_GROTTO_A",
+      "warp_id": "WARP_ID_ROUTE1_TO_GROTTO_A",
       "x": 50,
       "y": 5,
       "elevation": 3,
@@ -229,7 +229,7 @@
       "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE1_A"
     },
     {
-        "warp_id": "WARP_ID_ROUTE1_TO_GROTTO_B",
+      "warp_id": "WARP_ID_ROUTE1_TO_GROTTO_B",
       "x": 51,
       "y": 5,
       "elevation": 3,
