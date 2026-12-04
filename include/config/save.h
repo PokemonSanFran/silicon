@@ -22,6 +22,7 @@
 #define FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK2    TRUE   // Free up unused Pokédex seen flags (108 bytes).
 #define FREE_GCNLINKFLAGS                   TRUE   // Frees up 
 #define FREE_APPRENTICE                     TRUE   // Frees up 
+#define FREE_BERRY_CRUSH                    TRUE   // Frees up 
                                             // SaveBlock2 total: 1274 bytes
 
                                             // Grand Total: 3790
