@@ -730,8 +730,10 @@ struct SaveBlock2
     /*0xA8*/ u32 gcnLinkFlags; // Read by Pokémon Colosseum/XD
 #endif // FREE_GCNLINKFLAGS
     /*0xAC*/ u32 encryptionKey;
+#if FREE_APPRENTICE == FALSE
     /*0xB0*/ struct PlayersApprentice playerApprentice;
     /*0xDC*/ struct Apprentice apprentices[APPRENTICE_COUNT];
+#endif // FREE_APPRENTICE
     /*0x1EC*/ struct BerryCrush berryCrush;
 #if FREE_POKEMON_JUMP == FALSE
     /*0x1FC*/ struct PokemonJumpRecords pokeJump;

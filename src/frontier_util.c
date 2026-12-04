@@ -1797,10 +1797,12 @@ void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
             CopyFrontierBrainText(FALSE);
         else if (trainerId < FRONTIER_TRAINERS_COUNT)
             FrontierSpeechToString(gFacilityTrainers[trainerId].speechBefore);
+#if FREE_APPRENTICE == FALSE
         else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
             FrontierSpeechToString(gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].greeting);
         else
             BufferApprenticeChallengeText(trainerId - TRAINER_RECORD_MIXING_APPRENTICE);
+#endif // FREE_APPRENTICE
         break;
     case FRONTIER_PLAYER_LOST_TEXT:
     #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -1830,8 +1832,10 @@ void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
         {
             if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
                 FrontierSpeechToString(GetRecordedBattleEasyChatSpeech());
+#if FREE_APPRENTICE == FALSE
             else
                 FrontierSpeechToString(gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].speechWon);
+#endif // FREE_APPRENTICE
         }
         break;
     case FRONTIER_PLAYER_WON_TEXT:
@@ -1863,11 +1867,13 @@ void CopyFrontierTrainerText(u8 whichText, u16 trainerId)
                 trainerId = GetRecordedBattleApprenticeId();
                 FrontierSpeechToString(gApprentices[trainerId].speechLost);
             }
+#if FREE_APPRENTICE == FALSE
             else
             {
                 trainerId = gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id;
                 FrontierSpeechToString(gApprentices[trainerId].speechLost);
             }
+#endif // FREE_APPRENTICE
         }
         break;
     }
@@ -2837,6 +2843,7 @@ bool8 IsFrontierTrainerFemale(u16 trainerId)
     {
         facilityClass = gFacilityTrainers[trainerId].facilityClass;
     }
+#if FREE_APPRENTICE == FALSE
     else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
     {
         facilityClass = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
@@ -2845,6 +2852,9 @@ bool8 IsFrontierTrainerFemale(u16 trainerId)
     {
         facilityClass = gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass;
     }
+#else
+    facilityClass = 0;
+#endif // FREE_APPRENTICE
 
     // Search female classes.
     for (i = 0; i < ARRAY_COUNT(gTowerFemaleFacilityClasses); i++)
@@ -2966,6 +2976,7 @@ void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId)
     {
         facilityClass = gFacilityTrainers[trainerId].facilityClass;
     }
+#if FREE_APPRENTICE == FALSE
     else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
     {
         facilityClass = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
@@ -2974,6 +2985,9 @@ void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 tempVarId)
     {
         facilityClass = gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass;
     }
+#else
+    facilityClass = 0;
+#endif // FREE_APPRENTICE
 
     // Search male classes.
     for (i = 0; i < ARRAY_COUNT(gTowerMaleFacilityClasses); i++)
@@ -3057,6 +3071,7 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
     {
         facilityClass = gFacilityTrainers[trainerId].facilityClass;
     }
+#if FREE_APPRENTICE == FALSE
     else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
     {
         facilityClass = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
@@ -3065,6 +3080,9 @@ u16 GetBattleFacilityTrainerGfxId(u16 trainerId)
     {
         facilityClass = gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass;
     }
+#else
+    facilityClass = 0;
+#endif // FREE_APPRENTICE
 
     // Search male classes.
     for (i = 0; i < ARRAY_COUNT(gTowerMaleFacilityClasses); i++)
@@ -3122,6 +3140,7 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
         else
             return gFacilityClassToPicIndex[gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
@@ -3129,6 +3148,9 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
         else
             return gFacilityClassToPicIndex[gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass];
     }
+#else
+    return 0;
+#endif // FREE_APPRENTICE
 }
 
 enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
@@ -3168,6 +3190,7 @@ enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
             trainerClass = gFacilityClassToTrainerClass[gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass];
         }
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
@@ -3179,6 +3202,7 @@ enum TrainerClassID GetFrontierOpponentClass(u16 trainerId)
             trainerClass = gFacilityClassToTrainerClass[gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass];
         }
     }
+#endif // FREE_APPRENTICE
 
     return trainerClass;
 }
@@ -3207,6 +3231,7 @@ u8 GetFrontierTrainerFacilityClass(u16 trainerId)
         else
             facilityClass = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].facilityClass;
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
@@ -3214,6 +3239,9 @@ u8 GetFrontierTrainerFacilityClass(u16 trainerId)
         else
             facilityClass = gApprentices[gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id].facilityClass;
     }
+#else 
+    facilityClass = 0;
+#endif // FREE_APPRENTICE
 
     return facilityClass;
 }
@@ -3260,6 +3288,7 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
             return;
         }
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         u8 id, language;
@@ -3278,6 +3307,7 @@ void GetFrontierTrainerName(u8 *dst, u16 trainerId)
         TVShowConvertInternationalString(dst, GetApprenticeNameInLanguage(id, language), language);
         return;
     }
+#endif // FREE_APPRENTICE
 
     dst[i] = EOS;
 }

@@ -181,7 +181,9 @@ static void SetSrcLookupPointers(void)
     sRecordMixMailSave = &sRecordMixMail;
     sBattleTowerSave = &gSaveBlock2Ptr->frontier.towerPlayer;
     sLilycoveLadySave = &gSaveBlock1Ptr->lilycoveLady;
+#if FREE_APPRENTICE == FALSE
     sApprenticesSave = gSaveBlock2Ptr->apprentices;
+#endif // FREE_APPRENTICE
     sBattleTowerSave_Duplicate = &gSaveBlock2Ptr->frontier.towerPlayer;
 }
 
@@ -1055,6 +1057,7 @@ static void Task_DoRecordMixing(u8 taskId)
 
 static void GetSavedApprentices(struct Apprentice *dst, struct Apprentice *src)
 {
+#if FREE_APPRENTICE == FALSE
     s32 i, id;
     s32 apprenticeSaveId, oldPlayerApprenticeSaveId;
     s32 numOldPlayerApprentices, numMixApprentices;
@@ -1105,6 +1108,7 @@ static void GetSavedApprentices(struct Apprentice *dst, struct Apprentice *src)
             dst[1] = src[((gSaveBlock2Ptr->playerApprentice.saveId + 1) % (APPRENTICE_COUNT - 1) + 1)];
         break;
     }
+#endif // FREE_APPRENTICE
 }
 
 void GetPlayerHallRecords(struct PlayerHallRecords *dst)
@@ -1146,6 +1150,7 @@ void GetPlayerHallRecords(struct PlayerHallRecords *dst)
     }
 }
 
+#if FREE_APPRENTICE == FALSE
 static bool32 IsApprenticeAlreadySaved(struct Apprentice *mixApprentice, struct Apprentice *apprentices)
 {
     s32 i;
@@ -1159,9 +1164,11 @@ static bool32 IsApprenticeAlreadySaved(struct Apprentice *mixApprentice, struct 
 
     return FALSE;
 }
+#endif // FREE_APPRENTICE
 
 static void ReceiveApprenticeData(struct Apprentice *records, size_t recordSize, u32 multiplayerId)
 {
+#if FREE_APPRENTICE == FALSE
     s32 i, numApprentices, apprenticeId;
     struct Apprentice *mixApprentice;
     u32 mixIndices[MAX_LINK_PLAYERS];
@@ -1196,6 +1203,7 @@ static void ReceiveApprenticeData(struct Apprentice *records, size_t recordSize,
         gSaveBlock2Ptr->playerApprentice.saveId = (gSaveBlock2Ptr->playerApprentice.saveId + 2) % (APPRENTICE_COUNT - 1);
         break;
     }
+#endif // FREE_APPRENTICE
 }
 
 #if FREE_RECORD_MIXING_HALL_RECORDS == FALSE
