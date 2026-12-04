@@ -197,6 +197,7 @@ struct TypeInfo
     //enum Item plate;
     enum Item memory;
     enum Item zCrystal;
+    u16 zCrystalItemFlag; // siliconQuests
     //enum Item teraShard;
     //u16 arceusForm;
     enum SiliconFrontierSparringTypes sparringType;

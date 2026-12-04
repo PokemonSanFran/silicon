@@ -184,5 +184,6 @@
       "script": "LockedOut_PreventPlayer_Script"
     }
   ],
-  "bg_events": []
+  "bg_events": [],
+  "night_music": "MUS_PETAROSA_BOROUGH_NIGHT"
 }

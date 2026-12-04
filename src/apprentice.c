@@ -57,8 +57,10 @@
  *   and the current Apprentice is stored in struct PlayersApprentice playerApprentice of SaveBlock2
  */
 
+#if FREE_APPRENTICE == FALSE
 #define PLAYER_APPRENTICE gSaveBlock2Ptr->playerApprentice
 #define CURRENT_QUESTION_NUM  PLAYER_APPRENTICE.questionsAnswered - NUM_WHICH_MON_QUESTIONS
+#endif // FREE_APPRENTICE
 
 struct ApprenticePartyMovesData
 {
@@ -81,13 +83,13 @@ COMMON_DATA struct ApprenticeQuestionData *gApprenticeQuestionData = NULL;
 COMMON_DATA void (*gApprenticeFunc)(void) = NULL;
 
 // This file's functions.
+#if FREE_APPRENTICE == FALSE
 static u16 GetRandomAlternateMove(u8 monId);
 static bool8 TrySetMove(u8 monId, enum Move move);
 static void CreateChooseAnswerTask(bool8 noBButton, u8 itemsCount, u8 windowId);
 static u8 CreateAndShowWindow(u8 left, u8 top, u8 width, u8 height);
 static void RemoveAndHideWindow(u8 windowId);
 static void ExecuteFuncAfterButtonPress(void (*func)(void));
-
 static void Script_GivenApprenticeLvlMode(void);
 static void Script_SetApprenticeLvlMode(void);
 static void Script_SetApprenticeId(void);
@@ -114,9 +116,13 @@ static void SetSavedApprenticeTrainerGfxId(void);
 static void SetPlayerApprenticeTrainerGfxId(void);
 static void GetShouldApprenticeLeave(void);
 static void ShiftSavedApprentices(void);
+#else
+static void Nop(void){}
+#endif // FREE_APPRENTICE
 
 #include "data/battle_frontier/apprentice.h"
 
+#if FREE_APPRENTICE == FALSE
 void BufferApprenticeChallengeText(u8 saveApprenticeId)
 {
     u8 i, num;
@@ -132,6 +138,7 @@ void BufferApprenticeChallengeText(u8 saveApprenticeId)
     challengeText = sApprenticeChallengeTexts[gSaveBlock2Ptr->apprentices[saveApprenticeId].id];
     StringExpandPlaceholders(gStringVar4, challengeText);
 }
+#endif // FREE_APPRENTICE
 
 void Apprentice_ScriptContext_Enable(void)
 {
@@ -151,6 +158,7 @@ void ResetApprenticeStruct(struct Apprentice *apprentice)
 
 void ResetAllApprenticeData(void)
 {
+#if FREE_APPRENTICE == FALSE
     u8 i, j;
 
     PLAYER_APPRENTICE.saveId = 0;
@@ -170,8 +178,10 @@ void ResetAllApprenticeData(void)
     }
 
     Script_ResetPlayerApprentice();
+#endif // FREE_APPRENTICE
 }
 
+#if FREE_APPRENTICE == FALSE
 static bool8 GivenApprenticeLvlMode(void)
 {
     return (PLAYER_APPRENTICE.lvlMode != 0);
@@ -662,7 +672,6 @@ static void Task_ChooseAnswer(u8 taskId)
     DestroyTask(taskId);
     ScriptContext_Enable();
 }
-
 static u8 CreateAndShowWindow(u8 left, u8 top, u8 width, u8 height)
 {
     u8 windowId;
@@ -692,6 +701,7 @@ static void CreateChooseAnswerTask(bool8 noBButton, u8 answers, u8 windowId)
 
     gTasks[taskId].tWindowId = windowId;
 }
+#endif // FREE_APPRENTICE
 
 #undef tNoBButton
 #undef tWrapAround
@@ -702,6 +712,7 @@ void CallApprenticeFunction(void)
     sApprenticeFunctions[gSpecialVar_0x8004]();
 }
 
+#if FREE_APPRENTICE == FALSE
 static void Script_ResetPlayerApprentice(void)
 {
     u8 i;
@@ -1236,6 +1247,7 @@ static void GetShouldApprenticeLeave(void)
 {
     gSpecialVar_0x8004 = TRUE;
 }
+#endif // FREE_APPRENTICE
 
 const u8 *GetApprenticeNameInLanguage(u32 apprenticeId, enum Language language)
 {
@@ -1265,6 +1277,7 @@ static void UNUSED Task_SwitchToFollowupFuncAfterButtonPress(u8 taskId)
         SwitchTaskToFollowupFunc(taskId);
 }
 
+#if FREE_APPRENTICE == FALSE
 static void Task_ExecuteFuncAfterButtonPress(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON) || JOY_NEW(B_BUTTON))
@@ -1281,6 +1294,7 @@ static void ExecuteFuncAfterButtonPress(void (*func)(void))
     gTasks[taskId].data[0] = (u32)(func);
     gTasks[taskId].data[1] = (u32)(func) >> 16;
 }
+#endif // FREE_APPRENTICE
 
 static void UNUSED ExecuteFollowupFuncAfterButtonPress(TaskFunc task)
 {

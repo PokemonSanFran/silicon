@@ -21,8 +21,11 @@
 #define FREE_RECORD_MIXING_HALL_RECORDS     TRUE   // Frees up hall records for record mixing (1032 bytes).
 #define FREE_EXTRA_SEEN_FLAGS_SAVEBLOCK2    TRUE   // Free up unused Pokédex seen flags (108 bytes).
 #define FREE_EMERALD_BATTLE_FRONTIER        TRUE   // siliconFrontier: Disables everything in the Battle Frontier except the pieces that are getting used in Silicon.
-#define FREE_DISABLE_GCNLINK                TRUE   // siliconFrontier: Disables everything using gcnLinkFlags
-#define FREE_CONTEST_LINK_RESULTS           TRUE   // siliconFrontier: Disables everything using contestLinkResults
+#define FREE_GCNLINKFLAGS                   TRUE   // Frees up GCN Link Flags used for Colosseum (4 bytes).
+#define FREE_APPRENTICE                     TRUE   // Frees up the apprentice data (316 bytes).
+#define FREE_BERRY_CRUSH                    TRUE   // Frees up the berry crush save data (16 bytes).
+#define FREE_BERRY_PICK                     TRUE   // Frees up Dodrio Berry Pick data (16 bytes).
+#define FREE_CONTEST_LINK_RESULTS           TRUE   // Frees up Contest link records (40 bytes).
                                             // SaveBlock2 total: 1274 bytes
 
                                             // Grand Total: 3790

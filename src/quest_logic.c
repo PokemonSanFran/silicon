@@ -6766,3 +6766,394 @@ void DebugQuest_WallaceArmy(u8 state)
             break;
     }
 }
+
+// ***********************************************************************
+// Quest: Alola from Alola
+// ***********************************************************************
+
+void DebugQuest_AlohaFromAlola_GiveMon(void)
+{
+    struct PokemonTemplate monTemplate =
+    {
+        .level = 50,
+        .nature = NATURE_RANDOM,
+        .abilityNum = NUM_ABILITY_PERSONALITY,
+        .gender = MON_GENDER_RANDOM,
+        .isShiny = SHINY_MODE_RANDOM,
+        .moves= {MOVE_CELEBRATE,MOVE_NONE,MOVE_NONE,MOVE_NONE},
+        .evs = {85,85,85,85,85,85},
+        .ivs = {0,0,0,0,0,0},
+        .origin = GIFTMON_ORIGIN,
+    };
+
+    for (u32 monIndex = 0; monIndex < ALOHAFROMALOLA_PARTY_REQUIREMENT; monIndex++)
+    {
+        u32 species = SPECIES_MEWTWO;
+        while (IsSpeciesFromAlola(species) == FALSE)
+            species = Random() % RESIDO_DEX_COUNT;
+
+        monTemplate.species = species;
+        ScriptGiveMonParameterized(B_SIDE_PLAYER,PARTY_SIZE,&monTemplate);
+    }
+}
+
+void AlolaFromAlola_ChangeAllOverworldZCrystals(bool32 shouldHide)
+{
+    for (u32 crystalIndex = 0; crystalIndex < NUMBER_OF_MON_TYPES; crystalIndex++)
+    {
+        u32 flag = gTypesInfo[crystalIndex].zCrystalItemFlag;
+
+        if (flag == 0)
+            continue;
+
+        if (shouldHide)
+            FlagSet(flag);
+        else
+            FlagClear(flag);
+    }
+}
+
+void AlolaFromAlola_HideAllOverworldZCrystals(void)
+{
+    AlolaFromAlola_ChangeAllOverworldZCrystals(TRUE);
+}
+
+void AlolaFromAlola_ShowAllOverworldZCrystals(void)
+{
+    AlolaFromAlola_ChangeAllOverworldZCrystals(FALSE);
+}
+
+
+void DebugQuest_AlohaFromAlola(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_ALOHAFROMALOLA_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_YoungPadawan(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_STARTED:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_LOST_EMRYS_Z_RING);
+            SetTrainerDiscovered(TRAINER_EMRYS_ALOHAFROMALOLA_1);
+            QuestMenu_ScriptSetActive(QUEST_ALOHAFROMALOLA);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_NOT_READY:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_USED_Z_MOVE);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_HAS_MONS:
+            DebugQuest_AlohaFromAlola_GiveMon();
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_REWARD:
+            VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_EXHIBITION_BATTLE_END);
+            SetTrainerDiscovered(TRAINER_EMRYS_ALOHAFROMALOLA_2);
+            AddMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_ALOHA_FROM_ALOLA_REWARD);
+            QuestMenu_ScriptSetReward(QUEST_ALOHAFROMALOLA);
+            break;
+        case STATE_QUEST_ALOHAFROMALOLA_COMPLETE:
+            AlolaFromAlola_ShowAllOverworldZCrystals();
+            AddBagItem(ITEM_QUEST_ALOHA_FROM_ALOLA_REWARD,1);
+            QuestMenu_ScriptSetComplete(QUEST_ALOHAFROMALOLA);
+            break;
+    }
+}
+bool8 AlohaFromAlola_GetPartyStatus(void)
+{
+    u32 partyCount = gPartiesCount[B_TRAINER_PLAYER];
+    u32 alolaCount = 0;
+
+    for (u32 partySlot = 0; partySlot < partyCount; partySlot++)
+    {
+        struct Pokemon *pokemon = &gParties[B_TRAINER_PLAYER][partySlot];
+
+        if (!GetMonData(pokemon, MON_DATA_SANITY_HAS_SPECIES))
+            continue;
+
+        if (GetMonData(pokemon, MON_DATA_IS_EGG))
+            continue;
+
+        enum Species species = (GetMonData(pokemon,MON_DATA_SPECIES));
+
+        if (IsSpeciesFromAlola(species) == FALSE)
+            continue;
+
+        alolaCount++;
+    }
+
+    return (alolaCount >= ALOHAFROMALOLA_PARTY_REQUIREMENT);
+}
+
+void Script_AlohaFromAlola_GetPartyStatus(void)
+{
+    gSpecialVar_Result = AlohaFromAlola_GetPartyStatus();
+}
+
+void AlolaFromAlolaGenerateMon(void)
+{
+    enum Species species = SPECIES_QUEST_ALOHA_FROM_ALOLA;
+    u32 level = LEVEL_QUEST_ALOHA_FROM_ALOLA;
+    u32 power = 0;
+    enum Move generatedMove = MOVE_NONE;
+
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(species);
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].level > level)
+            break;
+
+        enum Move move = learnset[i].move;
+        u32 tempPower = GetMovePower(move);
+
+        if (tempPower <= power)
+            continue;
+
+        generatedMove = move;
+        power = tempPower;
+    }
+
+    const u16 *teachableLearnset = GetSpeciesTeachableLearnset(species);
+    for (u32 i = 0; teachableLearnset[i] != MOVE_UNAVAILABLE; i++)
+    {
+        enum Move move = teachableLearnset[i];
+        u32 tempPower = GetMovePower(move);
+
+        if (tempPower <= power)
+            continue;
+
+        generatedMove = move;
+        power = tempPower;
+    }
+
+    enum Item generatedItem = gTypesInfo[GetMoveType(generatedMove)].zCrystal;
+
+    struct PokemonTemplate monTemplate =
+    {
+        .species = SPECIES_QUEST_ALOHA_FROM_ALOLA,
+        .level = level,
+        .heldItem = generatedItem,
+        .ball = BALL_TIMER,
+        .nature = NATURE_RANDOM,
+        .abilityNum = NUM_ABILITY_PERSONALITY,
+        .gender = MON_GENDER_RANDOM,
+        .isShiny = SHINY_MODE_RANDOM,
+        .moves= {generatedMove,MOVE_NONE,MOVE_NONE,MOVE_NONE},
+        .evs = {6,252,0,252,0,0},
+        .ivs = {31,31,31,31,31,31},
+        .origin = GIFTMON_ORIGIN,
+    };
+
+    ScriptGiveMonParameterized(B_SIDE_PLAYER,PARTY_SIZE,&monTemplate);
+}
+
+void TryIncrementAlohaFromAlolaQuestState(enum BattlerId battler)
+{
+    if (GetBattlerAtPosition(B_POSITION_PLAYER_LEFT) != battler)
+        return;
+
+    if (IsQuestActiveState(QUEST_ALOHAFROMALOLA) == FALSE)
+        return;
+
+    if (TRAINER_BATTLE_PARAM.opponentA != TRAINER_EMRYS_ALOHAFROMALOLA_1 && TRAINER_BATTLE_PARAM.opponentB != TRAINER_EMRYS_ALOHAFROMALOLA_1)
+        return;
+
+    if (VarGet(VAR_EMRYS_STATE) >= EMRYS_QUEST_PROGRESS_USED_Z_MOVE)
+        return;
+
+    VarSet(VAR_EMRYS_STATE,EMRYS_QUEST_PROGRESS_USED_Z_MOVE);
+}
+
+bool32 IsCurrentBattleAlolaExhibition(void)
+{
+    return (FlagGet(FLAG_ALOLA_BATTLE));
+}
+
+// ***********************************************************************
+// Quest: Building an Exhibit
+// ***********************************************************************
+
+void Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_BUILDINGANEXHIBIT);
+}
+
+void BuildingAExhibit_BufferUsulMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_NONE;
+    u32 movePower = GetMovePower(MOVE_NONE), species = SPECIES_NONE, trainer = TRAINER_CHAMPION_USUL;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower <= movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
+
+void BuildingAExhibit_BufferTalaMostPowerfulAttackAndMove(void)
+{
+    enum Move move = MOVE_HEAT_WAVE;
+    u32 level = 0;
+    u32 movePower = GetMovePower(move), species = SPECIES_NONE, trainer = TRAINER_TALA;
+
+    for (u32 index = 0; index < PARTY_SIZE; index++)
+    {
+        const struct TrainerMon mon = gTrainers[GetCurrentDifficultyLevel()][trainer].party[index];
+
+        if (SanitizeSpeciesId(mon.species) == SPECIES_NONE)
+            break;
+
+        if (mon.lvl <= level)
+            continue;
+
+        level = mon.lvl;
+
+        for (u32 moveIndex = 0; moveIndex < MAX_MON_MOVES; moveIndex++)
+        {
+            u32 tempMove = mon.moves[moveIndex];
+
+            if (GetMoveType(tempMove) != TYPE_FIRE)
+                continue;
+
+            u32 tempMovePower = GetMovePower(tempMove);
+
+            if (tempMovePower < movePower)
+                continue;
+
+            move = tempMove;
+            movePower = tempMovePower;
+            species = mon.species;
+        }
+    }
+
+    StringCopy(gStringVar1,GetSpeciesName(species));
+    StringCopy(gStringVar2,GetMoveName(move));
+}
+
+void DebugQuest_BuildingAExhibit(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_YoungPadawan(JUMP_DEBUG);
+            QuestMenu_SetupQuestState(QUEST_ALOHAFROMALOLA,STATE_QUEST_ALOHAFROMALOLA_COMPLETE);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_STARTED:
+            AddMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_BUILDINGANEXHIBIT);
+            QuestMenu_ScriptSetActive(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD:
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD:
+            QuestMenu_GetSetSubquestState(QUEST_BUILDINGANEXHIBIT, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_BuildingAnExhibit_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_BUILDINGANEXHIBIT);
+            break;
+        case STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE:
+            QuestMenu_ScriptSetComplete(QUEST_BUILDINGANEXHIBIT);
+            break;
+            break;
+    }
+}
+
+// ***********************************************************************
+// Quest: Shutdown Medicine Man
+// ***********************************************************************
+
+void Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_SHUTDOWNMEDICINEMAN);
+}
+
+void DebugQuest_ShutdownMedicineMan(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_TheStrikeStrikesBack(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_STARTED:
+            QuestMenu_ScriptSetActive(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERA:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERA:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERB:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERB:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERC:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERC:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERD:
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERD:
+            RemoveMoney(&gSaveBlock1Ptr->money,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_ENHANCED);
+            QuestMenu_GetSetSubquestState(QUEST_SHUTDOWNMEDICINEMAN, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_ShutdownMedicineMan_CountRemainingSubquestsTryProgressReward();
+            AddBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,1);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+        case STATE_QUEST_SHUTDOWNMEDICINEMAN_COMPLETE:
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,1);
+            RemoveBagItem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,1);
+            QuestMenu_ScriptSetComplete(QUEST_SHUTDOWNMEDICINEMAN);
+            break;
+            break;
+    }
+}

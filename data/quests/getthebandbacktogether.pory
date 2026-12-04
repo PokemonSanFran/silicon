@@ -158,7 +158,8 @@ script Quest_Getthebandbacktogether_Complete_GetthebandbacktogetherbikerA
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("Oh finally! I’m gonna go check it out now."),,SPEAKER_GETTHEBANDBACKTOGETHERBIKERA)
     closemessage
-    applymovement(LOCALID_GETTHEBANDBACKTOGETHERBIKERA, moves(walk_up * 6))
+    moveobjecttocoords(LOCALID_GETTHEBANDBACKTOGETHERBIKERA,28,25,DIR_SOUTH)
+    delay(24)
     fadeandremovelasttalked
     release
     end

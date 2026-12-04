@@ -178,34 +178,34 @@ static const struct SubQuest sHybridCulture_Sub[QUEST_HYBRIDCULTURE_SUB_COUNT] =
 
 static const struct SubQuest sBuildingAnExhibit_Sub[QUEST_BUILDINGANEXHIBIT_SUB_COUNT] = {
     sub_quest(19,
-            gText_Quest_BuildingAnExhibit_Sub1_Name,
-            gText_Quest_BuildingAnExhibit_Sub1_Desc,
-            gText_Quest_BuildingAnExhibit_Sub1_Map,
-            OBJ_EVENT_GFX_YOUNGSTER,
+            COMPOUND_STRING("Bobblehead"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Halerba City"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERA,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(20,
-            gText_Quest_BuildingAnExhibit_Sub2_Name,
-            gText_Quest_BuildingAnExhibit_Sub2_Desc,
-            gText_Quest_BuildingAnExhibit_Sub2_Map,
-            OBJ_EVENT_GFX_HIKER,
+            COMPOUND_STRING("Cape"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Irisina Town"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERB,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(21,
-            gText_Quest_BuildingAnExhibit_Sub3_Name,
-            gText_Quest_BuildingAnExhibit_Sub3_Desc,
-            gText_Quest_BuildingAnExhibit_Sub3_Map,
-            OBJ_EVENT_GFX_BEAUTY,
+            COMPOUND_STRING("Glass"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Cresalta Vista"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERC,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
     sub_quest(22,
-            gText_Quest_BuildingAnExhibit_Sub4_Name,
-            gText_Quest_BuildingAnExhibit_Sub4_Desc,
-            gText_Quest_BuildingAnExhibit_Sub4_Map,
-            OBJ_EVENT_GFX_OLD_MAN,
+            COMPOUND_STRING("Ticket Stub"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Oroland"),
+            OBJ_EVENT_GFX_EXHIBITITEMHOLDERD,
             QUEST_SPRITE_TYPE_OBJECT,
             COMPOUND_STRING("Found")
             ),
@@ -1504,6 +1504,42 @@ static const struct SubQuest sFreeTheInnocent_Sub[QUEST_FREETHEINNOCENT_SUB_COUN
     sub_quest(187, COMPOUND_STRING("Boba in Trash"), COMPOUND_STRING("FindtheguiltyvictimB's cup of boba was in the trash. It's from the shop in Cresalta Vista!"), COMPOUND_STRING("???"), ITEM_QUEST_FREETHEINNOCENT_BOBA, QUEST_SPRITE_TYPE_ITEM, COMPOUND_STRING("")),
     sub_quest(188, COMPOUND_STRING("Cresalta Boba"), COMPOUND_STRING("Freetheinnocentbobacashier remembers FindtheguiltyvictimB eating a Spiked Concha that day."), COMPOUND_STRING("???"), ITEM_QUEST_FREETHEINNOCENT_ALIBI, QUEST_SPRITE_TYPE_ITEM, COMPOUND_STRING("")),
 };
+
+static const struct SubQuest sShutdownMedicineMan_Sub[QUEST_SHUTDOWNMEDICINEMAN_SUB_COUNT] = {
+    sub_quest(189,
+            COMPOUND_STRING("Chill Out Cone"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Wishaast Lake"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_A,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(190,
+            COMPOUND_STRING("Chronic Crepe"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Sharprise Stadium"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_B,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(191,
+            COMPOUND_STRING("Simple Sable"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Oroland"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_C,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(192,
+            COMPOUND_STRING("Puff Pass Pastry"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Mermereza City"),
+            ITEM_QUEST_SHUTDOWNMEDICINEMAN_ENHANCED_D,
+            QUEST_SPRITE_TYPE_ITEM,
+            COMPOUND_STRING("Found")
+            ),
+};
+
 ////////////////////////END SUBQUEST CUSTOMIZATION/////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -3113,14 +3149,109 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_SHUTDOWNMEDICINEMAN] =
     {
-        .name = gText_Quest_ShutDownMedicineMan_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_ShutDownMedicineMan_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_ShutDownMedicineMan_DoneDesc,
-        .map = gText_Quest_ShutDownMedicineMan_Map,
-        .sprite = OBJ_EVENT_GFX_RICH_BOY,
+        .name = COMPOUND_STRING("Shutdown Medicine Man"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Buy from all the different vendors around Resido to help BD improve her product!"),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("BD is going to use your market research to improve her products."),
+        .map = COMPOUND_STRING("Cresalta Vista"),
+        .sprite = OBJ_EVENT_GFX_BD,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
-        .subquests = NULL,
-        .numSubquests = 0
+        .subquests = sShutdownMedicineMan_Sub,
+        .numSubquests = QUEST_SHUTDOWNMEDICINEMAN_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERA] =
+            {
+                .name = COMPOUND_STRING("Before A"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_A),
+                .x = 6,
+                .y = 26,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERA] =
+            {
+                .name = COMPOUND_STRING("After A"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_A),
+                .x = 6,
+                .y = 26,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERB] =
+            {
+                .name = COMPOUND_STRING("Before B"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_B),
+                .x = 7,
+                .y = 12,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERB] =
+            {
+                .name = COMPOUND_STRING("After B"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_B),
+                .x = 7,
+                .y = 12,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERC] =
+            {
+                .name = COMPOUND_STRING("Before C"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_C),
+                .x = 25,
+                .y = 19,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERC] =
+            {
+                .name = COMPOUND_STRING("After C"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_C),
+                .x = 25,
+                .y = 19,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_BEFORE_SHUTDOWNMEDICINEMANDEALERD] =
+            {
+                .name = COMPOUND_STRING("Before D"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_D),
+                .x = 10,
+                .y = 16,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_AFTER_SHUTDOWNMEDICINEMANDEALERD] =
+            {
+                .name = COMPOUND_STRING("After D"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_D),
+                .x = 10,
+                .y = 16,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+            [STATE_QUEST_SHUTDOWNMEDICINEMAN_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_ShutdownMedicineMan,
+                side_quest_map(MAP_QUEST_SHUTDOWNMEDICINEMAN_ORIGIN),
+                .warpId = WARP_ID_CRESALTA_VISTA_TO_SHOP_UNION,
+            },
+        },
     },
     [QUEST_BUILDINGSCOPE] =
     {
@@ -3711,7 +3842,7 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     {
         .name = COMPOUND_STRING("Hybrid Culture"),
         .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING(""),
-        .desc[FLAG_GET_REWARD] = COMPOUND_STRING("Shinzo is waiting to thank you outside the Tora Town Gym."),
+        .desc[FLAG_GET_REWARD] = COMPOUND_STRING("Shinzo is waiting to thank you outside the {STR_VAR_1} Gym."),
         .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You helped Shinzo see the value of Resido culture."),
         .descFunc = GetQuestDesc_HybridCulture,
         .map = COMPOUND_STRING("Tora Town"),
@@ -3848,25 +3979,172 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_ALOHAFROMALOLA] =
     {
-        .name = gText_Quest_AlohaFromAlola_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_AlohaFromAlola_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_AlohaFromAlola_DoneDesc,
-        .map = gText_Quest_AlohaFromAlola_Map,
+        .name = COMPOUND_STRING("Aloha From Alola"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Defeat Emrys in a practice battle to demonstrate you can handle the power of Z-Moves."),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You performed in Emrys’ Z-Power Exhibition!"),
+        .descFunc = GetQuestDesc_AlohaFromAlola,
+        .map = COMPOUND_STRING("Perlacia City Museum"),
         .sprite = OBJ_EVENT_GFX_EMRYS,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
         .subquests = NULL,
-        .numSubquests = 0
+        .numSubquests = 0,
+        .states =
+        {
+            [STATE_QUEST_ALOHAFROMALOLA_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BEGINNING),
+                .warpId = WARP_ID_PERLACIA_CITY_TO_GYM_1,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BEGINNING),
+                .warpId = WARP_ID_PERLACIA_CITY_TO_GYM_1,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_NOT_READY] =
+            {
+                .name = COMPOUND_STRING("Not Ready"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BATTLE),
+                .warpId = WARP_ID_PERLACIA_EXHIBITION_TO_MUSEUM,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_HAS_MONS] =
+            {
+                .name = COMPOUND_STRING("Has Mons"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_BATTLE),
+                .warpId = WARP_ID_PERLACIA_EXHIBITION_TO_MUSEUM,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_REWARD),
+                .warpId = WARP_ID_PERLACIA_MUSEUM_TO_EXHIBITION,
+            },
+            [STATE_QUEST_ALOHAFROMALOLA_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_AlohaFromAlola,
+                side_quest_map(MAP_QUEST_ALOHAFROMALOLA_REWARD),
+                .warpId = WARP_ID_PERLACIA_MUSEUM_TO_EXHIBITION,
+            },
+        },
     },
     [QUEST_BUILDINGANEXHIBIT] =
     {
-        .name = gText_Quest_BuildingAnExhibit_Name,
-        .desc[FLAG_GET_ACTIVE] = gText_Quest_BuildingAnExhibit_Desc,
-        .desc[FLAG_GET_COMPLETED] = gText_Quest_BuildingAnExhibit_DoneDesc,
-        .map = gText_Quest_BuildingAnExhibit_Map,
+        .name = COMPOUND_STRING("Building an Exhibit"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Track down all of the items for Emrys’ {STR_VAR_1} exhibit."),
+        .desc[FLAG_GET_REWARD] = COMPOUND_STRING(""),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You weren’t able to get any of Emrys’ items, but they didn’t seem too upset about it."),
+        .descFunc = GetQuestDesc_BuildingAnExhibit,
+        .map = COMPOUND_STRING("Route 98"),
         .sprite = OBJ_EVENT_GFX_EMRYS,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
         .subquests = sBuildingAnExhibit_Sub,
-        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT
+        .numSubquests = QUEST_BUILDINGANEXHIBIT_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_BUILDINGANEXHIBIT_NOT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 27,
+                .y = 22,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERA] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholdera"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERA),
+                .x = 13,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERB] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderb"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERB),
+                .x = 15,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERC] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderc"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERC),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_BEFORE_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("Before Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_AFTER_EXHIBITITEMHOLDERD] =
+            {
+                .name = COMPOUND_STRING("After Exhibititemholderd"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_EXHIBITITEMHOLDERD),
+                .x = 16,
+                .y = 25,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+            [STATE_QUEST_BUILDINGANEXHIBIT_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_BuildingAExhibit,
+                side_quest_map(MAP_QUEST_BUILDINGANEXHIBIT_START),
+                .x = 0,
+                .y = 0,
+            },
+        },
     },
     [QUEST_PEN_TEST] =
     {

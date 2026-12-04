@@ -2,6 +2,7 @@
 #include "clock.h"
 #include "new_game.h"
 #include "random.h"
+#include "quest_logic.h" // siliconQuests
 #include "clock.h"
 #include "pokemon.h"
 #include "roamer.h"
@@ -218,9 +219,9 @@ void NewGameInitData(void)
     ClearSav3();
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
-#if FREE_DISABLE_GCNLINK == FALSE
+#if FREE_GCNLINKFLAGS == FALSE
     gSaveBlock2Ptr->gcnLinkFlags = 0;
-#endif
+#endif // FREE_GCNLINKFLAGS
     // Start siliconStarter
     //InitPlayerTrainerId();
     InitPlayerTrainerId();
@@ -289,14 +290,19 @@ void NewGameInitData(void)
     ClearFollowerNPCData();
     HiddenGrotto_SetAllSecretFlags(); // hiddenGrotto
     ResetSavedGrottoMon();
+    AlolaFromAlola_HideAllOverworldZCrystals(); //siliconQuests
 }
 
 static void ResetMiniGamesRecords(void)
 {
+#if FREE_BERRY_CRUSH == FALSE
     CpuFill16(0, &gSaveBlock2Ptr->berryCrush, sizeof(struct BerryCrush));
     SetBerryPowder(&gSaveBlock2Ptr->berryCrush.berryPowderAmount, 0);
     ResetPokemonJumpRecords();
+#endif // FREE_BERRY_CRUSH == FALSE
+#if FREE_BERRY_PICK == FALSE
     CpuFill16(0, &gSaveBlock2Ptr->berryPick, sizeof(struct BerryPickingResults));
+#endif // FREE_BERRY_PICK == FALSE
 // Start siliconMerge
 }
 

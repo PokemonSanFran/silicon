@@ -1209,10 +1209,6 @@ const u8 gText_DontCare[] = _("Either one.");
 // Start Secret Lab Discovery
 const u8 gText_WantToUseDig[] = _("Do you want to use Dig here?");
 // End Secret Lab Discovery
-// Start QuestAnnounce
-const u8 gText_QuestActive[] = _("active");
-const u8 gText_QuestComplete[] = _("complete");
-// End QuestAnnounce
 // Start Quest_Restorezenzugym
 const u8 gText_PokemonPsychoShift[] = _("a Pokemon that knows \nthe move Psycho Shift");
 const u8 gText_PokemonEffectSpore[] = _("a Pokemon that has \nthe ability Effect Spore");

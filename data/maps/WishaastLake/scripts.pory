@@ -1,6 +1,7 @@
 mapscripts WishaastLake_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         call(WishaastLake_ObjectVisibility_Script)
+        call_if_quest_complete(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_HideShutdownMedicineManDealerA)
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         FLAG_VISITED_WISHAAST_LAKE, FALSE: Generic_Mappreview
@@ -37,4 +38,59 @@ script WishaastLake_InteractEleanor_Event_Script {
 
     release
 	end
+}
+
+script WishaastLake_Dialogue_VendorNotEnoughSpace
+{
+    msgbox(format("Make room in your bag for a {STR_VAR_1}!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script WishaastLake_Dialogue_VendorNotEnoughMoney
+{
+    msgbox(format("I can't make the price any lower!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script WishaastLake_Dialogue_VendorRefuse
+{
+    msgbox(format("You sure?"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script WishaastLake_Dialogue_Vendor
+{
+    lock
+    faceplayer
+    showmoneybox(0,0)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    msgbox(format("Want a cold {STR_VAR_1}? Only ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    call_if_quest_active(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_TryOfferDrugsA)
+    yesnobox(20,8)
+    goto_if_eq(VAR_RESULT,NO,WishaastLake_Dialogue_VendorRefuse)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    goto_if_eq(VAR_RESULT,FALSE,WishaastLake_Dialogue_VendorNotEnoughMoney)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_WISHAAST_LAKE_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_A)
+    release
+    end
 }

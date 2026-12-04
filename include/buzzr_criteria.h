@@ -114,5 +114,9 @@ void ZapCriteria_TowerRaidStarted(void);
 void ZapCriteria_WallaceArmy_HasSeenCancelledZap(void);
 void ZapCriteria_IsWallaceArmyComplete(void);
 void ZapCriteria_RegularZap(void);
+void ZapCriteria_HasPlayerBattledTala(void);
+void ZapCriteria_HasPlayerBattledEmrysWithZMoves(void);
+void ZapCriteria_IsShutdownMedicineManIncomplete(void);
+void ZapCriteria_IsShutdownMedicineManComplete(void);
 
 #endif // GUARD_BUZZR_CRITERIA_H

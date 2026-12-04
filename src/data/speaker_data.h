@@ -3235,4 +3235,81 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_WOMAN,
     },
+    [SPEAKER_MUSEUM_DONOR1] =
+    {
+        .name = COMPOUND_STRING("Museumdonor1"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_JANINE,
+    },
+    [SPEAKER_MUSEUM_DONOR2] =
+    {
+        .name = COMPOUND_STRING("Museumdonor2"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_JUGGLER,
+    },
+    [SPEAKER_MUSEUM_DONOR3] =
+    {
+        .name = COMPOUND_STRING("Museumdonor3"),
+        .title = COMPOUND_STRING("Museum Donor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_EUSINE,
+    },
+    [SPEAKER_EXHIBITITEMHOLDERA] =
+    {
+        .name = COMPOUND_STRING("ExhibititemholderA"),
+        .title = COMPOUND_STRING("???"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_EUSINE,
+    },
+    [SPEAKER_EXHIBITITEMHOLDERB] =
+    {
+        .name = COMPOUND_STRING("ExhibititemholderB"),
+        .title = COMPOUND_STRING("???"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_BIRD_KEEPER,
+    },
+    [SPEAKER_EXHIBITITEMHOLDERC] =
+    {
+        .name = COMPOUND_STRING("ExhibititemholderC"),
+        .title = COMPOUND_STRING("???"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_BEAUTY,
+    },
+    [SPEAKER_EXHIBITITEMHOLDERD] =
+    {
+        .name = COMPOUND_STRING("ExhibititemholderD"),
+        .title = COMPOUND_STRING("???"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_LI,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERA] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerA"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ACE_TRAINER_F,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERB] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerB"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_FIREBREATHER,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERC] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerC"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_ACE_TRAINER_M,
+    },
+    [SPEAKER_SHUTDOWNMEDICINEMANDEALERD] =
+    {
+        .name = COMPOUND_STRING("ShutdownmedicinemandealerD"),
+        .title = COMPOUND_STRING("Vendor"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_FISHERMAN,
+    },
 };

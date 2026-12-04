@@ -25,13 +25,13 @@ const struct Trainer gBattlePartners[DIFFICULTY_COUNT][PARTNER_COUNT] =
 
 void FillPartnerParty(u16 trainerId)
 {
-    s32 i, j;
 #if FREE_EMERALD_BATTLE_FRONTIER == FALSE
+    s32 i, j;
     u32 ivs, level;
     u16 monId;
     u8 trainerName[(PLAYER_NAME_LENGTH * 3) + 1];
 #else // siliconFrontier
-
+    s32 i;
 #endif // siliconFrontier
 
     SetFacilityPtrsGetLevel();
@@ -108,6 +108,7 @@ void FillPartnerParty(u16 trainerId)
 #endif // siliconFrontier
         }
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         trainerId -= TRAINER_RECORD_MIXING_APPRENTICE;
@@ -120,4 +121,5 @@ void FillPartnerParty(u16 trainerId)
             SetMonData(&gParties[B_TRAINER_PARTNER][i], MON_DATA_OT_GENDER, &j);
         }
     }
+#endif // FREE_APPRENTICE
 }

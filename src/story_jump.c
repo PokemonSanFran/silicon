@@ -105,7 +105,6 @@ static void JumpPlayerTo_AndWeMarchOn(bool32);
 static void JumpPlayerTo_EnterBD(bool32);
 static void JumpPlayerTo_Battle8(bool32);
 static void JumpPlayerTo_EnterAmiArgento(bool32);
-static void JumpPlayerTo_TheStrikeStrikesBack(bool32);
 static void JumpPlayerTo_VSGarbodor(bool32);
 static void JumpPlayerTo_OffYouGo_Phone(bool32);
 static void JumpPlayerTo_OffYouGo_Bridge(bool32);
