@@ -1569,6 +1569,7 @@ static void ShowPyramidResultsWindow(void)
 // Link contest records. Why is it in this file?
 static void ShowLinkContestResultsWindow(void)
 {
+#if FREE_CONTEST_LINK_RESULTS == FALSE
     const u8 *str;
     s32 i, j;
     s32 x;
@@ -1612,6 +1613,7 @@ static void ShowLinkContestResultsWindow(void)
             AddTextPrinterParameterized(gRecordsWindowId, FONT_NORMAL, gStringVar4, (j * 38) + 64, (i * 16) + 41, TEXT_SKIP_DRAW, NULL);
         }
     }
+#endif // FREE_CONTEST_LINK_RESULTS
 
     PutWindowTilemap(gRecordsWindowId);
     CopyWindowToVram(gRecordsWindowId, COPYWIN_FULL);

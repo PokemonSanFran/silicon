@@ -24,6 +24,7 @@
 #define FREE_APPRENTICE                     TRUE   // Frees up 
 #define FREE_BERRY_CRUSH                    TRUE   // Frees up 
 #define FREE_BERRY_PICK                     TRUE   // Frees up 
+#define FREE_CONTEST_LINK_RESULTS           TRUE   // Frees up 
                                             // SaveBlock2 total: 1274 bytes
 
                                             // Grand Total: 3790

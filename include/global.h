@@ -747,7 +747,9 @@ struct SaveBlock2
     /*0x21C*/ struct RankingHall1P hallRecords1P[HALL_FACILITIES_COUNT][FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT]; // From record mixing.
     /*0x57C*/ struct RankingHall2P hallRecords2P[FRONTIER_LVL_MODE_COUNT][HALL_RECORDS_COUNT]; // From record mixing.
 #endif //FREE_RECORD_MIXING_HALL_RECORDS
+#if FREE_CONTEST_LINK_RESULTS == FALSE
     /*0x624*/ u16 contestLinkResults[CONTEST_CATEGORIES_COUNT][CONTESTANT_COUNT];
+#endif // FREE_CONTEST_LINK_RESULTS
     /*0x64C*/ struct BattleFrontier frontier;
     // Start siliconMerge
     u8 options[SETTINGS_COUNT][NUM_OPTIONS_MAX_SETTINGS];
