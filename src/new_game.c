@@ -217,7 +217,9 @@ void NewGameInitData(void)
     ClearSav3();
     ClearAllMail();
     gSaveBlock2Ptr->specialSaveWarpFlags = 0;
+#if FREE_GCNLINKFLAGS == FALSE
     gSaveBlock2Ptr->gcnLinkFlags = 0;
+#endif // FREE_GCNLINKFLAGS
     // Start siliconStarter
     //InitPlayerTrainerId();
     InitPlayerTrainerId();

@@ -14,6 +14,7 @@
 #define FREE_ENIGMA_BERRY                   TRUE   // Frees up E-Reader Enigma Berry data (52 bytes).
 #define FREE_LINK_BATTLE_RECORDS            TRUE   // Frees up link battle record data (88 bytes).
 #define FREE_MYSTERY_GIFT                   TRUE   // Frees up Mystery Gift data (876 bytes).
+#define FREE_GCNLINKFLAGS                   TRUE   // Frees up Mystery Gift data (876 bytes).
                                             // SaveBlock1 total: 2516 bytes
 // SaveBlock2 configs
 #define FREE_BATTLE_TOWER_E_READER          TRUE   // Frees up Battle Tower E-Reader data (188 bytes).
