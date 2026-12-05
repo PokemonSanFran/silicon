@@ -3243,7 +3243,7 @@ u8 GetFrontierTrainerFrontSpriteId(u16 trainerId)
     }
 #endif // FREE_APPRENTICE
 #else
-    return gFacilityClassToTrainerClass[SiliconFrontier_GetTrainerClass(trainerId)];
+    return gFacilityClassToPicIndex[SiliconFrontier_GetTrainerClass(trainerId)];
 #endif // FREE_EMERALD_BATTLE_FRONTIER
 }
 
