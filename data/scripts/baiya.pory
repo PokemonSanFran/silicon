@@ -1,0 +1,29 @@
+script TryPlayBaiyaRealization
+{
+    if (flag(FLAG_BAIYA_KNOWLEDGE_BAND) == FALSE)
+    {
+        return
+    }
+    if (flag(FLAG_BAIYA_KNOWLEDGE_B) == FALSE)
+    {
+        return
+    }
+
+    if (flag(FLAG_BAIYA_KNOWLEDGE_C) == FALSE)
+    {
+        return
+    }
+
+    if (flag(FLAG_BAIYA_KNOWLEDGE_D) == FALSE)
+    {
+        return
+    }
+
+    if (flag(FLAG_BAIYA_KNOWLEDGE_E) == FALSE)
+    {
+        return
+    }
+
+    setflag(FLAG_BAIYA_KNOWLEDGE_COMPLETE)
+    msgbox(format("Wow... between the League Challenge and everything else he does, it's a miracle he's able to keep up!"),,SPEAKER_PLAYER,TAIL_THOUGHT,EMOTE_SHOCK)
+}

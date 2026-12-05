@@ -170,10 +170,10 @@
 #define FLAG_QUEST_WALLACEARMY_WALLACEARMYSTANF_READY                0x59
 #define FLAG_ITEM_HODOU_CITY_TUNNELS_TREASURE                        0x5A
 #define FLAG_ALOLA_BATTLE                                            0x5B
-#define FLAG_SILICON_UNUSED_0x5C                                     0x5C
-#define FLAG_SILICON_UNUSED_0x5D                                     0x5D
-#define FLAG_SILICON_UNUSED_0x5E                                     0x5E
-#define FLAG_SILICON_UNUSED_0x5F                                     0x5F
+#define FLAG_BAIYA_KNOWLEDGE_BAND                                    0x5C
+#define FLAG_BAIYA_KNOWLEDGE_B                                       0x5D
+#define FLAG_BAIYA_KNOWLEDGE_C                                       0x5E
+#define FLAG_BAIYA_KNOWLEDGE_D                                       0x5F
 
 #define FLAG_CAUGHT_LUGIA                                            0x60
 #define FLAG_CAUGHT_HO_OH                                            0x61
@@ -207,7 +207,7 @@
 #define FLAG_RECEIVED_BREEDING_CENTER_WELCOME_KIT                    0x6C
 #define FLAG_TALKED_TO_ELEANOR_POSTGAME                              0x6D
 #define FLAG_CHOSEN_RESTORED_MULTI_BATTLE_NPC_PARTNER                0x6E
-#define FLAG_SILICON_UNUSED_0x6F                                     0x6F
+#define FLAG_BAIYA_KNOWLEDGE_E                                       0x6F
 
 #define FLAG_CUTE_PAINTING_MADE                                      0x70
 #define FLAG_SMART_PAINTING_MADE                                     0x71
@@ -336,7 +336,7 @@
 #define FLAG_TALKED_TO_TALA_POSTGAME                                 0xA5
 #define FLAG_TALKED_TO_MAGNUS_POSTGAME                               0xA6
 #define FLAG_TALKED_TO_FRANK_POSTGAME                                0xA7
-#define FLAG_SILICON_UNUSED_0xA8                                     0xA8
+#define FLAG_BAIYA_KNOWLEDGE_COMPLETE                                0xA8
 #define FLAG_SILICON_UNUSED_0xA9                                     0xA9
 #define FLAG_SILICON_UNUSED_0xAA                                     0xAA
 #define FLAG_SILICON_UNUSED_0xAB                                     0xAB
