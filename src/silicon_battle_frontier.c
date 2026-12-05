@@ -1463,7 +1463,7 @@ void SiliconFrontier_ResetSketchedMoves(void)
 
         for (u32 j = 0; j < MAX_MON_MOVES; j++)
         {
-            if (MonKnowsMove(frontierMon, GetMonData(playerMon, MON_DATA_MOVE1+j, NULL)))
+            if (MonKnowsMove(frontierMon, MOVE_SKETCH) == FALSE)
                 continue;
 
             SetMonMoveSlot(playerMon, MOVE_SKETCH, j);
