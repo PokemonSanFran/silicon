@@ -1973,6 +1973,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 .include "data/quests/freetheinnocent.inc"
 .include "data/quests/findtheguilty.inc"
 .include "data/quests/teachatrainertofish.inc"
+.include "data/quests/franchisedrag.inc"
 ## SILICON MAPS
 .include "data/maps/AnbehBend/scripts.inc"
 .include "data/maps/Arantraz/scripts.inc"
@@ -2243,3 +2244,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/PetarosaBorough_KeiYingMansion_Garden/scripts.inc"
 
 	.include "data/maps/PerlaciaCity_Exhibition/scripts.inc"
+	.include "data/scripts/baiya.inc"
+
+	.include "data/maps/EspuleeOutskirts_ArtistHome/scripts.inc"

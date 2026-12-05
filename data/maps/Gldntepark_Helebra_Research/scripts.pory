@@ -13,3 +13,29 @@ mapscripts Gldntepark_Helebra_Research_MapScripts
         VAR_QUEST_VSDEOXYS, VSDEOGUY_ENTERED_RESEARCH: Vsdeoxys_Dialogue_DiscussMiniorResearch
     ]
 }
+
+script HalerbaCityResearch_Dialogue_Franchisedragresearcher
+{
+    lock
+    msgbox(format("Zzz…"),,SPEAKER_FRANCHISEDRAGRESEARCHER)
+    msgbox(format("They're asleep and snoring."))
+    closemessage
+    release
+    end
+}
+
+script HalerbaCityResearch_Dialogue_FranchisedragmanC
+{
+    lock
+    faceplayer
+    goto_if_subquest_complete(QUEST_FRANCHISEDRAG,SUB_QUEST_3,FranchiseDrag_Dialogue_Franchisedragmanc_Complete)
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    bufferspeciesname(STR_VAR_2,SPECIES_LITWICK)
+    msgbox(format("As you can see, my colleague’s been asleep at their desk all day. They just came back from {STR_VAR_1} for a party they were very excited for. Clearly they got their money’s worth, because they’ve been out like a {STR_VAR_2} ever since. I’m glad they had a good time, but they do have a report to finish."),,SPEAKER_FRANCHISEDRAGMANC)
+    goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_InterviewC)
+    applymovement(VAR_LAST_TALKED,moves(face_original_direction))
+    waitmovement(VAR_LAST_TALKED)
+    closemessage
+    release
+    end
+}
