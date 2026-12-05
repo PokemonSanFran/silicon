@@ -106,7 +106,7 @@ static void JumpPlayerTo_EnterBD(bool32);
 static void JumpPlayerTo_Battle8(bool32);
 static void JumpPlayerTo_EnterAmiArgento(bool32);
 static void JumpPlayerTo_VSGarbodor(bool32);
-static void JumpPlayerTo_OffYouGo_Phone(bool32);
+static void JumpPlayerTo_TheStrikeStrikesBack(bool32);
 static void JumpPlayerTo_OffYouGo_Bridge(bool32);
 static void JumpPlayerTo_IGuessWeShouldBeNiceNow(bool32);
 static void JumpPlayerTo_EntertheMaster(bool32);
@@ -2799,6 +2799,7 @@ static void ClearGymTrainers(enum GymLeaderIndex gymIndex)
         [GYM_AMI] =
         {
             FLAG_BADGE08_GET,
+            TRAINER_FRANCHISEDRAGMANB,
             TRAINER_AMIARGENTO,
             TRAINER_NONE,
         },
