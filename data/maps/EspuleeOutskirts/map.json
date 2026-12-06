@@ -54,7 +54,7 @@
       "flag": "FLAG_TEMP_1"
     },
     {
-        "local_id": "LOCALID_QUEST_BREAKTHEINTERNET_GURL",
+      "local_id": "LOCALID_QUEST_BREAKTHEINTERNET_GURL",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 12,
       "y": 1,
@@ -136,6 +136,14 @@
       "elevation": 0,
       "dest_map": "MAP_ESPULEE_OUTSKIRTS_KOMALA_CABIN_1F",
       "dest_warp_id": "WARP_ID_KOMALA_CABIN_TO_ESPULEE_OUTSKIRTS_LEFT"
+    },
+    {
+      "warp_id": "WARP_ID_ESPULEE_OUTSKIRTS_TO_ARTIST_HOUSE",
+      "x": 4,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_ESPULEE_OUTSKIRTS_ARTIST_HOME",
+      "dest_warp_id": "WARP_ID_ARTIST_HOUSE_TO_ESPULEE_OUTSKIRTS_LEFT"
     }
   ],
   "coord_events": [],

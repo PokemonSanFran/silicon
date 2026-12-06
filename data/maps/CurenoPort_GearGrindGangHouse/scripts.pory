@@ -67,8 +67,31 @@ script CurenoPort_GearGrindGangHouse_Dialogue_KickOut
 {
    call(CurenoPort_GearGrindGangHouse_Dialogue_GuardsBlockDoor)
     fadeblackandsetremovewarpfadeflag
-    warp(MAP_CURENO_PORT,WARP_ID_CURENO_PORT_TO_GEAR_GRIND_GANG_HOUSE,21)
+    warp(MAP_CURENO_PORT,WARP_ID_CURENO_PORT_TO_GEAR_GRIND_GANG_HOUSE)
 	waitstate
+    release
+    end
+}
+
+script CurenoPort_Dialogue_Interact_FranchisedragmanA
+{
+    lock
+    faceplayer
+    goto_if_subquest_complete(QUEST_FRANCHISEDRAG,SUB_QUEST_1,FranchiseDrag_Dialogue_Franchisedragmana_Complete)
+    msgbox(format("The music at Ami’s shows is all played live. It’s pretty impressive if I do say so myself."),,SPEAKER_FRANCHISEDRAGMANA)
+    if (var(VAR_STORYLINE_STATE) > STORY_WON_FINALS)
+    {
+        msgbox(format("Baiya is the band’s bass player. And you’ve already beaten him? Not bad…"),,SPEAKER_FRANCHISEDRAGMANA)
+    }
+    else
+    {
+        msgbox(format("Have you met their bass player? Guy with blue hair? He’s a pretty gnarly Pokemon trainer too, you know. Maybe you’ll get to mix it up with him one day, heh."),,SPEAKER_FRANCHISEDRAGMANA)
+    }
+    setflag(FLAG_BAIYA_KNOWLEDGE_BAND)
+    callnative(Script_ShouldPlayBaiyaKnowledgeCutscene)
+    call_if_eq(VAR_RESULT,TRUE,BaiyaRealization_Dialogue)
+    goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_InterviewA)
+    closemessage
     release
     end
 }

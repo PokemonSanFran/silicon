@@ -14,6 +14,6 @@ void JumpPlayerTo_YoungPadawan(bool32);
 void JumpPlayerTo_LetsGrabLunch(bool32);
 void JumpPlayerTo_HowDoWeGetHome(bool32);
 void JumpPlayerTo_Epilogue(bool32);
-void JumpPlayerTo_TheStrikeStrikesBack(bool32);
+void JumpPlayerTo_OffYouGo_Phone(bool32);
 
 #endif // GUARD_STORYJUMP_H

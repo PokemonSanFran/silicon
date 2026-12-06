@@ -3284,4 +3284,53 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_FISHERMAN,
     },
+    [SPEAKER_STERLING] =
+    {
+        .name = COMPOUND_STRING("Sterling"),
+        .title = COMPOUND_STRING("???"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_MAN,
+    },
+    [SPEAKER_STERLING_LEADER] =
+    {
+        .name = COMPOUND_STRING("Sterling"),
+        .title = COMPOUND_STRING("Gym Leader"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_MAN,
+    },
+    [SPEAKER_FRANCHISEDRAGMANA] =
+    {
+        .name = COMPOUND_STRING("FranchisedragmanA"),
+        .title = COMPOUND_STRING("Gear Grind Gang"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
+    [SPEAKER_FRANCHISEDRAGMANB] =
+    {
+        .name = COMPOUND_STRING("FranchisedragmanB"),
+        .title = COMPOUND_STRING("Gym Trainer"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
+    [SPEAKER_FRANCHISEDRAGMANC] =
+    {
+        .name = COMPOUND_STRING("FranchisedragmanC"),
+        .title = COMPOUND_STRING("Researcher"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
+    [SPEAKER_FRANCHISEDRAGMAND] =
+    {
+        .name = COMPOUND_STRING("FranchisedragmanD"),
+        .title = COMPOUND_STRING("Artist"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
+    [SPEAKER_FRANCHISEDRAGRESEARCHER] =
+    {
+        .name = COMPOUND_STRING("Franchisedragresearcher"),
+        .title = COMPOUND_STRING("Researcher"),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
 };
