@@ -1974,6 +1974,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 .include "data/quests/findtheguilty.inc"
 .include "data/quests/teachatrainertofish.inc"
 .include "data/quests/franchisedrag.inc"
+.include "data/quests/ecosystemimpactstudy.inc"
 ## SILICON MAPS
 .include "data/maps/AnbehBend/scripts.inc"
 .include "data/maps/Arantraz/scripts.inc"
