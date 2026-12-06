@@ -88,7 +88,8 @@ script CurenoPort_Dialogue_Interact_FranchisedragmanA
         msgbox(format("Have you met their bass player? Guy with blue hair? He’s a pretty gnarly Pokemon trainer too, you know. Maybe you’ll get to mix it up with him one day, heh."),,SPEAKER_FRANCHISEDRAGMANA)
     }
     setflag(FLAG_BAIYA_KNOWLEDGE_BAND)
-    call(TryPlayBaiyaRealization)
+    callnative(Script_ShouldPlayBaiyaKnowledgeCutscene)
+    call_if_eq(VAR_RESULT,TRUE,BaiyaRealization_Dialogue)
     goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_InterviewA)
     closemessage
     release

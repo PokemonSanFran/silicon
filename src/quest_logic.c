@@ -7210,3 +7210,52 @@ void DebugQuest_FranchiseDrag(u8 state)
             break;
     }
 }
+
+// ***********************************************************************
+// Cutscene: Baiya Knowledge
+// ***********************************************************************
+
+static const u16 baiyaKnowledgeFlagList[] =
+{
+    FLAG_BAIYA_KNOWLEDGE_BAND,
+    FLAG_BAIYA_KNOWLEDGE_VOLUNTEER_HALERBA,
+    FLAG_BAIYA_KNOWLEDGE_PINTILLION,
+    FLAG_BAIYA_KNOWLEDGE_TRASH_CLEAN_UP,
+    FLAG_BAIYA_KNOWLEDGE_JANITOR,
+    FLAG_BAIYA_KNOWLEDGE_OLD_LADIES,
+    FLAG_BAIYA_KNOWLEDGE_BOBA_TRANSPLANT,
+};
+
+static bool32 CountBaiyaKnowledgeFlags(void)
+{
+    u32 flagCompleteCount = 0;
+    for (u32 flagIndex = 0; flagIndex < ARRAY_COUNT(baiyaKnowledgeFlagList); flagIndex++)
+    {
+        if (FlagGet(baiyaKnowledgeFlagList[flagIndex]) == FALSE)
+            continue;
+
+        flagCompleteCount++;
+    }
+    return flagCompleteCount;
+}
+
+#define BAIYA_KNOWLEDGE_MIN_COUNT 5
+
+static bool32 ShouldPlayBaiyaKnowledgeCutscene(void)
+{
+    u32 numKnowldgeFlags = CountBaiyaKnowledgeFlags();
+
+    if (numKnowldgeFlags > BAIYA_KNOWLEDGE_MIN_COUNT)
+        return FALSE;
+
+    if (numKnowldgeFlags < BAIYA_KNOWLEDGE_MIN_COUNT)
+        return FALSE;
+
+    return TRUE;
+}
+
+void Script_ShouldPlayBaiyaKnowledgeCutscene(void)
+{
+    gSpecialVar_Result = ShouldPlayBaiyaKnowledgeCutscene();
+}
+
