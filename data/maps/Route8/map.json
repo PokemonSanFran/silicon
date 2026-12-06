@@ -221,5 +221,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Route8_EventScript_Sign"
     }
-  ]
+  ],
+  "night_music": "MUS_ROUTE_8_10_12_NIGHT"
 }
