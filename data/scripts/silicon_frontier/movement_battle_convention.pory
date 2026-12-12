@@ -239,18 +239,18 @@ script BattleConvention_Movement_MovePlayerIntoBattlePosition
 			moveobjecttocoords(LOCALID_PLAYER,9,8,DIR_EAST)
 	}
 
-callnative(Script_SiliconFroniter_IsCurrentChallengeTypeMulti)
-if (var(VAR_TEMP_E) == FALSE)
-{
-	removeobject(LOCALID_CONVENTION_OPPONENT_B)
-}
+	callnative(Script_SiliconFroniter_IsCurrentChallengeTypeMulti)
+	if (var(VAR_TEMP_E) == FALSE)
+	{
+		removeobject(LOCALID_CONVENTION_OPPONENT_B)
+	}
 
-callnative(SiliconFrontier_SetUpOpponent)
-call(SiliconFrontier_Script_RefreshOpponentObjects)
+	callnative(SiliconFrontier_SetUpOpponent)
+	call(SiliconFrontier_Script_RefreshOpponentObjects)
 
-fadescreen(FADE_FROM_BLACK)
-waitmovement(LOCALID_PLAYER)
-waitmovement(LOCALID_CONVENTION_PARTNER)
+	fadescreen(FADE_FROM_BLACK)
+	waitmovement(LOCALID_PLAYER)
+	waitmovement(LOCALID_CONVENTION_PARTNER)
 }
 
 script BattleConvention_Movement_MoveOpponentsIntoPosition
