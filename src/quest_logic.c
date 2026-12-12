@@ -7226,7 +7226,7 @@ static const u16 baiyaKnowledgeFlagList[] =
     FLAG_BAIYA_KNOWLEDGE_BOBA_TRANSPLANT,
 };
 
-static bool32 CountBaiyaKnowledgeFlags(void)
+static u32 CountBaiyaKnowledgeFlags(void)
 {
     u32 flagCompleteCount = 0;
     for (u32 flagIndex = 0; flagIndex < ARRAY_COUNT(baiyaKnowledgeFlagList); flagIndex++)
@@ -7257,5 +7257,124 @@ static bool32 ShouldPlayBaiyaKnowledgeCutscene(void)
 void Script_ShouldPlayBaiyaKnowledgeCutscene(void)
 {
     gSpecialVar_Result = ShouldPlayBaiyaKnowledgeCutscene();
+}
+
+// ***********************************************************************
+// Quest: Ecosystem Impact Study
+// ***********************************************************************
+
+void DebugQuest_EcosystemImpactStudy(u8 state)
+{
+    return;
+}
+
+void Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_ECOSYSTEMIMPACTSTUDY);
+}
+
+void Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
+{
+    Quest_Generic_CountAndBufferRemainingSubquests(QUEST_ECOSYSTEMIMPACTSTUDY);
+}
+
+static const u16 trashFlagList[] =
+{
+    FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_A,
+    FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_B,
+    FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_C,
+};
+
+static u32 CountTrashFlags(void)
+{
+    u32 flagCompleteCount = 0;
+    for (u32 flagIndex = 0; flagIndex < ARRAY_COUNT(trashFlagList); flagIndex++)
+    {
+        if (FlagGet(trashFlagList[flagIndex]) == FALSE)
+            continue;
+
+        flagCompleteCount++;
+    }
+    return flagCompleteCount;
+}
+
+static bool32 ShouldPlayTrashCutscene(void)
+{
+    u32 numKnowldgeFlags = CountTrashFlags();
+
+    if (numKnowldgeFlags != ARRAY_COUNT(trashFlagList))
+        return FALSE;
+
+    return TRUE;
+}
+
+void Script_ShouldPlayTrashCutscene(void)
+{
+    gSpecialVar_Result = ShouldPlayTrashCutscene();
+}
+
+void Quest_EcosystemImpactStudy_LoadNonNativeMon(u32 map)
+{
+    for (u32 bugIndex = 1; bugIndex < MAX_u8; bugIndex++)
+    {
+        u32 graphicsId = GetGraphicsIdFromLocalId(bugIndex);
+
+        if (graphicsId == 0)
+            break;
+
+        if (graphicsId < OBJ_EVENT_GFX_VAR_0)
+            continue;
+
+        if (graphicsId > OBJ_EVENT_GFX_VAR_F)
+            continue;
+
+        u32 headerId = GetWildMonHeaderIndexFromMapId(map);
+        enum WildPokemonArea area = WILD_AREA_BERRY_TREES;
+        enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, area);
+        u32 monIndex = Random() % ENCOUNTER_SLOT_MAX;
+        enum Species species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].berryMonsInfo->wildPokemon[monIndex].species;
+
+        u32 objectIdGfx = OBJ_EVENT_MON + species;
+        u32 diff = (graphicsId - OBJ_EVENT_GFX_VAR_0);
+
+        VarSet((VAR_OBJ_GFX_ID_0 + diff),objectIdGfx);
+    }
+}
+
+void Quest_EcosystemImpactStudy_LoadBug(void)
+{
+    Quest_EcosystemImpactStudy_LoadNonNativeMon(MAP_ROUTE99);
+}
+
+enum Species Quest_EcosystemImpactStudy_GetSpeciesFromVariableGfx(void)
+{
+    u32 localId = VarGet(VAR_LAST_TALKED);
+    u32 graphicsId = GetGraphicsIdFromLocalId(localId);
+    u32 diff = (graphicsId - OBJ_EVENT_GFX_VAR_0);
+
+    u32 varValue = VarGet(VAR_OBJ_GFX_ID_0 + diff);
+    return (varValue - OBJ_EVENT_MON);
+}
+
+void Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariable(u32 cryMode)
+{
+    enum Species species = Quest_EcosystemImpactStudy_GetSpeciesFromVariableGfx();
+    PlayCry_Script(species, cryMode);
+}
+
+void Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariableEncounter(void)
+{
+    Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariable(CRY_MODE_ENCOUNTER);
+}
+
+void Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariableWeak(void)
+{
+    Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariable(CRY_MODE_WEAK);
+}
+
+void Quest_EcosystemImpactStudy_LoadSpeciesNameFromVariable(void)
+{
+    enum Species species = Quest_EcosystemImpactStudy_GetSpeciesFromVariableGfx();
+    StringCopy(gStringVar1,GetSpeciesName(species));
 }
 

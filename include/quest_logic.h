@@ -79,6 +79,7 @@ void DebugQuest_AlohaFromAlola(u8 state);
 void DebugQuest_BuildingAExhibit(u8 state);
 void DebugQuest_ShutdownMedicineMan(u8 state);
 void DebugQuest_FranchiseDrag(u8 state);
+void DebugQuest_EcosystemImpactStudy(u8 state);
 
 void AwardPartyMonChampionRibbon(void);
 void Script_CheckIfAnyMonHasChampionRibbon(void);
