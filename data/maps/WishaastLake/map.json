@@ -75,6 +75,48 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "WishaastLake_Dialogue_Vendor",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_A",
+      "graphics_id": "OBJ_EVENT_GFX_TRASH",
+      "x": 18,
+      "y": 44,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Script_InteractTrash",
+      "flag": "FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_A"
+    },
+    {
+      "local_id": "LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_B",
+      "graphics_id": "OBJ_EVENT_GFX_TRASH",
+      "x": 19,
+      "y": 43,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Script_InteractTrash",
+      "flag": "FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_B"
+    },
+    {
+      "local_id": "LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_C",
+      "graphics_id": "OBJ_EVENT_GFX_TRASH",
+      "x": 20,
+      "y": 44,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Script_InteractTrash",
+      "flag": "FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_C"
     }
   ],
   "warp_events": [],

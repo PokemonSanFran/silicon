@@ -1,10 +1,14 @@
 mapscripts Route98_MapScripts {
     MAP_SCRIPT_ON_TRANSITION
     {
+        call_if_subquest_not_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2,EcosystemImpactStudy_Script_LoadBugSprites)
+        call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1,EcosystemImpactStudy_Script_LoadBugSprites)
+        call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2,EcosystemImpactStudy_Dialogue_HideBugs)
+        call_if_subquest_not_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1,EcosystemImpactStudy_Dialogue_HideBugs)
         call_if_subquest_complete(QUEST_GETTHEBANDBACKTOGETHER,SUB_QUEST_1,Quest_Getthebandbacktogether_Hide_GetthebandbacktogetherbikerA)
         call_if_quest_complete(QUEST_BUILDINGANEXHIBIT,BuildingAnExhibit_Script_HideEmrysRoute)
         call_if_quest_not_complete(QUEST_ALOHAFROMALOLA,BuildingAnExhibit_Script_HideEmrysRoute)
-        call(Route98_RouteFlag_Script)
+        call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1,Route98_SwapLayout)
     }
     MAP_SCRIPT_ON_RESUME{
     }
@@ -13,15 +17,6 @@ mapscripts Route98_MapScripts {
 script Route98_SwapLayout
 {
     setmaplayoutindex(LAYOUT_ROUTE98_FLOODED)
-    return
-}
-
-script Route98_RouteFlag_Script{
-	if(flag(FLAG_VISITED_OROLAND_COLISEUM) && flag(FLAG_VISITED_OROLAND))
-    {
-        setflag(FLAG_VISITED_ROUTE98)
-	}
-	return
 }
 
 script Route98_Dialogue_InteractMatthew

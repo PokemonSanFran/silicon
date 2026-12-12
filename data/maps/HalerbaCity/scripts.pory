@@ -6,6 +6,8 @@ mapscripts HalerbaCity_MapScripts {
 	}
     MAP_SCRIPT_ON_TRANSITION{
         call(Vsdeoxys_Script_HideVsdeoguy_Gldngtepark)
+        call_if_lt(VAR_STORYLINE_STATE,STORY_NEED_SLEEP_BEFORE_FRANK,EcosystemImpactStudy_Script_HideDimu)
+        call_if_quest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,EcosystemImpactStudy_Script_HideDimu)
     }
     MAP_SCRIPT_ON_FRAME_TABLE
     [

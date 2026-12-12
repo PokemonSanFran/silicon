@@ -1,3 +1,217 @@
 script EcosystemImpactStudy_Script_HideDimu
 {
+    setobjectflagfromlocalid(LOCALID_HALERBA_CITY_DIMU)
+}
+
+script EcosystemImpactStudy_Script_InteractDimu
+{
+    lock
+    faceplayer
+    goto_if_quest_reward(QUEST_ECOSYSTEMIMPACTSTUDY,EcosystemImpactStudy_Dialogue_Reward)
+    goto_if_quest_active(QUEST_ECOSYSTEMIMPACTSTUDY,EcosystemImpactStudy_Dialogue_Active)
+    goto(EcosystemImpactStudy_Dialogue_StartQuest)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_StartQuest
+{
+    msgbox(format("Dimu greets the player. Dimu talks about how much... work they have to do. This work is absolutely some ecoterrorism, but she doesn't want to reveal this."),,SPEAKER_DIMU)
+    callnative(Quest_EcosystemImpactStudy_CountRemainingSubquests)
+    switch (var(VAR_RESULT))
+    {
+        case 3:
+        msgbox(format("Dimu asks if the player has noticed how dry Route 98 is. She explains that Lake Wishaast is supposed to flow into the creekbed but a few years ago, it ran completely dry."),,SPEAKER_DIMU)
+        case 2:
+        msgbox(format("Dimu is excited to see the river return to Route 98 and hopes the area becomes a better place for Pokemon in the near future."),,SPEAKER_DIMU)
+        msgbox(format("Dimu mentions that there's been a huge influx of bug Pokemon on Route 98 but she doesn't have time to figure out why."),,SPEAKER_DIMU)
+        case 1:
+        msgbox(format("Dimu is excited to see the river return to Route 98 and hopes the area becomes a better place for Pokemon in the near future."),,SPEAKER_DIMU)
+        msgbox(format("Dimu is glad to see the Flying-types aren't drving away the Bug Pokemon from Route 99, but she's heard reports of a ton of birds roosting in Hodou City."),,SPEAKER_DIMU)
+        case 0:
+        msgbox(format("Dimu remarks that they've noticed all of the player's efforts around Resido to help improve the local eocsystem of Route 98. Dimu says she's been so busy and it feels good to know there are other Trainers that are working towards improving Resido."),,SPEAKER_DIMU)
+        callnative(Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward)
+        goto(EcosystemImpactStudy_Dialogue_Reward)
+    }
+    msgbox(format("Dimu asks the Player to investigate."),,SPEAKER_DIMU)
+    msgbox(format("Player agrees."),,SPEAKER_PLAYER)
+    msgbox(format("Dimu asks the Player to report back once its fixed."),,SPEAKER_DIMU)
+    closemessage
+    startquest(QUEST_ECOSYSTEMIMPACTSTUDY)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_Active
+{
+    callnative(Quest_EcosystemImpactStudy_CountRemainingSubquests)
+    switch (var(VAR_RESULT))
+    {
+        case 3: goto(EcosystemImpactStudy_Dialogue_DiscussLake)
+        case 2: goto(EcosystemImpactStudy_Dialogue_DiscussBugs)
+        case 1: goto(EcosystemImpactStudy_Dialogue_DiscussBirds)
+    }
+}
+
+script EcosystemImpactStudy_Dialogue_DiscussLake
+{
+    msgbox(format("Dimu says there's likely a problem at Lake Wishasst that is preventing it from flowing down Route 98."),,SPEAKER_DIMU)
+    msgbox(format("Dimu says the river bed is dry but wonders if there are Pokemon using it in a different way now."),,SPEAKER_DIMU)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_DiscussBugs
+{
+    msgbox(format("Dimu suspects the bugs were using the dry creek to cross Route 98 previously, but now that they can't use that, they're trapped."),,SPEAKER_DIMU)
+    msgbox(format("Dimu is trying to understand what is happening to cause so many bugs to want to be displaced, usually caused by a predator..."),,SPEAKER_DIMU)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_DiscussBirds
+{
+    msgbox(format("Dimu isn't surprised the birds were driving out the bugs but can't imagine why they'd pick Hodou City to go to instead."),,SPEAKER_DIMU)
+    msgbox(format("Dimu suspects those birds normally live nearby and were displaced by something..."),,SPEAKER_DIMU)
+    msgbox(format("Dimu speculates its a feline Pokemon and talks about how too many people let them roam outside even as pets - a lot of them will kill birds for fun!"),,SPEAKER_DIMU)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_Reward
+{
+    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        msgbox(format("Dimu has learned about the Player's hard work and has something for them,and has somehthing for the player."),,SPEAKER_DIMU)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("Dimu is annoyed that a single pet can mess up the ecosystem so poorly but is glad the Player was able to figure it out."),,SPEAKER_DIMU)
+    msgbox(format("Dimu hopes things will be okay for now but there's also going to be a human to come along and mess things up..."),,SPEAKER_DIMU)
+    closemessage
+    cueobjectplayer(LOCALID_HALERBA_CITY_DIMU)
+    giveitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1)
+    msgbox(format("Dimu has more activism to do and wonders if she'll see you around..."),,SPEAKER_DIMU)
+    moveobjecttocoords(LOCALID_HALERBA_CITY_DIMU,39,12,DIR_EAST)
+    closemessage
+    completequest(QUEST_ECOSYSTEMIMPACTSTUDY)
+    delay(24)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_HALERBA_CITY_DIMU)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_InteractTrash
+{
+    lock
+    buffermovename(STR_VAR_1,MOVE_WHIRLPOOL)
+    msgbox(format("Its a huge swirl of floating...trash. Would you like to use {STR_VAR_1}?"),MSGBOX_YESNO)
+    if (var(VAR_RESULT) == NO)
+    {
+        closemessage
+        releaseall
+        end
+    }
+
+    closemessage
+    removeobject(VAR_LAST_TALKED)
+    callnative(Script_ShouldPlayTrashCutscene)
+    goto_if_eq(VAR_RESULT,TRUE,EcosystemImpactStudy_Dialogue_TrashDone)
+    releaseall
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_TrashDone
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1)
+    msgbox(format("Water started flowing from the lake!"))
+    closemessage
+    playse(SE_PIN)
+    applymovement(LOCALID_PLAYER,moves(emote_exclamation_mark, delay_8, ride_water_current_down* 4))
+    delay(16)
+    waitse
+    warpsilent(MAP_ROUTE98,65,11)
+    waitstate
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_HideBugs
+{
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_A)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_B)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_C)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_D)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_E)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_F)
+}
+
+script EcosystemImpactStudy_Script_LoadBugSprites
+{
+    callnative(Quest_EcosystemImpactStudy_LoadBug)
+}
+
+script EcosystemImpactStudy_Dialogue_InteractBug
+{
+    lock
+    callnative(Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariableEncounter)
+    callnative(Quest_EcosystemImpactStudy_LoadSpeciesNameFromVariable)
+    random(3)
+    switch(var(VAR_RESULT))
+    {
+       case 0:
+        playse(SE_PIN)
+        applymovement(VAR_LAST_TALKED,moves(emote_exclamation_mark))
+        msgbox(format("{STR_VAR_1} seems stressed out."))
+        waitmovement(VAR_LAST_TALKED)
+        waitse
+       case 1:
+        applymovement(VAR_LAST_TALKED,moves(face_right))
+        msgbox(format("{STR_VAR_1} is looking at the other side of the river."))
+        waitmovement(VAR_LAST_TALKED)
+       case 2:
+        applymovement(VAR_LAST_TALKED,moves(face_away_player))
+        msgbox(format("{STR_VAR_1} was distracted by something else."))
+        waitmovement(VAR_LAST_TALKED)
+    }
+    waitmoncry
+    closemessage
+    release
+    end
+}
+
+
+script EcosystemImpactStudy_Dialogue_InteractComplainBugs
+{
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_ROUTE99)
+    msgbox(format("I came when I heard but... I couldn't believe it!"),,SPEAKER_BUG_COMPLAINER,,EMOTE_SHOCK)
+    msgbox(format("So many of the Bug-types from {STR_VAR_1} are suddenly here now!"),,SPEAKER_BUG_COMPLAINER)
+    msgbox(format("I wonder what caused them to come...?"),,SPEAKER_BUG_COMPLAINER,,EMOTE_CONFUSE)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_InteractExplainBugs
+{
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_ROUTE98)
+    msgbox(format("It looks like these Pokemon are trying to cross {STR_VAR_1}..."),,SPEAKER_BUG_EXPLAINER)
+    msgbox(format("but now that the river has returned, they can't."),,SPEAKER_BUG_EXPLAINER)
+    msgbox(format("How long have they been doing this for?"),,SPEAKER_BUG_EXPLAINER)
+    closemessage
+    applymovement(VAR_LAST_TALKED,moves(face_original_direction))
+    waitmovement(VAR_LAST_TALKED)
+    release
+    end
 }
