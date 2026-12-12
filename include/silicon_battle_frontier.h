@@ -52,7 +52,6 @@ u32 SiliconFroniter_GetPartySizeFromCurrentChallenge(void);
 void SiliconFrontier_ResetArcadeData(void);
 u8 SiliconFrontier_GetBattleIndexValue(void);
 enum BattleSide ConvertBattleTrainerToBattleSide(enum BattleTrainer battleTrainer);
-enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(enum BattlerPosition position);
-enum SiliconFrontierTrainerIds GetRandomSiliconFrontierTrainer(void);
+void SiliconFrontier_SetAllOpponents(u32* opponentA, u32* opponentB);
 
 #endif // GUARD_SILICON_BATTLE_FRONTIER_H

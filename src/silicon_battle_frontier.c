@@ -63,13 +63,14 @@ static bool32 SiliconFrontier_AreChosenMonsEligible(void);
 void Script_SiliconFrontier_AreChosenMonsEligible(void);
 void SiliconFrontier_ReturnPartyCodes(void);
 void BufferPartySizeForChallenge(void);
+enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(enum BattlerPosition position);
+enum SiliconFrontierTrainerIds GetRandomSiliconFrontierTrainer(void);
 u16 SiliconFrontier_GetTrainerFlag(enum SiliconFrontierTrainerIds trainerId);
 bool8 SiliconFrontier_IsBossUnlocked(enum SiliconFrontierTrainerIds trainerId);
 enum SiliconFrontierTrainerIds SiliconFrontier_GetNextGenericBoss(u32 currentStreak);
 enum SiliconFrontierTrainerIds SiliconFrontier_GetBossFromCurrentFacility(enum BossPhases phase);
 bool8 SiliconFroniter_IsCurrentChallengeTypeDouble(void);
 bool8 SiliconFroniter_IsCurrentChallengeTypeLinkMulti(void);
-void SiliconFrontier_SetAllOpponents(void);
 const u16 SiliconFrontier_GetObjectGfxId(enum SiliconFrontierTrainerIds trainerId);
 const u8* SiliconFrontier_GetTrainerName(enum SiliconFrontierTrainerIds trainerId);
 const u8* SiliconFrontier_GetBattleText(enum SiliconFrontierSpeechStrings stringId, enum SiliconFrontierTrainerIds trainerId);
@@ -762,20 +763,20 @@ bool8 SiliconFroniter_IsCurrentChallengeTypeLinkMulti(void)
     return (SiliconFrontier_GetTypeFromCurrentChallenge() == SILICON_FRONTIER_CHALLENGE_TYPE_LINK_MULTI);
 }
 
-void SiliconFrontier_SetAllOpponents(void)
+void SiliconFrontier_SetAllOpponents(u32* opponentA, u32* opponentB)
 {
     gPartnerTrainerId = (SiliconFroniter_IsCurrentChallengeTypeMulti()) ? TRAINER_PARTNER(SiliconFrontier_GetCurrentPartner()) : PARTNER_NONE;
 
-    TRAINER_BATTLE_PARAM.opponentA = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_LEFT);
-    TRAINER_BATTLE_PARAM.opponentB = SILICON_FRONTIER_TRAINER_NONE;
+    *opponentA = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_LEFT);
+    *opponentB = SILICON_FRONTIER_TRAINER_NONE;
 
     if (SiliconFroniter_IsCurrentChallengeTypeMulti() == FALSE)
         return;
 
-    TRAINER_BATTLE_PARAM.opponentB = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_RIGHT);
+    *opponentB = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_RIGHT);
 
-    while (TRAINER_BATTLE_PARAM.opponentB == TRAINER_BATTLE_PARAM.opponentA)
-        TRAINER_BATTLE_PARAM.opponentB = GetRandomSiliconFrontierTrainer();
+    while (*opponentB == *opponentA)
+        *opponentB = GetRandomSiliconFrontierTrainer();
 }
 
 const u16 SiliconFrontier_GetObjectGfxId(enum SiliconFrontierTrainerIds trainerId)
@@ -953,7 +954,12 @@ static void SiliconFrontier_FillOpponentParties(void)
 
 void SiliconFrontier_SetUpOpponent(void)
 {
-    SiliconFrontier_SetAllOpponents();
+    u32 opponentA = 0, opponentB = 0;
+    SiliconFrontier_SetAllOpponents(&opponentA,&opponentB);
+
+    TRAINER_BATTLE_PARAM.opponentA = opponentA;
+    TRAINER_BATTLE_PARAM.opponentB = opponentB;
+
     SiliconFrontier_SetAllOpponentsObjects();
     SiliconFrontier_FillOpponentParties();
 }

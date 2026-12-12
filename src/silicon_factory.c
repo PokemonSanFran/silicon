@@ -36,11 +36,8 @@ void SiliconFrontier_ResetNextMonsTemp(void)
 
 void SiliconFrontier_SetFactoryNext(void)
 {
-    u32 opponentA = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_LEFT);
-    u32 opponentB = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_RIGHT);
-
-    while (opponentB == opponentA)
-        opponentB = GetRandomSiliconFrontierTrainer();
+    u32 opponentA = 0, opponentB = 0;
+    SiliconFrontier_SetAllOpponents(&opponentA,&opponentB);
 
     VarSet(VAR_BATTLE_CONVENTION_NEXT_OPPONENT_A,opponentA);
     VarSet(VAR_BATTLE_CONVENTION_NEXT_OPPONENT_B,opponentB);
