@@ -36,6 +36,7 @@ const u8 *GetQuestDesc_Letsburnthismotherdown(void);
 const u8 *GetQuestDesc_AngelDelivery(void);
 const u8 *GetQuestDesc_AlohaFromAlola(void);
 const u8 *GetQuestDesc_BuildingAnExhibit(void);
+const u8 *GetQuestDesc_EcosystemImpactStudy(void);
 
 struct TextComponent
 {
