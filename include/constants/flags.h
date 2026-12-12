@@ -340,9 +340,9 @@
 #define FLAG_BAIYA_KNOWLEDGE_OLD_LADIES                              0xA9
 #define FLAG_BAIYA_KNOWLEDGE_BOBA_TRANSPLANT                         0xAA
 #define FLAG_BAIYA_KOWLEDGE_WAITER_RAMEN                             0xAB
-#define FLAG_SILICON_UNUSED_0xAC                                     0xAC
-#define FLAG_SILICON_UNUSED_0xAD                                     0xAD
-#define FLAG_SILICON_UNUSED_0xAE                                     0xAE
+#define FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_A                      0xAC
+#define FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_B                      0xAD
+#define FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_C                      0xAE
 #define FLAG_SILICON_UNUSED_0xAF                                     0xAF
 
 #define FLAG_RECEIVED_TM_GIGA_DRAIN                                  0xB0
