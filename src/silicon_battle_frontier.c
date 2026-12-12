@@ -25,6 +25,7 @@
 #include "data/silicon_frontier/facilities.h"
 #include "data/silicon_frontier/trainers.h"
 #include "data/silicon_frontier/mons.h"
+#include "constants/silicon_battle_frontier.h"
 
 enum SiliconFrontierChallengeType SiliconFrontier_GetLastChallengeTypeFromCurrentFacility(void);
 u32 SiliconFrontier_GetNumberAllBattles(void);
@@ -62,12 +63,10 @@ static bool32 SiliconFrontier_AreChosenMonsEligible(void);
 void Script_SiliconFrontier_AreChosenMonsEligible(void);
 void SiliconFrontier_ReturnPartyCodes(void);
 void BufferPartySizeForChallenge(void);
-enum SiliconFrontierTrainerIds GetRandomSiliconFrontierTrainer(void);
 u16 SiliconFrontier_GetTrainerFlag(enum SiliconFrontierTrainerIds trainerId);
 bool8 SiliconFrontier_IsBossUnlocked(enum SiliconFrontierTrainerIds trainerId);
 enum SiliconFrontierTrainerIds SiliconFrontier_GetNextGenericBoss(u32 currentStreak);
 enum SiliconFrontierTrainerIds SiliconFrontier_GetBossFromCurrentFacility(enum BossPhases phase);
-enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(void);
 bool8 SiliconFroniter_IsCurrentChallengeTypeDouble(void);
 bool8 SiliconFroniter_IsCurrentChallengeTypeLinkMulti(void);
 void SiliconFrontier_SetAllOpponents(void);
@@ -705,9 +704,18 @@ enum SiliconFrontierTrainerIds SiliconFrontier_GetBossFromCurrentFacility(enum B
     return SiliconFrontier_GetFacilityBoss(facility,phase);
 }
 
-enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(void)
+enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(enum BattlerPosition position)
 {
     enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromCurrentChallenge();
+
+    if (facility == SILICON_FACILITY_FACTORY)
+    {
+        u32 var = (position == B_POSITION_OPPONENT_LEFT) ? VAR_BATTLE_CONVENTION_NEXT_OPPONENT_A : VAR_BATTLE_CONVENTION_NEXT_OPPONENT_B;
+
+        enum SiliconFrontierTrainerIds trainerId = VarGet(var);
+        if (trainerId != SILICON_FRONTIER_TRAINER_NONE)
+            return trainerId;
+    }
     enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetTypeFromCurrentChallenge();
     enum SiliconFrontierSparringTypes sparringType = SiliconFrontier_GetCurrentChallengeSparringType();
 
@@ -758,13 +766,13 @@ void SiliconFrontier_SetAllOpponents(void)
 {
     gPartnerTrainerId = (SiliconFroniter_IsCurrentChallengeTypeMulti()) ? TRAINER_PARTNER(SiliconFrontier_GetCurrentPartner()) : PARTNER_NONE;
 
-    TRAINER_BATTLE_PARAM.opponentA = SiliconFrontier_GenerateOpponent();
+    TRAINER_BATTLE_PARAM.opponentA = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_LEFT);
     TRAINER_BATTLE_PARAM.opponentB = SILICON_FRONTIER_TRAINER_NONE;
 
     if (SiliconFroniter_IsCurrentChallengeTypeMulti() == FALSE)
         return;
 
-    TRAINER_BATTLE_PARAM.opponentB = SiliconFrontier_GenerateOpponent();
+    TRAINER_BATTLE_PARAM.opponentB = SiliconFrontier_GenerateOpponent(B_POSITION_OPPONENT_RIGHT);
 
     while (TRAINER_BATTLE_PARAM.opponentB == TRAINER_BATTLE_PARAM.opponentA)
         TRAINER_BATTLE_PARAM.opponentB = GetRandomSiliconFrontierTrainer();
