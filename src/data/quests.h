@@ -1540,6 +1540,41 @@ static const struct SubQuest sShutdownMedicineMan_Sub[QUEST_SHUTDOWNMEDICINEMAN_
             ),
 };
 
+static const struct SubQuest sFranchiseDrag_Sub[QUEST_FRANCHISEDRAG_SUB_COUNT] = {
+    sub_quest(193,
+            COMPOUND_STRING("Gear Grind Gang"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Gear Grind Gang HQ"),
+            OBJ_EVENT_GFX_FRANCHISEDRAGMANA,
+            QUEST_SPRITE_TYPE_OBJECT,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(194,
+            COMPOUND_STRING("Irisina Gym Trainer"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Irisina Town Gym"),
+            OBJ_EVENT_GFX_FRANCHISEDRAGMANB,
+            QUEST_SPRITE_TYPE_OBJECT,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(195,
+            COMPOUND_STRING("Halerba Researchers"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Halerba Research"),
+            OBJ_EVENT_GFX_FRANCHISEDRAGMANC,
+            QUEST_SPRITE_TYPE_OBJECT,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(196,
+            COMPOUND_STRING("Espulee Artist"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Espulee Outskirts"),
+            OBJ_EVENT_GFX_FRANCHISEDRAGMAND,
+            QUEST_SPRITE_TYPE_OBJECT,
+            COMPOUND_STRING("Found")
+            ),
+};
+
 ////////////////////////END SUBQUEST CUSTOMIZATION/////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -5644,14 +5679,101 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_FRANCHISEDRAG] =
     {
-        .name = COMPOUND_STRING("???"),
-        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("???"),
-        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("???"),
-        .map = COMPOUND_STRING("???"),
-        .sprite = OBJ_EVENT_GFX_UNKNOWN,
+        .name = COMPOUND_STRING("Franchise Drag"),
+        .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("Help Sterling do market research on their drag performances."),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("Sterling has the data that Sharprise wants, but is unsure how the shows will turn out..."),
+        .map = COMPOUND_STRING("Glavez Hill"),
+        .sprite = OBJ_EVENT_GFX_STERLING,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
-        .subquests = NULL,
-        .numSubquests = 0,
+        .subquests = sFranchiseDrag_Sub,
+        .numSubquests = QUEST_FRANCHISEDRAG_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_FRANCHISEDRAG_NOT_STARTED]  =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_ORIGIN),
+                .warpId = WARP_ID_GLAVEZ_HILL_TO_GLAVEZ_HEIGHTS,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_STARTED]  =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_ORIGIN),
+                .warpId = WARP_ID_GLAVEZ_HILL_TO_GLAVEZ_HEIGHTS,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANA]  =
+            {
+                .name = COMPOUND_STRING("Before A"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_A),
+                .warpId = WARP_ID_HEAR_GRIND_GANG_HOUSE_TO_CURENO_PORT_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANA]  =
+            {
+                .name = COMPOUND_STRING("After A"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_A),
+                .warpId = WARP_ID_HEAR_GRIND_GANG_HOUSE_TO_CURENO_PORT_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANB]  =
+            {
+                .name = COMPOUND_STRING("Before B"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_B),
+                .warpId = WARP_ID_IRISINA_GYM_TO_TOWN_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANB]  =
+            {
+                .name = COMPOUND_STRING("After B"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_B),
+                .warpId = WARP_ID_IRISINA_GYM_TO_TOWN_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANC]  =
+            {
+                .name = COMPOUND_STRING("Before C"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_C),
+                .warpId = WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANC]  =
+            {
+                .name = COMPOUND_STRING("After C"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_C),
+                .warpId = WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMAND]  =
+            {
+                .name = COMPOUND_STRING("Before D"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_D),
+                .warpId = WARP_ID_ARTIST_HOUSE_TO_ESPULEE_OUTSKIRTS_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMAND]  =
+            {
+                .name = COMPOUND_STRING("After D"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_D),
+                .warpId = WARP_ID_ARTIST_HOUSE_TO_ESPULEE_OUTSKIRTS_RIGHT,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_REWARD]  =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_ORIGIN),
+                .warpId = WARP_ID_GLAVEZ_HILL_TO_GLAVEZ_HEIGHTS,
+            },
+            [STATE_QUEST_FRANCHISEDRAG_COMPLETE]  =
+            {
+                .name = COMPOUND_STRING("Complete"),
+                .setupFunc = DebugQuest_FranchiseDrag,
+                side_quest_map(MAP_QUEST_FRANCHISEDRAG_ORIGIN),
+                .warpId = WARP_ID_GLAVEZ_HILL_TO_GLAVEZ_HEIGHTS,
+            },
+        },
     },
     [QUEST_POPUPEVENT] =
     {

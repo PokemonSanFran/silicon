@@ -7107,7 +7107,7 @@ void DebugQuest_ShutdownMedicineMan(u8 state)
     {
         case STATE_QUEST_SHUTDOWNMEDICINEMAN_NOT_STARTED:
             FlagSet(FLAG_SYS_STARTER_APPS_GET);
-            JumpPlayerTo_TheStrikeStrikesBack(JUMP_DEBUG);
+            JumpPlayerTo_OffYouGo_Phone(JUMP_DEBUG);
             break;
         case STATE_QUEST_SHUTDOWNMEDICINEMAN_STARTED:
             QuestMenu_ScriptSetActive(QUEST_SHUTDOWNMEDICINEMAN);
@@ -7157,3 +7157,106 @@ void DebugQuest_ShutdownMedicineMan(u8 state)
             break;
     }
 }
+
+// ***********************************************************************
+// Quest: Franchise Drag
+// ***********************************************************************
+
+void Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward(void)
+{
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_FRANCHISEDRAG);
+}
+
+void DebugQuest_FranchiseDrag(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_FRANCHISEDRAG_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_OffYouGo_Phone(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_STARTED:
+            QuestMenu_ScriptSetActive(QUEST_FRANCHISEDRAG);
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANA:
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANA:
+            QuestMenu_GetSetSubquestState(QUEST_FRANCHISEDRAG, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANB:
+            QuestMenu_SetupQuestState(QUEST_ANGELDELIVERY,STATE_QUEST_ANGELDELIVERY_COMPLETED_QUEST);
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANB:
+            QuestMenu_GetSetSubquestState(QUEST_FRANCHISEDRAG, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMANC:
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMANC:
+            QuestMenu_GetSetSubquestState(QUEST_FRANCHISEDRAG, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_BEFORE_FRANCHISEDRAGMAND:
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_AFTER_FRANCHISEDRAGMAND:
+            QuestMenu_GetSetSubquestState(QUEST_FRANCHISEDRAG, FLAG_SET_COMPLETED, SUB_QUEST_4);
+            Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_FRANCHISEDRAG);
+            break;
+        case STATE_QUEST_FRANCHISEDRAG_COMPLETE:
+            QuestMenu_ScriptSetComplete(QUEST_FRANCHISEDRAG);
+            break;
+    }
+}
+
+// ***********************************************************************
+// Cutscene: Baiya Knowledge
+// ***********************************************************************
+
+static const u16 baiyaKnowledgeFlagList[] =
+{
+    FLAG_BAIYA_KNOWLEDGE_BAND,
+    FLAG_BAIYA_KNOWLEDGE_VOLUNTEER_HALERBA,
+    FLAG_BAIYA_KNOWLEDGE_PINTILLION,
+    FLAG_BAIYA_KNOWLEDGE_TRASH_CLEAN_UP,
+    FLAG_BAIYA_KNOWLEDGE_JANITOR,
+    FLAG_BAIYA_KNOWLEDGE_OLD_LADIES,
+    FLAG_BAIYA_KNOWLEDGE_BOBA_TRANSPLANT,
+};
+
+static bool32 CountBaiyaKnowledgeFlags(void)
+{
+    u32 flagCompleteCount = 0;
+    for (u32 flagIndex = 0; flagIndex < ARRAY_COUNT(baiyaKnowledgeFlagList); flagIndex++)
+    {
+        if (FlagGet(baiyaKnowledgeFlagList[flagIndex]) == FALSE)
+            continue;
+
+        flagCompleteCount++;
+    }
+    return flagCompleteCount;
+}
+
+#define BAIYA_KNOWLEDGE_MIN_COUNT 5
+
+static bool32 ShouldPlayBaiyaKnowledgeCutscene(void)
+{
+    u32 numKnowldgeFlags = CountBaiyaKnowledgeFlags();
+
+    if (numKnowldgeFlags > BAIYA_KNOWLEDGE_MIN_COUNT)
+        return FALSE;
+
+    if (numKnowldgeFlags < BAIYA_KNOWLEDGE_MIN_COUNT)
+        return FALSE;
+
+    return TRUE;
+}
+
+void Script_ShouldPlayBaiyaKnowledgeCutscene(void)
+{
+    gSpecialVar_Result = ShouldPlayBaiyaKnowledgeCutscene();
+}
+
