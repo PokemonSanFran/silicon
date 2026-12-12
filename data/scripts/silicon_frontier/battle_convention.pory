@@ -5,6 +5,7 @@ script SiliconFrontier_Script_TryFactorySwap
     {
         return
     }
+	callnative(SiliconFrontier_SetFactoryNext)
 
 	callnative(Script_SiliconFroniter_IsCurrentChallengeTypeMulti)
 	if (var(VAR_TEMP_E) == FALSE)
@@ -21,6 +22,8 @@ script SiliconFrontier_Script_TryFactorySwap
 		return
 	}
 	closemessage
+	callnative(SiliconFrontier_BufferFactoryNextNames)
+	msgbox(format("You're battling against {STR_VAR_1}."))
 	fadescreen(FADE_TO_BLACK)
 	factory_swapmons
 	waitstate
