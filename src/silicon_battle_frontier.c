@@ -858,12 +858,10 @@ void SiliconFrontier_SetUpTextB(void)
     SiliconFrontier_BufferOpponentText(TRAINER_BATTLE_PARAM.opponentB);
 }
 
-static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trainerId, u32 monCount, enum BattleTrainer trainer)
+static u32 SiliconFrontier_CountMonsInTrainerSet(enum SiliconFrontierFacility facility, const u16 *monSet)
 {
-    enum SiliconFrontierMonIdChallengeType monIDtype = (SiliconFroniter_IsCurrentChallengeTypeDouble()) ? SILICON_FRONTIER_MON_ID_BATTLE_DOUBLES : SILICON_FRONTIER_MON_ID_BATTLE_SINGLES;
-    SiliconFrontier_CopyTempVarsToLast();
-    SiliconFrontier_ResetNextMonsTemp();
-    const u16 *monSet = gSiliconFrontierTrainers[trainerId].monSet[monIDtype];
+    if (facility == SILICON_FACILITY_FACTORY)
+        return SILICON_FRONTIER_MON_COUNT;
 
     u32 bfMonCount = 0;
     u32 monId = monSet[bfMonCount];
@@ -876,12 +874,25 @@ static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trai
     }
     bfMonCount--;
 
+    return bfMonCount;
+}
+
+static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trainerId, u32 monCount, enum BattleTrainer trainer)
+{
+    enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromCurrentChallenge();
+    enum SiliconFrontierMonIdChallengeType monIDtype = (SiliconFroniter_IsCurrentChallengeTypeDouble()) ? SILICON_FRONTIER_MON_ID_BATTLE_DOUBLES : SILICON_FRONTIER_MON_ID_BATTLE_SINGLES;
+    SiliconFrontier_CopyTempVarsToLast();
+    SiliconFrontier_ResetNextMonsTemp();
+    const u16 *monSet = gSiliconFrontierTrainers[trainerId].monSet[monIDtype];
+
+    u32 bfMonCount = SiliconFrontier_CountMonsInTrainerSet(facility,monSet);
+
     u32 i = 0, j = 0, firstMonId = 0;
     u32 otID = Random32();
     while (i != monCount)
     {
         u32 monIndex = RandomUniform(RNG_RANDOM_SILICON_FRONTIER_MON,0,bfMonCount);
-        monId = monSet[monIndex];
+        enum SiliconFrontierMonIds monId = (facility == SILICON_FACILITY_FACTORY) ? monIndex : monSet[monIndex];
 
         // Ensure this Pokémon species isn't a duplicate.
         for (j = 0; j < i + firstMonId; j++)
