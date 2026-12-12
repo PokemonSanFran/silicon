@@ -31732,6 +31732,216 @@
               }
             ]
           },
+          "water_mons": {
+            "encounter_rate": 4,
+            "mons": [
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MALAMAR"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MALAMAR"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MALAMAR"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_MALAMAR"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_INKAY"
+              }
+            ]
+          },
+          "fishing_mons": {
+            "encounter_rate": 30,
+            "mons": [
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 71,
+                "max_level": 73,
+                "species": "SPECIES_ARROKUDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              },
+              {
+                "min_level": 74,
+                "max_level": 76,
+                "species": "SPECIES_BARRASKEWDA"
+              }
+            ]
+          },
           "berry_mons": {
             "encounter_rate": 1,
             "mons": [
