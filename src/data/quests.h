@@ -1575,6 +1575,33 @@ static const struct SubQuest sFranchiseDrag_Sub[QUEST_FRANCHISEDRAG_SUB_COUNT] =
             ),
 };
 
+static const struct SubQuest sEcosystemImpactStudy_Sub[QUEST_ECOSYSTEMIMPACTSTUDY_SUB_COUNT] = {
+    sub_quest(197,
+            COMPOUND_STRING("Clogged Lake"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Wishaast Lake"),
+            OBJ_EVENT_GFX_TRASH,
+            QUEST_SPRITE_TYPE_OBJECT,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(198,
+            COMPOUND_STRING("Displaced Bugs"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Route 98"),
+            SPECIES_QUEST_ECOSYSTEMIMPACTSTUDYB1,
+            QUEST_SPRITE_TYPE_PKMN,
+            COMPOUND_STRING("Found")
+            ),
+    sub_quest(199,
+            COMPOUND_STRING("Displaced Birds"),
+            COMPOUND_STRING(""),
+            COMPOUND_STRING("Hodou City"),
+            SPECIES_QUEST_ECOSYSTEMIMPACTSTUDYC1,
+            QUEST_SPRITE_TYPE_PKMN,
+            COMPOUND_STRING("Found")
+            ),
+};
+
 ////////////////////////END SUBQUEST CUSTOMIZATION/////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
 
@@ -5657,14 +5684,25 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     },
     [QUEST_ECOSYSTEMIMPACTSTUDY] =
     {
-        .name = COMPOUND_STRING("???"),
+        .name = COMPOUND_STRING("Ecosystem Impact Study"),
         .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("???"),
-        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("???"),
+        .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You stopped the lost {STR_VAR_3} from disrupting the ecosystem of eastern Resido."),
+        .descFunc = GetQuestDesc_EcosystemImpactStudy,
         .map = COMPOUND_STRING("???"),
-        .sprite = OBJ_EVENT_GFX_UNKNOWN,
+        .sprite = OBJ_EVENT_GFX_DIMU,
         .spritetype = QUEST_SPRITE_TYPE_OBJECT,
-        .subquests = NULL,
-        .numSubquests = 0,
+        .subquests = sEcosystemImpactStudy_Sub,
+        .numSubquests = QUEST_ECOSYSTEMIMPACTSTUDY_SUB_COUNT,
+        .states =
+        {
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_NOT_STARTED]  =
+            {
+                .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),
+                .warpId = WARP_ID_HALERBA_CITY_TO_GYM,
+            },
+        },
     },
     [QUEST_POISONEDLAKEINVESTIGATION] =
     {
