@@ -475,6 +475,28 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
     }
 }
 
+// Start siliconQuests
+u16 GetWildMonHeaderIndexFromMapId(u32 map)
+{
+    for (u32 i = 0; ; i++)
+    {
+        const struct WildPokemonHeader *wildHeader = &gWildMonHeaders[i];
+
+        if (wildHeader->mapGroup == MAP_GROUP(MAP_UNDEFINED))
+            break;
+
+        if (gWildMonHeaders[i].mapGroup != MAP_GROUP(map))
+            continue;
+
+        if (gWildMonHeaders[i].mapNum != MAP_NUM(map))
+            continue;
+
+        return i;
+    }
+    return HEADER_NONE;
+}
+// End siliconQuests
+
 u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;

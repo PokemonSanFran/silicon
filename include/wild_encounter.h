@@ -96,5 +96,6 @@ const struct WildPokemonInfo *GetWildPokemonInfoFromHeaderId(enum WildPokemonAre
 
 u8 GetLandEncounterSlotForMatchCall(void);
 u8 GetWaterEncounterSlotForMatchCall(void);
+u16 GetWildMonHeaderIndexFromMapId(u32 map); // siliconQuests
 
 #endif // GUARD_WILD_ENCOUNTER_H
