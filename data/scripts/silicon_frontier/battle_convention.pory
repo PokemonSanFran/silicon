@@ -5,4 +5,28 @@ script SiliconFrontier_Script_TryFactorySwap
     {
         return
     }
+
+	callnative(Script_SiliconFroniter_IsCurrentChallengeTypeMulti)
+	if (var(VAR_TEMP_E) == FALSE)
+	{
+		call(BattleConvention_Dialogue_OfferSwapSingle)
+	}
+	else
+	{
+		call(BattleConvention_Dialogue_OfferSwapMulti)
+	}
+
+	if (var(VAR_RESULT) == NO)
+	{
+		return
+	}
+	closemessage
+	fadescreen(FADE_TO_BLACK)
+	factory_swapmons
+	waitstate
+	if (var(VAR_RESULT) == FALSE)
+	{
+		factory_setswapped
+	}
+	goto(SiliconFrontier_Script_StartBattle)
 }

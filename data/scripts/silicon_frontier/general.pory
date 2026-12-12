@@ -324,6 +324,7 @@ script SiliconFrontier_Script_BattleMenu
     switch(var(VAR_RESULT))
     {
         case SILICON_FACILITY_STREAK_MENU_CONTINUE:
+			call(SiliconFrontier_Script_TryFactorySwap)
             closemessage
             goto(SiliconFrontier_Script_StartBattle)
         case SILICON_FACILITY_STREAK_MENU_LEAVE:

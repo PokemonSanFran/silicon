@@ -15,14 +15,13 @@ script BattleConvention_Movement_MovePlayerIntoBattlePosition
 	}
 	else
 	{
-		waitmovement(LOCALID_PLAYER)
-		waitmovement(LOCALID_CONVENTION_PARTNER)
 		callnative(Script_SiliconFrontier_GetBattleIndexValue)
 		switch (var(VAR_TEMP_D))
 		{
 			case 0:
 				moveobjecttocoords(LOCALID_PLAYER,8,6,DIR_NORTH)
 				moveobjecttocoords(LOCALID_CONVENTION_PARTNER,11,6,DIR_NORTH)
+			default:
 			case 1:
 				moveobjecttocoords(LOCALID_PLAYER,13,98,DIR_EAST)
 				moveobjecttocoords(LOCALID_CONVENTION_PARTNER,13,98,DIR_EAST)
