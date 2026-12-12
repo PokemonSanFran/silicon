@@ -13374,6 +13374,19 @@
       "blockdata_filepath": "data/layouts/EspuleeOutskirts_ArtistHome/map.bin",
       "border_height": 2,
       "border_width": 2
+    },
+    {
+      "id": "LAYOUT_WISHAAST_LAKE_FLOODED",
+      "name": "WishaastLake_Flooded",
+      "width": 50,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/WishaastLake_Flooded/border.bin",
+      "blockdata_filepath": "data/layouts/WishaastLake_Flooded/map.bin",
+      "border_height": 2,
+      "border_width": 2,
+      "layout_version": "emerald"
     }
   ]
 }
