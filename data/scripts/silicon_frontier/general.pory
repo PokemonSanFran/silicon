@@ -201,7 +201,13 @@ script SiliconFrontier_Script_StartBattle
     callnative(SiliconFrontier_SetPartnerDamage)
 
     callnative(Script_SiliconFrontier_GetFacilityFromCurrentChallenge)
-	call_if_ne(VAR_TEMP_F,SILICON_FACILITY_FACTORY,SiliconFrontier_Script_RefreshOpponentObjects)
+	if (var(VAR_TEMP_F) != SILICON_FACILITY_FACTORY)
+	{
+		call(SiliconFrontier_Script_RefreshOpponentObjects)
+	}
+
+	setvar(VAR_BATTLE_CONVENTION_NEXT_OPPONENT_A,SILICON_FRONTIER_TRAINER_NONE)
+	setvar(VAR_BATTLE_CONVENTION_NEXT_OPPONENT_B,SILICON_FRONTIER_TRAINER_NONE)
 
     call(SiliconFrontier_Movement_MoveOpponentsIntoPosition)
     call(SiliconFrontier_Script_DoGameBoardSequence)
