@@ -12135,6 +12135,28 @@ u32 GetObjectFlagFromLocalId(u32 localId)
     return 0;
 }
 
+// Start siliconQuests
+u32 GetGraphicsIdFromLocalId(u32 localId)
+{
+    const struct MapHeader *mapHeader = &gMapHeader;
+    const struct MapEvents *events = mapHeader->events;
+
+    if (events == NULL || events->objectEventCount == 0)
+        return 0;
+
+    const struct ObjectEventTemplate *templates = events->objectEvents;
+
+    for (u32 eventIndex = 0; eventIndex < events->objectEventCount; eventIndex++)
+    {
+        if (templates[eventIndex].localId != localId)
+            continue;
+
+        return templates[eventIndex].graphicsId;
+    }
+    return 0;
+}
+// End siliconQuests
+
 // Start storyActionItems
 void Task_ObjectTransformation(u8 taskId)
 {
