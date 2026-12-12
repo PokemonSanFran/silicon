@@ -3333,4 +3333,18 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_COLLECTOR,
     },
+    [SPEAKER_BUG_COMPLAINER] =
+    {
+        .name = COMPOUND_STRING("Bug_Complainer"),
+        .title = COMPOUND_STRING(""),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_COLLECTOR,
+    },
+    [SPEAKER_BUG_EXPLAINER] =
+    {
+        .name = COMPOUND_STRING("Bug_Explainer"),
+        .title = COMPOUND_STRING(""),
+        .gender = MALE,
+        .speakerIcon = SPEAKER_ICON_LT_SURGE,
+    },
 };
