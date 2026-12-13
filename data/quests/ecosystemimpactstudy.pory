@@ -215,3 +215,154 @@ script EcosystemImpactStudy_Dialogue_InteractExplainBugs
     release
     end
 }
+
+script EcosystemImpactStudy_Script_LoadBirdSprites
+{
+    callnative(Quest_EcosystemImpactStudy_LoadBird)
+}
+
+script EcosystemImpactStudy_Dialogue_HideBirdsRoute99
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
+}
+
+script EcosystemImpactStudy_Dialogue_InteractBird
+{
+    lock
+    callnative(Quest_EcosystemImpactStudy_PlaySpeciesCryFromVariableEncounter)
+    callnative(Quest_EcosystemImpactStudy_LoadSpeciesNameFromVariable)
+    random(3)
+    switch(var(VAR_RESULT))
+    {
+       case 0:
+        playse(SE_PIN)
+        applymovement(VAR_LAST_TALKED,moves(face_player, delay_16, face_away_player))
+        msgbox(format("{STR_VAR_1} doesn't even seem to phased by your presence."))
+        waitmovement(VAR_LAST_TALKED)
+        waitse
+       case 1:
+        applymovement(VAR_LAST_TALKED,moves(face_left))
+        msgbox(format("{STR_VAR_1} quickly glanced west before looking back down again."))
+        waitmovement(VAR_LAST_TALKED)
+       case 2:
+        msgbox(format("{STR_VAR_1} seems to be eyeing the Berry trees..."))
+    }
+    waitmoncry
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_HideScarecrow
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+}
+
+script EcosystemImpactStudy_Script_TryScarecrow
+{
+    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        addvar(VAR_TEMP_2,1)
+        releaseall
+        end
+    }
+    goto(EcosystemImpactStudy_Script_PlantScarecrow)
+}
+
+script EcosystemImpactStudy_Script_RemoveBirds
+{
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
+}
+
+script EcosystemImpactStudy_Script_AddScarecrow
+{
+    clearobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+    addobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+}
+
+script EcosystemImpactStudy_Dialogue_InteractScarecrow
+{
+    bufferspeciesname(STR_VAR_1,SPECIES_TINKATON)
+    msgbox(format("It's the scarecrow made by Scarecrowmaker."))
+    msgbox(format("It looks like a horrifying {STR_VAR_1}, but its doing its job at keeping Flying-type Pokemon away."))
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_PlantScarecrow
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2)
+    removeitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    lock
+    msgbox(format("This is near the Berry trees... right?"),,SPEAKER_PLAYER,TAIL_THOUGHT)
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    playse(SE_M_WING_ATTACK)
+    moveobjecttocoords(LOCALID_PLAYER,7,33,DIR_EAST)
+    call(EcosystemImpactStudy_Script_AddScarecrow)
+    call(EcosystemImpactStudy_Script_RemoveBirds)
+    waitmovement(LOCALID_PLAYER)
+    waitse
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("All of the Flying-type Pokemon flew away!"))
+    closemessage
+    release
+    end
+}
+script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerAfterPlanting
+{
+    lock
+    msgbox(format("I'll be honest... that was my first scarecrow!"),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("They take so long to make that I never tested it out!"),,SPEAKER_SCARECROWMAKER)
+    bufferspeciesname(STR_VAR_1,SPECIES_LUXRAY)
+    msgbox(format("I wonder if this one is going to be any faster... I'm making a giant {STR_VAR_1} next!"),,SPEAKER_SCARECROWMAKER)
+    applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
+    closemessage
+    waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerReadyToPlant
+{
+    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    if (var(VAR_RESULT) == TRUE)
+    {
+        msgbox(format("You're a Trainer! Putting that state of the art scarwcrow down should be easy, right?"),,SPEAKER_SCARECROWMAKER)
+        call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("And my latest one is done!"),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("Ya put this down, the birds won't come anywhere near the route anymore!"),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("Here's the rub... I ain't a Trainer, and those wild Pokemon will rip me limb from limb."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("So I'm gonna have you install it!"),,SPEAKER_SCARECROWMAKER,,EMOTE_HAPPY)
+    msgbox(format("Me?!"),,SPEAKER_PLAYER,TAIL_SHOUT,EMOTE_CONFUSE)
+    closemessage
+    cueobjectplayer(LOCAID_ROUTE99_SCARECROWMAKER)
+    giveitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions
+{
+    msgbox(format("It's easy. Just walk over to those Berry trees, raise the scarecrow, and slam her in the ground!"),,SPEAKER_SCARECROWMAKER)
+    applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
+    waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
+}
