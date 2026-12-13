@@ -1,6 +1,7 @@
 #include "global.h"
 #include "malloc.h"
 #include "battle.h"
+#include "quest_logic.h" // siliconQuests
 #include "pokemon.h"
 #include "battle_ai_record.h"
 #include "battle_controllers.h"
@@ -118,7 +119,7 @@ bool32 CanUseZMove(enum BattlerId battler)
     // Check if Player has Z-Power Ring.
     if (!TESTING && (position == B_POSITION_PLAYER_LEFT
         || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
-        && !CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+        && !HasPlayerUnlockedGimmick(GIMMICK_Z_MOVE))
         return FALSE;
 
     // Add '| BATTLE_TYPE_FRONTIER' to below if issues occur
@@ -161,6 +162,7 @@ enum Move GetUsableZMove(enum BattlerId battler, enum Move move)
 
 void ActivateZMove(enum BattlerId battler)
 {
+    TryIncrementAlohaFromAlolaQuestState(battler);
     SetActiveGimmick(battler, GIMMICK_Z_MOVE);
 }
 
@@ -184,7 +186,7 @@ bool32 IsViableZMove(enum BattlerId battler, enum Move move)
     enum BattlerPosition position = GetBattlerPosition(battler);
     // Check if Player has Z-Power Ring.
     if ((position == B_POSITION_PLAYER_LEFT || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && position == B_POSITION_PLAYER_RIGHT))
-        && !CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+        && !HasPlayerUnlockedGimmick(GIMMICK_Z_MOVE))
     {
         return FALSE;
     }

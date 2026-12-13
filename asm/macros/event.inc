@@ -98,8 +98,12 @@
 
 	@ Sets the Mystery Event script status (MEVENT_STATUS_*).
 	.macro setmysteryeventstatus value:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_SETMYSTERYEVENTSTATUS
 	.byte \value
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Sets the value at the specified script data index to a fixed 4-byte value.
@@ -1709,53 +1713,85 @@
 
 	@ Sets a relative address to be used by the other vcommands as part of a Mystery Gift script.
 	.macro setvaddress pointer:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_SETVADDRESS
 	.4byte \pointer
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to goto using the relative address set by setvaddress.
 	.macro vgoto destination:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VGOTO
 	.4byte \destination
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to call using the relative address set by setvaddress.
 	.macro vcall destination:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VCALL
 	.4byte \destination
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to goto_if using the relative address set by setvaddress.
 	.macro vgoto_if condition:req, destination:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VGOTO_IF
 	.byte \condition
 	.4byte \destination
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to call_if using the relative address set by setvaddress.
 	.macro vcall_if condition:req, destination:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VCALL_IF
 	.byte \condition
 	.4byte \destination
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to message using the relative address set by setvaddress.
 	.macro vmessage text:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VMESSAGE
 	.4byte \text
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Expands the given text at the pointer (- the relative address set by setvaddress) into gStringVar4
 	.macro vbuffermessage text:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VBUFFERMESSAGE
 	.4byte \text
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Equivalent to bufferstring using the relative address set by setvaddress.
 	.macro vbufferstring stringVarIndex:req, text:req
+.if FREE_MYSTERY_GIFT == FALSE
 	.byte SCR_OP_VBUFFERSTRING
 	stringvar \stringVarIndex
 	.4byte \text
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	@ Create a window showing how many Coins the player has.
@@ -2141,21 +2177,37 @@
 	.endm
 
 	.macro vgoto_if_eq a:req, b, c
+.if FREE_MYSTERY_GIFT == FALSE
 	trycompare vgoto_if, TRUE, \a, \b, \c
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	.macro vgoto_if_ne a:req, b, c
+.if FREE_MYSTERY_GIFT == FALSE
 	trycompare vgoto_if, FALSE, \a, \b, \c
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	.macro vgoto_if_unset flag:req, dest:req
+.if FREE_MYSTERY_GIFT == FALSE
 	checkflag \flag
 	vgoto_if FALSE, \dest
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	.macro vgoto_if_set flag:req, dest:req
+.if FREE_MYSTERY_GIFT == FALSE
 	checkflag \flag
 	vgoto_if TRUE, \dest
+.else //FREE_MYSTERY_GIFT
+	.byte SCR_OP_NOP
+.endif //FREE_MYSTERY_GIFT
 	.endm
 
 	.macro goto_if_defeated trainer:req, dest:req
@@ -3939,5 +3991,13 @@
 	callnative ScrCmd_debugprint
 	.4byte \str
 	.2byte \numOrVar
+	.endm
+
+	@ Writes the price of the specified item to the specified buffer. If itemId is >= ITEMS_COUNT,
+	@ then the price of ITEM_NONE is buffered instead.
+	.macro bufferitemprice stringVarId:req, item:req
+	.byte SCR_OP_BUFFERITEMPRICE
+	stringvar \stringVarId
+	.2byte \item
 	.endm
 // End siliconQuests

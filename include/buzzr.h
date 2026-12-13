@@ -50,9 +50,6 @@ struct ZapBackground
     const u32 *tilemap;
 };
 
-extern const u8 gText_QuestActive[];
-extern const u8 gText_QuestAnnounce[];
-
 enum BackgroundModes
 {
     BG_MODE_LOGOMARK_ALL,

@@ -1521,7 +1521,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_CASTELIACONE] =
     {
       .name = ITEM_NAME("Casteliacone"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 100,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 100,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1537,7 +1540,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_LUMIOSE_GALETTE] =
     {
       .name = ITEM_NAME("Lumiose Galette"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1553,7 +1559,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_SHALOUR_SABLE] =
     {
       .name = ITEM_NAME("Shalour Sable"),
-      .price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = (I_PRICE >= GEN_7) ? 350 : 200,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -1569,7 +1578,10 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_BIG_MALASADA] =
     {
       .name = ITEM_NAME("Big Malasada"),
-      .price = 350,
+      // Start siliconQuests
+      .price = MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,
+      //.price = 350,
+      // End siliconQuests
       .description = sFullHealDesc,
       .pocket = POCKET_MEDICINE,
       .sortType = ITEM_TYPE_STATUS_RECOVERY,
@@ -7747,7 +7759,7 @@ const struct ItemInfo gItemsInfo[] =
     #if I_PRICE >= GEN_9
         // Start siliconMerge
         //#define GEM_PRICE 15000
-        #define GEM_PRICE 0 
+        #define GEM_PRICE 0
         // End siliconMerge
     #elif I_PRICE >= GEN_7
         #define GEM_PRICE 4000
@@ -8098,11 +8110,17 @@ const struct ItemInfo gItemsInfo[] =
     },
 
     // Z-Crystals
+    #define Z_CRYSTAL_PRICE 15000 // siliconQuests
 
     [ITEM_NORMALIUM_Z] =
     {
         .name = ITEM_NAME("Normalium Z"),
-        .price = 0,
+        // Start siliconQuests
+        //.price = 0,
+        .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+        // End siliconQuests
         .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
         .description = COMPOUND_STRING(
                 "Upgrade Normal-\n"
@@ -8115,14 +8133,17 @@ const struct ItemInfo gItemsInfo[] =
         .secondaryId = TYPE_NORMAL,
         .iconPic = gItemIcon_NormaliumZ,
         .iconPalette = gItemIconPalette_NormaliumZ,
-        .criteriaGoal = 0,
-        .shopCriteriaFunc = ShopCriteriaFunc_TotalBadges,
     },
 
     [ITEM_FIRIUM_Z] =
     {
       .name = ITEM_NAME("Firium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Fire-\n"
@@ -8140,7 +8161,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_WATERIUM_Z] =
     {
       .name = ITEM_NAME("Waterium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Water-\n"
@@ -8158,7 +8184,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_ELECTRIUM_Z] =
     {
       .name = ITEM_NAME("Electrium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Electric-\n"
@@ -8176,7 +8207,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_GRASSIUM_Z] =
     {
       .name = ITEM_NAME("Grassium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Grass-\n"
@@ -8194,7 +8230,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_ICIUM_Z] =
     {
       .name = ITEM_NAME("Icium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Ice-\n"
@@ -8212,7 +8253,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_FIGHTINIUM_Z] =
     {
       .name = ITEM_NAME("Fightinium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Fighting-\n"
@@ -8230,7 +8276,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_POISONIUM_Z] =
     {
       .name = ITEM_NAME("Poisonium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Poison-\n"
@@ -8248,7 +8299,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_GROUNDIUM_Z] =
     {
       .name = ITEM_NAME("Groundium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Ground-\n"
@@ -8266,7 +8322,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_FLYINIUM_Z] =
     {
       .name = ITEM_NAME("Flyinium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Flying-\n"
@@ -8284,7 +8345,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_PSYCHIUM_Z] =
     {
       .name = ITEM_NAME("Psychium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Psychic-\n"
@@ -8302,7 +8368,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_BUGINIUM_Z] =
     {
       .name = ITEM_NAME("Buginium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Bug-\n"
@@ -8320,7 +8391,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_ROCKIUM_Z] =
     {
       .name = ITEM_NAME("Rockium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Rock-\n"
@@ -8338,7 +8414,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_GHOSTIUM_Z] =
     {
       .name = ITEM_NAME("Ghostium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Ghost-\n"
@@ -8356,7 +8437,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_DRAGONIUM_Z] =
     {
       .name = ITEM_NAME("Dragonium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Dragon-\n"
@@ -8374,7 +8460,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_DARKINIUM_Z] =
     {
       .name = ITEM_NAME("Darkinium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Dark-\n"
@@ -8392,7 +8483,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_STEELIUM_Z] =
     {
       .name = ITEM_NAME("Steelium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Steel-\n"
@@ -8410,7 +8506,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_FAIRIUM_Z] =
     {
       .name = ITEM_NAME("Fairium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Fairy-\n"
@@ -8536,7 +8637,12 @@ const struct ItemInfo gItemsInfo[] =
     [ITEM_PRIMARIUM_Z] =
     {
       .name = ITEM_NAME("Primarium Z"),
-      .price = 0,
+      // Start siliconQuests
+      //.price = 0,
+      .price = Z_CRYSTAL_PRICE,
+        .criteriaGoal = QUEST_ALOHAFROMALOLA,
+        .shopCriteriaFunc = ShopCriteriaFunc_QuestCompletion,
+      // End siliconQuests
       .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
       .description = COMPOUND_STRING(
         "Upgrade Primarina's\n"
@@ -22589,7 +22695,7 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_Pasta,
         .iconPalette = gItemIconPalette_Pasta,
     },
-    [ITEM_PUFF_PUFF_PASTRY] =
+    [ITEM_PUFF_PASS_PASTRY] =
     {
         .name = ITEM_NAME("Puff Puff Pastry"),
         .price = 0,

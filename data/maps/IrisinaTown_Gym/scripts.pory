@@ -1,16 +1,11 @@
 mapscripts IrisinaTown_Gym_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-	call(IrisinaTown_Gym_LeaderVisibility_Script)
+        call_if_ge(VAR_STORYLINE_STATE,STORY_NEED_SLEEP_BEFORE_FRANK,IrisinaTown_Gym_LeaderVisibility_Script)
     }
 }
 
 script IrisinaTown_Gym_LeaderVisibility_Script
 {
-    if (var(VAR_STORYLINE_STATE) < STORY_START_CHAMPIONSHIP)
-	{
-        return
-	}
-
     call_if_quest_not_complete(QUEST_POPUPEVENT,Quest_Rematches_Script_HideAmi)
 }
 
@@ -27,4 +22,15 @@ script EnterAmiArgento_Event_Script {
         default:
                     goto(EnterAmiArgento_AskAboutGym_Dialogue)
     }
+}
+
+script IrisinaTown_EventScript_FranchisedragmanB
+{
+    trainerbattle_single(TRAINER_FRANCHISEDRAGMANB,format("Did you know that all of the Gym trainers here perform in the local drag shows as well?"),format("I’m sorry, Ami. Looks like I did not slay."))
+    goto_if_subquest_complete(QUEST_FRANCHISEDRAG,SUB_QUEST_2,FranchiseDrag_Dialogue_Franchisedragmanb_Complete)
+    msgbox(format("It’s so cool and surreal to me that Ami only hires local drag performers for the Gym. Rarely if ever is our culture given the spotlight like this."),,SPEAKER_FRANCHISEDRAGMANB)
+    goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_InterviewB)
+    closemessage
+    release
+    end
 }

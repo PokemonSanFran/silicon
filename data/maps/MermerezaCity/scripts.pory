@@ -8,6 +8,7 @@ mapscripts MermerezaCity_MapScripts {
     ]
     MAP_SCRIPT_ON_TRANSITION
     {
+        call_if_quest_complete(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_HideShutdownMedicineManDealerD)
     }
     MAP_SCRIPT_ON_FRAME_TABLE
     [
@@ -22,5 +23,60 @@ script MermerezaCity_3_Interact_Script
 	lock
 	faceplayer
     goto_if_quest_active(QUEST_PERSUASIVEPASSENGER,Quest_Persuasivepassenger_Dialogue_ExplainUnhoused)
+    end
+}
+
+script MermerezaCity_Dialogue_VendorNotEnoughSpace
+{
+    msgbox(format("This {STR_VAR_1} is going to take up some real room in your bag - get rid of some stuff."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script MermerezaCity_Dialogue_VendorNotEnoughMoney
+{
+    msgbox(format("Come back with more cash!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script MermerezaCity_Dialogue_VendorRefuse
+{
+    msgbox(format("No appetite?"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script MermerezaCity_Dialogue_Vendor
+{
+    lock
+    faceplayer
+    showmoneybox(0,0)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    msgbox(format("Stuffed with only the finest berries, get a {STR_VAR_1} for ¥{STR_VAR_2}!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERD)
+    call_if_quest_active(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_TryOfferDrugsD)
+    yesnobox(20,8)
+    goto_if_eq(VAR_RESULT,NO,MermerezaCity_Dialogue_VendorRefuse)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D)
+    goto_if_eq(VAR_RESULT,FALSE,MermerezaCity_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    goto_if_eq(VAR_RESULT,FALSE,MermerezaCity_Dialogue_VendorNotEnoughMoney)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_MERMEREZA_CITY_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_D)
+    release
     end
 }

@@ -36,7 +36,11 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_CALL_STD_IF                   ScrCmd_callstd_if,                  requests_effects=1  @ 0x0b
 	script_cmd_table_entry SCR_OP_RETURNRAM                     ScrCmd_returnram,                   requests_effects=1  @ 0x0c
 	script_cmd_table_entry SCR_OP_ENDRAM                        ScrCmd_endram,                      requests_effects=1  @ 0x0d
+    @ Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	script_cmd_table_entry SCR_OP_SETMYSTERYEVENTSTATUS         ScrCmd_setmysteryeventstatus,       requests_effects=1  @ 0x0e
+.endif @ FREE_MYSTERY_GIFT
+    @ End siliconQuests
 	script_cmd_table_entry SCR_OP_LOAD_WORD                     ScrCmd_loadword,                    requests_effects=1  @ 0x0f
 	script_cmd_table_entry SCR_OP_LOAD_BYTE                     ScrCmd_loadbyte,                    requests_effects=1  @ 0x10
 	script_cmd_table_entry SCR_OP_SETPTR                        ScrCmd_setptr,                      requests_effects=1  @ 0x11
@@ -206,6 +210,9 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_REMOVECOINS                   ScrCmd_removecoins,                 requests_effects=1  @ 0xb5
 	script_cmd_table_entry SCR_OP_SETWILDBATTLE                 ScrCmd_setwildbattle,               requests_effects=1  @ 0xb6
 	script_cmd_table_entry SCR_OP_DOWILDBATTLE                  ScrCmd_dowildbattle,                requests_effects=1  @ 0xb7
+
+    @ Start siliconQuests
+.if FREE_MYSTERY_GIFT == FALSE
 	script_cmd_table_entry SCR_OP_SETVADDRESS                   ScrCmd_setvaddress,                 requests_effects=1  @ 0xb8
 	script_cmd_table_entry SCR_OP_VGOTO                         ScrCmd_vgoto,                       requests_effects=1  @ 0xb9
 	script_cmd_table_entry SCR_OP_VCALL                         ScrCmd_vcall,                       requests_effects=1  @ 0xba
@@ -214,6 +221,8 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_VMESSAGE                      ScrCmd_vmessage,                    requests_effects=1  @ 0xbd
 	script_cmd_table_entry SCR_OP_VBUFFERMESSAGE                ScrCmd_vbuffermessage,              requests_effects=1  @ 0xbe
 	script_cmd_table_entry SCR_OP_VBUFFERSTRING                 ScrCmd_vbufferstring,               requests_effects=1  @ 0xbf
+.endif @ FREE_MYSTERY_GIFT
+    @ End siliconQuests
 	script_cmd_table_entry SCR_OP_SHOWCOINSBOX                  ScrCmd_showcoinsbox,                requests_effects=1  @ 0xc0
 	script_cmd_table_entry SCR_OP_HIDECOINSBOX                  ScrCmd_hidecoinsbox,                requests_effects=1  @ 0xc1
 	script_cmd_table_entry SCR_OP_UPDATECOINSBOX                ScrCmd_updatecoinsbox,              requests_effects=1  @ 0xc2
@@ -280,6 +289,7 @@ gScriptCmdTable::
 	script_cmd_table_entry SCR_OP_SETOBJECTFLAGFROMLOCALID                 ScrCmd_setobjectflagfromlocalid,                requests_effects=1  @ 0xfd // setObjectFlag
 	script_cmd_table_entry SCR_OP_CLEAROBJECTFLAGFROMLOCALID                 ScrCmd_clearobjectflagfromlocalid,                requests_effects=1  @ 0xfe // setObjectFlag
     script_cmd_table_entry SCR_OP_GETBRAILLESTRINGWIDTH         ScrCmd_getbraillestringwidth,       requests_effects=1  @ 0xff
+    script_cmd_table_entry SCR_OP_BUFFERITEMPRICE               ScrCmd_bufferitemprice,             requests_effects=1 @ 0x100 // siliconQuests
 
 	.if ALLOCATE_SCRIPT_CMD_TABLE
 gScriptCmdTableEnd::

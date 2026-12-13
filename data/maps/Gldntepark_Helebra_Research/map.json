@@ -15,7 +15,7 @@
   "connections": null,
   "object_events": [
     {
-        "local_id": "LOCALID_HALERBA_RESEARCH_VSDEORESEARCHER",
+      "local_id": "LOCALID_HALERBA_RESEARCH_VSDEORESEARCHER",
       "graphics_id": "OBJ_EVENT_GFX_BARD",
       "x": 7,
       "y": 10,
@@ -27,11 +27,39 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Vsdeoxys_Dialogue_VsdeoresearcherInteract",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_IRISINA_TOWN_GYM_FRANCHISEDRAGRESEARCHER",
+      "graphics_id": "OBJ_EVENT_GFX_FRANCHISEDRAGMANC",
+      "x": 15,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalerbaCityResearch_Dialogue_Franchisedragresearcher",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_IRISINA_TOWN_GYM_FRANCHISEDRAGMANC",
+      "graphics_id": "OBJ_EVENT_GFX_FRANCHISEDRAGMANC",
+      "x": 18,
+      "y": 5,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 1,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "HalerbaCityResearch_Dialogue_FranchisedragmanC",
+      "flag": "0"
     }
   ],
   "warp_events": [
     {
-        "warp_id": "WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_LEFT",
+      "warp_id": "WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_LEFT",
       "x": 9,
       "y": 12,
       "elevation": 0,
@@ -39,7 +67,7 @@
       "dest_warp_id": "WARP_ID_HALERBA_CITY_TO_HALERBA_RESEARCH"
     },
     {
-        "warp_id": "WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_RIGHT",
+      "warp_id": "WARP_ID_HALERBA_RESEARCH_TO_HALERBA_CITY_RIGHT",
       "x": 10,
       "y": 12,
       "elevation": 0,

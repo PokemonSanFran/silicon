@@ -1,6 +1,6 @@
 mapscripts TirabudinPlace_Gym_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
-		call_if_defeated(TRAINER_BD,TirabudinPlace_Gym_Leader_Visibility)
+        call_if_ge(VAR_STORYLINE_STATE,STORY_NEED_SLEEP_BEFORE_FRANK,TirabudinPlace_Gym_Leader_Visibility)
         call(Quest_Inversehallucinogenic_ControlTrainerVisibility_Script)
         call_if_eq(VAR_GYM_7_STATE,GYM_SAVE_BEFORE_LEADER,EnterBD_StartBattle_ObjectSetup_Script)
     }

@@ -3,7 +3,10 @@ mapscripts GlavezHill_MapScripts {
 	{
 		callnative(WarpTaxiAfterCutscene)
 	}
-    MAP_SCRIPT_ON_TRANSITION{
+    MAP_SCRIPT_ON_TRANSITION
+    {
+        call_if_quest_complete(QUEST_FRANCHISEDRAG,FranchiseDrag_Script_LeaderGlavezHill)
+        call_if_lt(VAR_STORYLINE_STATE,STORY_NEED_SLEEP_BEFORE_FRANK,FranchiseDrag_Script_LeaderGlavezHill)
     }
     MAP_SCRIPT_ON_FRAME_TABLE [
         FLAG_VISITED_GLAVEZ_HILL, FALSE: Generic_Mappreview

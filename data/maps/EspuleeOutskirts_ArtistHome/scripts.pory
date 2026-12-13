@@ -1,0 +1,19 @@
+mapscripts EspuleeOutskirts_ArtistHome_MapScripts
+{
+}
+
+script EspuleeOutskirts_ArtistHome_Dialogue_FranchisedragmanD
+{
+    lock
+    faceplayer
+    goto_if_subquest_complete(QUEST_FRANCHISEDRAG,SUB_QUEST_4,FranchiseDrag_Dialogue_Franchisedragmand_Complete)
+    buffermapname(STR_VAR_1,MAP_LEAVERRA_FOREST)
+    buffermapname(STR_VAR_2,MAP_IRISINA_TOWN)
+    msgbox(format("Ho! You’re approaching me about my painting I assume? Don’t be shy! It’s incredible stuff, isn’t it? Sometimes when I paint, I look to {STR_VAR_1} for inspiration. Other times I go to {STR_VAR_2} and people watch. It’s a trendy place, that Irisna Town! People always flaunting the latest fashion! Aye, it’s not hard to find artistic inspiration in a place like Resido. A shame what’s happening to so many of our natural environments…"),,SPEAKER_FRANCHISEDRAGMANC)
+    goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_InterviewD)
+    applymovement(VAR_LAST_TALKED,moves(face_original_direction))
+    waitmovement(VAR_LAST_TALKED)
+    closemessage
+    release
+    end
+}

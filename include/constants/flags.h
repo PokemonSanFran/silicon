@@ -169,11 +169,11 @@
 #define FLAG_PLAYER_USING_TAXI                                       0x58
 #define FLAG_QUEST_WALLACEARMY_WALLACEARMYSTANF_READY                0x59
 #define FLAG_ITEM_HODOU_CITY_TUNNELS_TREASURE                        0x5A
-#define FLAG_SILICON_UNUSED_0x5B                                     0x5B
-#define FLAG_SILICON_UNUSED_0x5C                                     0x5C
-#define FLAG_SILICON_UNUSED_0x5D                                     0x5D
-#define FLAG_SILICON_UNUSED_0x5E                                     0x5E
-#define FLAG_SILICON_UNUSED_0x5F                                     0x5F
+#define FLAG_ALOLA_BATTLE                                            0x5B
+#define FLAG_BAIYA_KNOWLEDGE_BAND                                    0x5C
+#define FLAG_BAIYA_KNOWLEDGE_VOLUNTEER_HALERBA                       0x5D
+#define FLAG_BAIYA_KNOWLEDGE_PINTILLION                              0x5E
+#define FLAG_BAIYA_KNOWLEDGE_TRASH_CLEAN_UP                          0x5F
 
 #define FLAG_CAUGHT_LUGIA                                            0x60
 #define FLAG_CAUGHT_HO_OH                                            0x61
@@ -207,7 +207,7 @@
 #define FLAG_RECEIVED_BREEDING_CENTER_WELCOME_KIT                    0x6C
 #define FLAG_TALKED_TO_ELEANOR_POSTGAME                              0x6D
 #define FLAG_CHOSEN_RESTORED_MULTI_BATTLE_NPC_PARTNER                0x6E
-#define FLAG_SILICON_UNUSED_0x6F                                     0x6F
+#define FLAG_BAIYA_KNOWLEDGE_JANITOR                                 0x6F
 
 #define FLAG_CUTE_PAINTING_MADE                                      0x70
 #define FLAG_SMART_PAINTING_MADE                                     0x71
@@ -337,9 +337,9 @@
 #define FLAG_TALKED_TO_MAGNUS_POSTGAME                               0xA6
 #define FLAG_TALKED_TO_FRANK_POSTGAME                                0xA7
 #define FLAG_SILICON_UNUSED_0xA8                                     0xA8
-#define FLAG_SILICON_UNUSED_0xA9                                     0xA9
-#define FLAG_SILICON_UNUSED_0xAA                                     0xAA
-#define FLAG_SILICON_UNUSED_0xAB                                     0xAB
+#define FLAG_BAIYA_KNOWLEDGE_OLD_LADIES                              0xA9
+#define FLAG_BAIYA_KNOWLEDGE_BOBA_TRANSPLANT                         0xAA
+#define FLAG_BAIYA_KOWLEDGE_WAITER_RAMEN                             0xAB
 #define FLAG_SILICON_UNUSED_0xAC                                     0xAC
 #define FLAG_SILICON_UNUSED_0xAD                                     0xAD
 #define FLAG_SILICON_UNUSED_0xAE                                     0xAE
@@ -1353,22 +1353,22 @@
 #define FLAG_ITEM_ROUTE_133_BIG_PEARL                                0x28E
 #define FLAG_ITEM_ROUTE_133_STAR_PIECE                               0x28F
 
-#define FLAG_SILICON_UNUSED_0x280                                    0x280
-#define FLAG_SILICON_UNUSED_0x281                                    0x281
-#define FLAG_SILICON_UNUSED_0x282                                    0x282
-#define FLAG_SILICON_UNUSED_0x283                                    0x283
-#define FLAG_SILICON_UNUSED_0x284                                    0x284
-#define FLAG_SILICON_UNUSED_0x285                                    0x285
-#define FLAG_SILICON_UNUSED_0x286                                    0x286
-#define FLAG_SILICON_UNUSED_0x287                                    0x287
-#define FLAG_SILICON_UNUSED_0x288                                    0x288
-#define FLAG_SILICON_UNUSED_0x289                                    0x289
-#define FLAG_SILICON_UNUSED_0x28A                                    0x28A
-#define FLAG_SILICON_UNUSED_0x28B                                    0x28B
-#define FLAG_SILICON_UNUSED_0x28C                                    0x28C
-#define FLAG_SILICON_UNUSED_0x28D                                    0x28D
-#define FLAG_SILICON_UNUSED_0x28E                                    0x28E
-#define FLAG_SILICON_UNUSED_0x28F                                    0x28F
+#define FLAG_ITEM_NORMALIUM_Z                                        0x280
+#define FLAG_ITEM_FIRIUM_Z                                           0x281
+#define FLAG_ITEM_WATERIUM_Z                                         0x282
+#define FLAG_ITEM_ELECTRIUM_Z                                        0x283
+#define FLAG_ITEM_GRASSIUM_Z                                         0x284
+#define FLAG_ITEM_ICIUM_Z                                            0x285
+#define FLAG_ITEM_FIGHTINIUM_Z                                       0x286
+#define FLAG_ITEM_POISONIUM_Z                                        0x287
+#define FLAG_ITEM_GROUNDIUM_Z                                        0x288
+#define FLAG_ITEM_FLYINIUM_Z                                         0x289
+#define FLAG_ITEM_PSYCHIUM_Z                                         0x28A
+#define FLAG_ITEM_BUGINIUM_Z                                         0x28B
+#define FLAG_ITEM_ROCKIUM_Z                                          0x28C
+#define FLAG_ITEM_GHOSTIUM_Z                                         0x28D
+#define FLAG_ITEM_DRAGONIUM_Z                                        0x28E
+#define FLAG_ITEM_DARKINIUM_Z                                        0x28F
 
 #define FLAG_ITEM_PETALBURG_CITY_MAX_REVIVE                          0x290
 #define FLAG_ITEM_PETALBURG_CITY_ETHER                               0x291
@@ -1387,8 +1387,8 @@
 #define FLAG_ITEM_GRANITE_CAVE_B2F_REPEL                             0x29E
 #define FLAG_ITEM_GRANITE_CAVE_B2F_RARE_CANDY                        0x29F
 
-#define FLAG_SILICON_UNUSED_0x290                                    0x290
-#define FLAG_SILICON_UNUSED_0x291                                    0x291
+#define FLAG_ITEM_STEELIUM_Z                                         0x290
+#define FLAG_ITEM_FAIRIUM_Z                                          0x291
 #define FLAG_SILICON_UNUSED_0x292                                    0x292
 #define FLAG_SILICON_UNUSED_0x293                                    0x293
 #define FLAG_SILICON_UNUSED_0x294                                    0x294

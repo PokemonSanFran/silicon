@@ -43,7 +43,7 @@
       "flag": "0"
     },
     {
-        "local_id": "LOCALID_GEARGRINDGANG_A",
+      "local_id": "LOCALID_GEARGRINDGANG_A",
       "graphics_id": "OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F",
       "x": 2,
       "y": 1,
@@ -57,7 +57,7 @@
       "flag": "0"
     },
     {
-        "local_id": "LOCALID_GEARGRINDGANG_B",
+      "local_id": "LOCALID_GEARGRINDGANG_B",
       "graphics_id": "OBJ_EVENT_GFX_CYCLING_TRIATHLETE_F",
       "x": 11,
       "y": 0,
@@ -166,6 +166,20 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Quest_Getthebandbacktogether_Dialogue_GetthebandbacktogetherbikerG_Complete",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_GEARGRINDGANGHOUSE_FRANCHISEDRAGMANA",
+      "graphics_id": "OBJ_EVENT_GFX_FRANCHISEDRAGMANA",
+      "x": 12,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "CurenoPort_Dialogue_Interact_FranchisedragmanA",
       "flag": "0"
     }
   ],

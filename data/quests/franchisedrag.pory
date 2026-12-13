@@ -1,0 +1,176 @@
+script FranchiseDrag_Script_LeaderGlavezHill
+{
+    setobjectflagfromlocalid(LOCALID_GLAVEZ_HILL_STERLING_LEADER)
+}
+
+script FranchiseDrag_Script_InteraceSterling
+{
+    lock
+    faceplayer
+    goto_if_quest_reward(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_Reward)
+    goto_if_quest_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_Active)
+    goto_if_quest_not_active(QUEST_FRANCHISEDRAG,FranchiseDrag_Dialogue_StartQuest)
+}
+
+script FranchiseDrag_Dialogue_StartQuest
+{
+    msgbox(format("Oh, hey there! Nice to see you again!"),,SPEAKER_STERLING)
+    msgbox(format("Uh… I’m sorry. You are…?"),,SPEAKER_PLAYER)
+    msgbox(format("Oh, sorry! You know me as Ami Argento, I’m sure. That’s my stage name. But you can call me Sterling too, I’m not fussy about which name you use as long as there’s no bad intent."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("So, fun story, I worked out a pretty sweet deal with Sharprise. They’re gonna fund some Argento-style drag events all over the region! Exciting, right?"),,SPEAKER_STERLING_LEADER)
+    if (flag(FLAG_TIMELINE_TRUE))
+    {
+        msgbox(format("Sharprise? I hoped you’d be more discerning than that…"),,SPEAKER_PLAYER)
+        msgbox(format("Look, their money is green!"),,SPEAKER_STERLING_LEADER)
+    }
+    msgbox(format("I guess they saw opportunity in it too! And rightfully so. It’s a match made in heaven, and this is exactly the opportunity I’ve been waiting for! To spread drag culture to every corner of Resido! And, of course, make some sweet cash doing it…"),,SPEAKER_STERLING_LEADER)
+    msgbox(format("But the folks at Sharprise wanna be sure this’ll be a hit before they take the financial risk, which makes sense. They wanna do some market research so to speak. Poke around some potential hotspots, y’know, gauge the temperature."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("But I’m pretty busy with shows and life and whatnot, so it’s useful that you happened by. So, are you interested in making some money also?"),,SPEAKER_STERLING_LEADER)
+    msgbox(format("Go on…"),,SPEAKER_PLAYER)
+    msgbox(format("It’s pretty simple stuff. I’m figuring since you travel so much already, perhaps you wouldn’t mind hitting up some of these hotspots and feeling them out? Y’know, just talking to some people, getting a feel for any interest… I promise there’ll be a reward in it for ya. How about it?"),,SPEAKER_STERLING_LEADER)
+    closemessage
+    startquest(QUEST_FRANCHISEDRAG)
+    lock
+    goto(FranchiseDrag_Dialogue_ReadList)
+}
+
+script FranchiseDrag_Dialogue_ReadList
+{
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    buffermapname(STR_VAR_2,MAP_ESPULEE_OUTSKIRTS)
+    buffermapname(STR_VAR_3,MAP_GLDNTEPARK_HELEBRA_RESEARCH)
+    msgbox(format("I think it’s possible the Gear Grind Gang could be interested. My gym in {STR_VAR_1} is, of course, a good place to ask around. There’s some artsy folk out in the {STR_VAR_2}, aaaand though it might surprise you, I think we could have some potential fans among the scientists at {STR_VAR_3} Research as well."),,SPEAKER_STERLING_LEADER)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_Active
+{
+    msgbox(format("In case you forgot, there’s a few key places we wanna scope out."),,SPEAKER_STERLING_LEADER)
+    call(FranchiseDrag_Dialogue_ReadList)
+}
+
+script FranchiseDrag_Dialogue_Reward
+{
+    checkitemspace(ITEM_QUEST_FRANCHISEDRAG_REWARD,1)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        msgbox(format("Oh! Gotta make some space in your bag first or else your payment won’t fit."),,SPEAKER_STERLING_LEADER)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("You’re back! Tell me, what did you learn?"),,SPEAKER_STERLING_LEADER)
+    msgbox(format("It’s certainly… interesting."),,SPEAKER_PLAYER)
+    closemessage
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    delay(16)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    msgbox(format("Let me get this straight. The market research says we kill the roller rink, make these dry events, host them earlier in the day, and only hire strong Trainers regardless of drag talent."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("Oh, and keep the rainbows."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("Do people know what drag is? Do people have taste?"),,SPEAKER_STERLING_LEADER)
+    msgbox(format("Ridiculous, but I’m sure Sharprise will understand - they want DRAG SHOWS, not meet and greets with Ami."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("I suppose I’ve got no choice but to hand over the research and hope for the best."),,SPEAKER_STERLING_LEADER)
+    msgbox(format("Thanks for your help. Take this."),,SPEAKER_STERLING_LEADER)
+    closemessage
+    cueobjectplayer(LOCALID_GLAVEZ_HILL_STERLING_LEADER)
+    giveitem(ITEM_QUEST_FRANCHISEDRAG_REWARD,1)
+    msgbox(format("I’ll see you at one of the events!"),,SPEAKER_STERLING_LEADER)
+    moveobjecttocoords(LOCALID_GLAVEZ_HILL_STERLING_LEADER,1,1,DIR_SOUTH)
+    closemessage
+    completequest(QUEST_SHUTDOWNMEDICINEMAN)
+    delay(24)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    removeobject(LOCALID_GLAVEZ_HILL_STERLING_LEADER)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_InterviewA
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_FRANCHISEDRAG,SUB_QUEST_1)
+    callnative(Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward)
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("Hey! I’m doing a little market research. Mind if I ask you a quick question about the drag events that go on in {STR_VAR_1}? What do you think of the roller rink elements of the shows?"),,SPEAKER_PLAYER)
+    msgbox(format("I mean I’m always in awe of it. It’s all very impressive, I don’t get how they have such control over their bodies. But… It is also pretty distracting. I feel like I end up missing out on the battles with all that stuff going on."),,SPEAKER_FRANCHISEDRAGMANA)
+    msgbox(format("That’s very helpful. Thanks a lot!"),,SPEAKER_PLAYER)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_Franchisedragmana_Complete
+{
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("Some of the performers in {STR_VAR_1} are crazy talented, I wish I could do some of the stuff they do. Biking’s nothing next to battling, skating or musicianship at that level."),,SPEAKER_FRANCHISEDRAGMANA)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_InterviewB
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_FRANCHISEDRAG,SUB_QUEST_2)
+    callnative(Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward)
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("Mind if I ask you a few questions about the drag events that take place here?"),,SPEAKER_PLAYER)
+    msgbox(format("Well, obviously I love them. They’re everything to me! But it’s not lost on me that Ami hires Gym trainers based on our drag talent and not our battling talent. I worry that’s a detriment to the Gym, and maybe it makes people look down on us? I don’t know, Ami’s so good. She deserves trainers who can do her proud."),,SPEAKER_FRANCHISEDRAGMANA)
+    msgbox(format("Very interesting..."),,SPEAKER_PLAYER)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_Franchisedragmanb_Complete
+{
+    msgbox(format("I guess for now the only answer is to take battling more seriously myself. Watch me! I’m gonna get way stronger!"),,SPEAKER_FRANCHISEDRAGMANB)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_Franchisedragmanc_Complete
+{
+    msgbox(format("Are there any of these events where the kids get to perform? I think that could be a fun thing to take the family for."),,SPEAKER_FRANCHISEDRAGMANC)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_InterviewC
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_FRANCHISEDRAG,SUB_QUEST_3)
+    callnative(Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward)
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("Those {STR_VAR_1} parties, huh? I’m actually doing some research on them myself for a report. Could I maybe get your thoughts on them?"),,SPEAKER_PLAYER)
+    msgbox(format("Well, I’ve never been to one because you can’t bring kids, I guess that’s the most worthwhile thing I could tell you. They’re always held in bars! And they always run so late! Get some family friendly venues and maybe I’d go!"),,SPEAKER_FRANCHISEDRAGMANC)
+    msgbox(format("Still helpful, much appreciated. Hope your friend wakes up soon!"),,SPEAKER_PLAYER)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_InterviewD
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_FRANCHISEDRAG,SUB_QUEST_4)
+    callnative(Quest_FranchiseDrag_CountRemainingSubquestsTryProgressReward)
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("Ever frequented the {STR_VAR_1} drag scene? What do you make of all that stuff?"),,SPEAKER_PLAYER)
+    msgbox(format("Oh, I’m no creature of the night. That stuff takes place far too late for my liking! I can certainly appreciate the colors and theming, though! Some might see the bright, striking palettes as “tacky” or “overbearing”, but I think that misses the simple beauty of an eye-catching composition. Perhaps, ironically that’s just my pretension as an artist, though!"),,SPEAKER_FRANCHISEDRAGMAND)
+    msgbox(format("Huh, I think you have a point. Thanks for your time!"),,SPEAKER_PLAYER)
+    closemessage
+    release
+    end
+}
+
+script FranchiseDrag_Dialogue_Franchisedragmand_Complete
+{
+    lock
+    buffermapname(STR_VAR_1,MAP_IRISINA_TOWN)
+    msgbox(format("The rainbows in {STR_VAR_1}… So frequent, yet always so stunning… I wonder if other artists use them for inspiration…"),,SPEAKER_FRANCHISEDRAGMAND)
+    closemessage
+    release
+    end
+}

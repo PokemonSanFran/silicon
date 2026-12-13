@@ -2,6 +2,7 @@ mapscripts Oroland_MapScripts {
     MAP_SCRIPT_ON_TRANSITION
     {
         call_if_lt(VAR_GYM_1_STATE,MERMEREZA_GYM_UNHOUSED_INSPIRED,Quest_Restaurantexpansion_Script_HideBelen)
+        call_if_quest_complete(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_HideShutdownMedicineManDealerC)
     }
     MAP_SCRIPT_ON_RESUME{
 		callnative(WarpTaxiAfterCutscene)
@@ -12,6 +13,58 @@ mapscripts Oroland_MapScripts {
     ]
 
 }
-text gText_Oroland_PlaceholderOrolandFan{
-    format("I'm off to buy some shelves for my Magnus bobblehead set!")
+
+script Oroland_Dialogue_VendorNotEnoughSpace
+{
+    msgbox(format("You’ve got a lot of stuff in that bag… can you even hold a {STR_VAR_1}!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script Oroland_Dialogue_VendorNotEnoughMoney
+{
+    msgbox(format("You're gonna need more cash than that!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script Oroland_Dialogue_VendorRefuse
+{
+    msgbox(format("You'll be back."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERA)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script Oroland_Dialogue_Vendor
+{
+    lock
+    faceplayer
+    showmoneybox(0,0)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    msgbox(format("From the shores of Shalour City, one {STR_VAR_1}, only ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERC)
+    call_if_quest_active(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_TryOfferDrugsC)
+    yesnobox(20,8)
+    goto_if_eq(VAR_RESULT,NO,Oroland_Dialogue_VendorRefuse)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C,1)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C)
+    goto_if_eq(VAR_RESULT,FALSE,Oroland_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    goto_if_eq(VAR_RESULT,FALSE,Oroland_Dialogue_VendorNotEnoughMoney)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_OROLAND_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_C)
+    release
+    end
 }

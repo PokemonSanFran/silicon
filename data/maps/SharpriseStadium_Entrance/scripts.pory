@@ -4,6 +4,9 @@ mapscripts SharpriseStadium_Entrance_MapScripts{
     MAP_SCRIPT_ON_FRAME_TABLE [
         FLAG_VISITED_SHARPRISESTADIUM, FALSE: Generic_Mappreview
     ]
+    MAP_SCRIPT_ON_TRANSITION {
+        call_if_quest_complete(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_HideShutdownMedicineManDealerB)
+    }
 }
 
 script SharpriseStadium_Entrance_KeepPlayerInside_Script
@@ -16,6 +19,60 @@ script SharpriseStadium_Entrance_KeepPlayerInside_Script
         applymovement(PLAYER,Common_Movement_WalkUp)
         waitmovement(0)
     }
+    release
+    end
+}
+
+script SharpriseStadium_Dialogue_VendorNotEnoughSpace
+{
+    msgbox(format("Your bag doesn't have any room for a {STR_VAR_1}!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script SharpriseStadium_Dialogue_VendorNotEnoughMoney
+{
+    msgbox(format("That price is firm, not my call."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script SharpriseStadium_Dialogue_VendorRefuse
+{
+    msgbox(format("Come back if you change your mind!"),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    hidemoneybox
+    closemessage
+    release
+    end
+}
+
+script SharpriseStadium_Entrance_Dialogue_Vendor
+{
+    lock
+    faceplayer
+    showmoneybox(0,0)
+    bufferitemname(STR_VAR_1,ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_B)
+    buffernumberstring(STR_VAR_2,MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    msgbox(format("Try the famous Kalosian {STR_VAR_1}? Only ¥{STR_VAR_2}."),,SPEAKER_SHUTDOWNMEDICINEMANDEALERB)
+    call_if_quest_active(QUEST_SHUTDOWNMEDICINEMAN,ShutdownMedicineMan_Script_TryOfferDrugsB)
+    yesnobox(20,8)
+    goto_if_eq(VAR_RESULT,NO,SharpriseStadium_Dialogue_VendorRefuse)
+    checkitemspace(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_B,1)
+    goto_if_eq(VAR_RESULT,FALSE,SharpriseStadium_Dialogue_VendorNotEnoughSpace)
+    checkmoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN)
+    goto_if_eq(VAR_RESULT,FALSE,SharpriseStadium_Dialogue_VendorNotEnoughMoney)
+    playse(SE_SHOP)
+    removemoney(MONEY_QUEST_SHUTDOWNMEDICINEMAN_PRICE_PLAIN,TRUE)
+    waitse
+    waitbuttonpress
+    hidemoneybox
+    closemessage
+    cueobjectplayer(LOCALID_SHARPRISESTADIUM_ENTRANCE_VENDOR)
+    giveitem(ITEM_QUEST_SHUTDOWNMEDICINEMAN_PLAIN_B)
     release
     end
 }

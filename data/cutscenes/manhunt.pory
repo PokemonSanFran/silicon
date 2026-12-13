@@ -377,10 +377,10 @@ script Manhunt_Dialogue_DudleyQuestCompleteWrapper
 
 script Manhunt_TransformTreestoTallGrass
 {
-    setmetatile(24,29,0x015,FALSE)
-    setmetatile(24,28,0x015,FALSE)
-    setmetatile(24,27,0x015,FALSE)
-    setmetatile(24,26,0x015,FALSE)
+    setmetatile(12,50,0x01C,FALSE)
+    setmetatile(11,50,0x01C,FALSE)
+    setmetatile(10,50,0x01C,FALSE)
+    setmetatile(9,50,0x01C,FALSE)
 }
 //Route98
 script Manhunt_Dialogue_Matthew
@@ -394,18 +394,19 @@ script Manhunt_Dialogue_Matthew
 script Manhunt_Matthew_Battle_Script
 {
     lock
-    spawnobject(OBJ_EVENT_GFX_CHARLOTTE,LOCALID_MANHUNT_CHARLOTTE,24,29,MOVEMENT_TYPE_FACE_DOWN)
+    moveobjecttocoords(LOCALID_PLAYER,17,50,DIR_WEST)
+    spawnobject(OBJ_EVENT_GFX_CHARLOTTE,LOCALID_MANHUNT_CHARLOTTE,8,50,MOVEMENT_TYPE_FACE_RIGHT)
     call(Manhunt_TransformTreestoTallGrass)
-    moveobjecttocoords(LOCALID_PLAYER,22,22,DIR_EAST)
-    delay(32)
-    moveobjecttocoords(LOCALID_MANHUNT_CHARLOTTE,24,22,DIR_WEST)
+    moveobjecttocoords(LOCALID_MANHUNT_CHARLOTTE,15,50,DIR_EAST)
     waitmovement(LOCALID_PLAYER)
+    waitmovement(LOCALID_MANHUNT_CHARLOTTE)
+    applymovement(LOCALID_ROUTE98_MATTHEW,moves(face_left))
     waitmovement(LOCALID_MANHUNT_CHARLOTTE)
     msgbox(format("Oh damn, looks like they were right."),,SPEAKER_MATTHEW)
     msgbox(format("Who's they?"),,SPEAKER_ALICIA)
     msgbox(format("Yeah, Vigrim told me you'd be coming. But I wonder how tough you actually are!"),,SPEAKER_MATTHEW)
     msgbox(format("Look, we don't have to fight, but you need to tell us -"),,SPEAKER_ALICIA)
-    msgbox(format("Ignore {OBJECT} good cop routine."),,SPEAKER_CHARLOTTE_SHARPRISE)
+    msgbox(format("Ignore {POSSESSIVE} good cop routine."),,SPEAKER_CHARLOTTE_SHARPRISE)
     msgbox(format("This isn't a bit - I'm serious!"),,SPEAKER_ALICIA,TAIL_SHOUT)
     msgbox(format("When dealing with terrorists, I prefer bad cop, worse cop."),,SPEAKER_CHARLOTTE_SHARPRISE)
     msgbox(format("Guess which one I am?"),,SPEAKER_CHARLOTTE_SHARPRISE,,EMOTE_LAUGH)
@@ -431,9 +432,11 @@ script Manhunt_StartBattle4_Script
     call(Manhunt_Dialogue_MatthewQuestComplete)
     msgbox(format("…You're lucky I was raised right, or I'd spit on you too."),,SPEAKER_CHARLOTTE_SHARPRISE)
     closemessage
-    moveobjecttocoords(LOCALID_MANHUNT_CHARLOTTE,16,17,DIR_NORTH)
-    waitmovement(LOCALID_MANHUNT_CHARLOTTE)
+    moveobjecttocoords(LOCALID_MANHUNT_CHARLOTTE,22,47,DIR_EAST)
+    delay(24)
+    fadescreenswapbuffers(FADE_TO_BLACK)
     removeobject(LOCALID_MANHUNT_CHARLOTTE)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
     call(TryAutoSave)
     endcutscene
     release
