@@ -897,8 +897,14 @@ static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trai
         // Ensure this Pokémon species isn't a duplicate.
         for (j = 0; j < i + firstMonId; j++)
         {
-            if (GetMonData(&gParties[trainer][j], MON_DATA_SPECIES) == gSiliconFrontierMons[monId].species)
-                break;
+            for (enum BattleTrainer k = 0; k < MAX_BATTLE_TRAINERS; k++)
+            {
+                if ((facility != SILICON_FACILITY_FACTORY) && (ConvertBattleTrainerToBattleSide(k) == B_SIDE_PLAYER))
+                    continue;
+
+                if (GetMonData(&gParties[k][j], MON_DATA_SPECIES) == gSiliconFrontierMons[monId].species)
+                    break;
+            }
         }
         if (j != i + firstMonId)
             continue;
@@ -906,8 +912,14 @@ static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trai
         // Ensure this Pokemon's held item isn't a duplicate.
         for (j = 0; j < i + firstMonId; j++)
         {
-            if (GetMonData(&gParties[trainer][j], MON_DATA_HELD_ITEM) != ITEM_NONE && GetMonData(&gParties[trainer][j], MON_DATA_HELD_ITEM) == gSiliconFrontierMons[monId].heldItem)
-                break;
+            for (enum BattleTrainer k = 0; k < MAX_BATTLE_TRAINERS; k++)
+            {
+                if ((facility != SILICON_FACILITY_FACTORY) && (ConvertBattleTrainerToBattleSide(k) == B_SIDE_PLAYER))
+                    continue;
+
+                if (GetMonData(&gParties[k][j], MON_DATA_HELD_ITEM) != ITEM_NONE && GetMonData(&gParties[k][j], MON_DATA_HELD_ITEM) == gSiliconFrontierMons[monId].heldItem)
+                    break;
+            }
         }
         if (j != i + firstMonId)
             continue;
