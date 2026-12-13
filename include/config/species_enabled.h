@@ -552,7 +552,7 @@
 #define P_FAMILY_CAPSAKID                P_GEN_9_POKEMON
 #define P_FAMILY_RELLOR                  FALSE
 #define P_FAMILY_FLITTLE                 FALSE
-#define P_FAMILY_TINKATINK               FALSE
+#define P_FAMILY_TINKATINK               TRUE
 #define P_FAMILY_WIGLETT                 FALSE
 #define P_FAMILY_BOMBIRDIER              P_GEN_9_POKEMON
 #define P_FAMILY_FINIZEN                 P_GEN_9_POKEMON
