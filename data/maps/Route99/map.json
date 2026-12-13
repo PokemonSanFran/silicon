@@ -183,7 +183,7 @@
       "local_id": "LOCALID_BERRY_TREE_ROUTE_99_1",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 8,
-      "y": 27,
+      "y": 34,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -197,7 +197,7 @@
       "local_id": "LOCALID_BERRY_TREE_ROUTE_99_2",
       "graphics_id": "OBJ_EVENT_GFX_BERRY_TREE",
       "x": 8,
-      "y": 31,
+      "y": 35,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_BERRY_TREE_GROWTH",
       "movement_range_x": 0,
@@ -234,6 +234,104 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Route99_Script_Interact_WallacearmystanC",
       "flag": "FLAG_TEMP_6"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+      "x": 7,
+      "y": 35,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_1",
+      "x": 7,
+      "y": 34,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
+      "x": 9,
+      "y": 35,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_3",
+      "x": 9,
+      "y": 36,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_4",
+      "x": 8,
+      "y": 36,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_5",
+      "x": 8,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractBird",
+      "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW",
+      "graphics_id": "OBJ_EVENT_GFX_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW",
+      "x": 8,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractScarecrow",
+      "flag": "FLAG_TEMP_8"
     }
   ],
   "warp_events": [
@@ -244,6 +342,14 @@
       "elevation": 0,
       "dest_map": "MAP_ROUTE99_GROTTO",
       "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE_99_A"
+    },
+    {
+      "warp_id": "WARP_ID_ROUTE99_TO_SCARECROWMAKER_HOUSE",
+      "x": 2,
+      "y": 31,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE99_SCARECROWMAKER_HOUSE",
+      "dest_warp_id": "WARP_ID_SCARECROWMAKER_HOUSE_TO_ROUTE_99_LEFT"
     }
   ],
   "coord_events": [
@@ -390,6 +496,60 @@
       "var": "VAR_ALWAYS_ZERO",
       "var_value": "0",
       "script": "HousingProtest_MovePlayerIntoPosition"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 33,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 34,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 36,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 35,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 34,
+      "elevation": 0,
+      "var": "VAR_TEMP_2",
+      "var_value": "0",
+      "script": "EcosystemImpactStudy_Script_TryScarecrow"
     }
   ],
   "bg_events": [
