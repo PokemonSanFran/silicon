@@ -7313,7 +7313,7 @@ void Script_ShouldPlayTrashCutscene(void)
     gSpecialVar_Result = ShouldPlayTrashCutscene();
 }
 
-void Quest_EcosystemImpactStudy_LoadNonNativeMon(u32 map)
+void Quest_EcosystemImpactStudy_LoadNonNativeMon(u32 map, enum WildPokemonArea area)
 {
     for (u32 bugIndex = 1; bugIndex < MAX_u8; bugIndex++)
     {
@@ -7329,10 +7329,38 @@ void Quest_EcosystemImpactStudy_LoadNonNativeMon(u32 map)
             continue;
 
         u32 headerId = GetWildMonHeaderIndexFromMapId(map);
-        enum WildPokemonArea area = WILD_AREA_BERRY_TREES;
         enum TimeOfDay timeOfDay = GetTimeOfDayForEncounters(headerId, area);
         u32 monIndex = Random() % ENCOUNTER_SLOT_MAX;
-        enum Species species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].berryMonsInfo->wildPokemon[monIndex].species;
+        enum Species species = 0;
+
+        switch (area)
+        {
+            default:
+            case WILD_AREA_LAND:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_WATER:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_ROCKS:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_FISHING:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].fishingMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_HIDDEN:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].hiddenMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_BERRY_TREES:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].berryMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_FLY_MONS:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].flyMonsInfo->wildPokemon[monIndex].species;
+                break;
+            case WILD_AREA_PHENOMENON:
+                species = gWildMonHeaders[headerId].encounterTypes[timeOfDay].phenomenonMonsInfo->wildPokemon[monIndex].species;
+                break;
+        }
 
         u32 objectIdGfx = OBJ_EVENT_MON + species;
         u32 diff = (graphicsId - OBJ_EVENT_GFX_VAR_0);
@@ -7343,7 +7371,12 @@ void Quest_EcosystemImpactStudy_LoadNonNativeMon(u32 map)
 
 void Quest_EcosystemImpactStudy_LoadBug(void)
 {
-    Quest_EcosystemImpactStudy_LoadNonNativeMon(MAP_ROUTE99);
+    Quest_EcosystemImpactStudy_LoadNonNativeMon(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B2,WILD_AREA_BERRY_TREES);
+}
+
+void Quest_EcosystemImpactStudy_LoadBird(void)
+{
+    Quest_EcosystemImpactStudy_LoadNonNativeMon(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2,WILD_AREA_FLY_MONS);
 }
 
 enum Species Quest_EcosystemImpactStudy_GetSpeciesFromVariableGfx(void)
