@@ -16,7 +16,8 @@ build_rom:
   stage: build
   image: ubuntu:latest
   before_script:
-    - apt update && apt install -y binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3 golang-go make git
+    - apt update && apt install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3 golang-go make cmake libelf-dev
+
   script:
     - make -j$(nproc) -O all
   artifacts:
@@ -31,7 +32,7 @@ test_rom:
     - job: build_rom
       artifacts: true
   before_script:
-    - apt update && apt install -y binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev python3 golang-go make git cmake libelf-dev
+    - apt update && apt install -y build-essential binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi git libpng-dev python3 golang-go make cmake libelf-dev
   script:
     - make -j$(nproc) > /dev/null
     - make -j$(nproc) check
