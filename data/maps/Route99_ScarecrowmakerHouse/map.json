@@ -1,0 +1,52 @@
+{
+  "id": "MAP_ROUTE99_SCARECROWMAKER_HOUSE",
+  "name": "Route99_ScarecrowmakerHouse",
+  "layout": "LAYOUT_ROUTE99_SCARECROWMAKER_HOUSE",
+  "music": "MUS_RG_ROUTE3",
+  "region_map_section": "MAPSEC_ROUTE99",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_NONE",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCAID_ROUTE99_SCARECROWMAKER",
+      "graphics_id": "OBJ_EVENT_GFX_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROWMAKER",
+      "x": 3,
+      "y": 4,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Route99_Dialogue_Scarecrowmaker",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "warp_id": "WARP_ID_SCARECROWMAKER_HOUSE_TO_ROUTE_99_LEFT",
+      "x": 4,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE99",
+      "dest_warp_id": "WARP_ID_ROUTE99_TO_SCARECROWMAKER_HOUSE"
+    },
+    {
+      "warp_id": "WARP_ID_SCARECROWMAKER_HOUSE_TO_ROUTE_99_RIGHT",
+      "x": 5,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_ROUTE99",
+      "dest_warp_id": "WARP_ID_ROUTE99_TO_SCARECROWMAKER_HOUSE"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -13387,6 +13387,19 @@
       "border_height": 2,
       "border_width": 2,
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ROUTE99_SCARECROWMAKER_HOUSE",
+      "name": "Route99_ScarecrowmakerHouse_Layout",
+      "width": 10,
+      "height": 10,
+      "primary_tileset": "gTileset_BuildingSilicon",
+      "secondary_tileset": "gTileset_RegularIndoors",
+      "border_filepath": "data/layouts/Route99_ScarecrowmakerHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Route99_ScarecrowmakerHouse/map.bin",
+      "border_height": 2,
+      "border_width": 2,
+      "layout_version": "emerald"
     }
   ]
 }

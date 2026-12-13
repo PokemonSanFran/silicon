@@ -1,0 +1,30 @@
+mapscripts Route99_ScarecrowmakerHouse_MapScripts
+{}
+
+script Route99_Dialogue_Scarecrowmaker
+{
+    lock
+    faceplayer
+    goto_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2,EcosystemImpactStudy_Dialogue_InteractScarecrowmakerAfterPlanting)
+    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    if (var(VAR_RESULT) == TRUE)
+    {
+        call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("Now that I'm retired, I can focus on my art..."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("Artisinal scarecrows!"),,SPEAKER_SCARECROWMAKER)
+    bufferspeciesname(STR_VAR_1,SPECIES_ROOKIDEE)
+    bufferspeciesname(STR_VAR_2,SPECIES_DRAGONITE)
+    msgbox(format("{STR_VAR_1} to {STR_VAR_2}, if its Flying-type, I'll make it go away."),,SPEAKER_SCARECROWMAKER)
+    goto_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1,EcosystemImpactStudy_Dialogue_InteractScarecrowmakerReadyToPlant)
+    msgbox(format("We've had a giant influx of Flying-types recently, so I've been working on something to get rid of em... come back later!"),,SPEAKER_SCARECROWMAKER)
+    closemessage
+    applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
+    waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
+    release
+    end
+}
+

@@ -2248,3 +2248,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/baiya.inc"
 
 	.include "data/maps/EspuleeOutskirts_ArtistHome/scripts.inc"
+
+	.include "data/maps/Route99_ScarecrowmakerHouse/scripts.inc"
