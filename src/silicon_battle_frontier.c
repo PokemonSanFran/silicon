@@ -877,22 +877,36 @@ static u32 SiliconFrontier_CountMonsInTrainerSet(enum SiliconFrontierFacility fa
     return bfMonCount;
 }
 
+static bool32 SiliconFrontier_ShouldUseSecondHalfOfSlots(enum BattleTrainer trainer)
+{
+    return ((trainer == B_TRAINER_OPPONENT_B) || (trainer == B_TRAINER_PARTNER));
+}
+
 static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trainerId, u32 monCount, enum BattleTrainer trainer)
 {
     enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromCurrentChallenge();
     enum SiliconFrontierMonIdChallengeType monIDtype = (SiliconFroniter_IsCurrentChallengeTypeDouble()) ? SILICON_FRONTIER_MON_ID_BATTLE_DOUBLES : SILICON_FRONTIER_MON_ID_BATTLE_SINGLES;
-    SiliconFrontier_CopyTempVarsToLast();
-    SiliconFrontier_ResetNextMonsTemp();
     const u16 *monSet = gSiliconFrontierTrainers[trainerId].monSet[monIDtype];
 
     u32 bfMonCount = SiliconFrontier_CountMonsInTrainerSet(facility,monSet);
 
     u32 i = 0, j = 0, firstMonId = 0;
     u32 otID = Random32();
+    u32 slotBonus = SiliconFrontier_ShouldUseSecondHalfOfSlots(trainer) ? 2 : 0;
     while (i != monCount)
     {
         u32 monIndex = RandomUniform(RNG_RANDOM_SILICON_FRONTIER_MON,0,bfMonCount);
         enum SiliconFrontierMonIds monId = (facility == SILICON_FACILITY_FACTORY) ? monIndex : monSet[monIndex];
+
+        enum BattleSide side = ConvertBattleTrainerToBattleSide(trainer);
+        enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetTypeFromCurrentChallenge();
+        if (trainer == B_TRAINER_PARTNER)
+        {
+            u32 tempSlot = firstMonId + i + slotBonus;
+            enum SiliconFrontierMonIds possibleMon = SiliconFrontier_GetFactoryRentalMon(side, challengeType, tempSlot);
+            if (possibleMon != SILICON_FRONTIER_MON_NULL)
+                monId = possibleMon;
+        }
 
         // Ensure this Pokémon species isn't a duplicate.
         for (j = 0; j < i + firstMonId; j++)
@@ -924,13 +938,9 @@ static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trai
         if (j != i + firstMonId)
             continue;
 
-        enum BattleSide side = ConvertBattleTrainerToBattleSide(trainer);
-        u32 slot = i;
-        if ((trainer == B_TRAINER_OPPONENT_B) || (trainer == B_TRAINER_PARTNER))
-            slot+= 2;
+        u32 slot = i + slotBonus;
 
-        if (side == B_SIDE_PLAYER)
-            SiliconFrontier_SaveNextMonIdsToTemp(slot,monId);
+        SiliconFrontier_SetFactoryRentalMon(side,challengeType,slot,monId);
 
         u8 fixedIV = MAX_PER_STAT_IVS;
         CreateFacilityMon(&gSiliconFrontierMons[monId], SILICON_FRONTIER_LEVEL, fixedIV, otID, 0, &gParties[trainer][i + firstMonId]);
@@ -943,6 +953,13 @@ static void SiliconFrontier_FillTrainerParty(enum SiliconFrontierTrainerIds trai
 
 static void SiliconFrontier_FillPartnerParty(u32 partySize)
 {
+    enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromCurrentChallenge();
+    if (facility == SILICON_FACILITY_FACTORY)
+    {
+        SiliconFrontier_FillTrainerParty(SILICON_FRONTIER_TRAINER_NONE,partySize,B_TRAINER_PARTNER);
+        return;
+    }
+
     enum SiliconFrontierTrainerIds trainerId = 0;
     for (trainerId = 0; trainerId < SILICON_FRONTIER_TRAINER_COUNT; trainerId++)
     {
@@ -964,15 +981,17 @@ static void SiliconFrontier_FillPartnerParty(u32 partySize)
 
 static void SiliconFrontier_FillOpponentParties(void)
 {
-    ZeroEnemyPartyMons();
     ZeroPartyMons(gParties[B_TRAINER_PARTNER]);
+    ZeroEnemyPartyMons();
 
     u32 partySize = SiliconFroniter_GetPartySizeFromCurrentChallenge();
+
+    if (SiliconFroniter_IsCurrentChallengeTypeMulti() == TRUE)
+    {
+        SiliconFrontier_FillPartnerParty(partySize);
+        SiliconFrontier_FillTrainerParty(TRAINER_BATTLE_PARAM.opponentB,partySize,B_TRAINER_OPPONENT_B);
+    }
     SiliconFrontier_FillTrainerParty(TRAINER_BATTLE_PARAM.opponentA,partySize,B_TRAINER_OPPONENT_A);
-    if (SiliconFroniter_IsCurrentChallengeTypeMulti() == FALSE)
-        return;
-    SiliconFrontier_FillTrainerParty(TRAINER_BATTLE_PARAM.opponentB,partySize,B_TRAINER_OPPONENT_B);
-    SiliconFrontier_FillPartnerParty(partySize);
 }
 
 void SiliconFrontier_SetUpOpponent(void)
@@ -1543,4 +1562,19 @@ enum BattleSide ConvertBattleTrainerToBattleSide(enum BattleTrainer battleTraine
         case B_TRAINER_OPPONENT_B: return B_SIDE_OPPONENT;
         default: return NUM_BATTLE_SIDES;
     }
+}
+
+void SiliconFrontier_TryResetSavedFactoryMons(void)
+{
+    enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromMap();
+
+    if (facility != SILICON_FACILITY_FACTORY)
+        return;
+
+    if (SiliconFrontier_ShouldFactoryResetParty() == FALSE)
+        return;
+
+    enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetLastChallengeTypeFromCurrentFacility();
+
+    SiliconFrontier_ResetSavedFactoryMonIds(challengeType);
 }
