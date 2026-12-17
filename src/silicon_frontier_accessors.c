@@ -229,15 +229,15 @@ void SiliconFrontier_SetLongestStreakPartner(enum SiliconFrontierFacility facili
     switch(facility)
     {
         case SILICON_FACILITY_SPARRING: rec = &battleFrontier->sparring[sparringType];
-                                        break;
+        break;
         case SILICON_FACILITY_TOWER:    rec = &battleFrontier->tower;
-                                        break;
+        break;
         case SILICON_FACILITY_ARCADE:   rec = &battleFrontier->arcade;
-                                        break;
+        break;
         case SILICON_FACILITY_FACTORY:  rec = &battleFrontier->factory;
-                                        break;
+        break;
         default:
-                                        return;
+        return;
     }
     rec->longestStreakPartner = partner;
 }
