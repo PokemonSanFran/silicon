@@ -420,6 +420,7 @@ script SiliconFrontier_Script_LeaveBattleRoom
         case SILICON_FACILITY_ARCADE:
             warpsilent(MAP_ZENZU_ISLAND_GYM,5,9)
         case SILICON_FACILITY_FACTORY:
+            warpsilent(MAP_ESPULEE_OUTSKIRTS_GYM,37,103)
     }
     waitstate
 }
