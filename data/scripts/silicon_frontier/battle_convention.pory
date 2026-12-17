@@ -5,7 +5,14 @@ script SiliconFrontier_Script_TryFactorySwap
     {
         return
     }
+	call(SiliconFrontier_Script_TryFactoryReset)
 	callnative(SiliconFrontier_SetFactoryNext)
+
+	callnative(SiliconFrontier_GetLastChallengeStreakLength)
+	if (var(VAR_RESULT) == 0)
+	{
+		return
+	}
 
 	callnative(Script_SiliconFroniter_IsCurrentChallengeTypeMulti)
 	if (var(VAR_TEMP_E) == FALSE)
@@ -16,7 +23,6 @@ script SiliconFrontier_Script_TryFactorySwap
 	{
 		call(BattleConvention_Dialogue_OfferSwapMulti)
 	}
-
 	if (var(VAR_RESULT) == NO)
 	{
 		return
@@ -32,4 +38,27 @@ script SiliconFrontier_Script_TryFactorySwap
 		factory_setswapped
 	}
 	goto(SiliconFrontier_Script_StartBattle)
+}
+
+script SiliconFrontier_Script_TryFactoryReset
+{
+	callnative(Script_SiliconFrontier_ShouldFactoryResetParty)
+	if(var(VAR_RESULT) == FALSE)
+	{
+		return
+	}
+	callnative(SiliconFrontier_TryResetSavedFactoryMons)
+	buffernumberstring(STR_VAR_1,SILICON_FRONTIER_CONVENTION_RESET_POINT)
+	callnative(SiliconFrontier_GetLastChallengeStreakLength)
+	if (var(VAR_RESULT) == 0)
+	{
+		callnative(BufferPartySizeForChallenge)
+		msgbox(format("Your Pokemon will stay with us. Please choose {STR_VAR_2} Pokemon you will use during the Battle Convention."))
+	}
+	msgbox(format("Every {STR_VAR_1} battles at the Battle Convention, we give you a full swap."))
+	closemessage
+	//fadescreen(FADE_TO_BLACK)
+	//factory_setswapped
+	//factory_rentmons
+	//waitstate
 }

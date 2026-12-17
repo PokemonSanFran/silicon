@@ -141,31 +141,44 @@ script SiliconFrontier_Script_ChoosePartner
 script SiliconFrontier_Script_ChoosePartyMons
 {
     callnative(SiliconFrontier_SetLastChallengeFromCurrentChallenge)
-    callnative(Script_SiliconFrontier_IsPartyValidForChallenge)
-    if (var(VAR_RESULT) == FALSE)
-    {
-        goto(SiliconFrontier_Dialogue_NotEnough)
-    }
-    call(SiliconFrontier_Script_ChoosePartner)
-    call(SiliconFrontier_Dialogue_WhichPokemon)
-    closemessage
-    special(SavePlayerParty)
-    callnative(SiliconFrontier_SetPartyScreenPickAmount)
-    special(ChoosePartyForBattleFrontier)
-    goto_if_eq(VAR_RESULT,FALSE,SiliconFrontier_Script_QuitAttendant)
-    callnative(SiliconFrontier_SetSelectedMons)
-    callnative(SiliconFrontier_CheckMonEligibility)
-    callnative(Script_SiliconFrontier_AreChosenMonsEligible)
-    if (var(VAR_RESULT) == FALSE)
-    {
-        goto(SiliconFrontier_Dialogue_InvalidParty)
-    }
+	call(SiliconFrontier_Script_ChoosePartner)
+    callnative(Script_SiliconFrontier_GetFacilityFromCurrentChallenge)
+	if (var(VAR_TEMP_F) != SILICON_FACILITY_FACTORY)
+	{
+		callnative(Script_SiliconFrontier_IsPartyValidForChallenge)
+		if (var(VAR_RESULT) == FALSE)
+		{
+			goto(SiliconFrontier_Dialogue_NotEnough)
+		}
+		call(SiliconFrontier_Dialogue_WhichPokemon)
+		closemessage
+		special(SavePlayerParty)
+		callnative(SiliconFrontier_SetPartyScreenPickAmount)
+		special(ChoosePartyForBattleFrontier)
+		goto_if_eq(VAR_RESULT,FALSE,SiliconFrontier_Script_QuitAttendant)
+		callnative(SiliconFrontier_SetSelectedMons)
+		callnative(SiliconFrontier_CheckMonEligibility)
+		callnative(Script_SiliconFrontier_AreChosenMonsEligible)
+		if (var(VAR_RESULT) == FALSE)
+		{
+			goto(SiliconFrontier_Dialogue_InvalidParty)
+		}
+	}
+	else
+	{
+		call(SiliconFrontier_Script_TryFactorySwap)
+	}
     call(SiliconFrontier_Dialogue_YourPartyHas)
     setvar(VAR_SILICON_FACILITY_CHALLENGE_STATUS,SILICON_FRONTIER_CHALLENGE_STARTED)
     callnative(SiliconFrontier_ResetArcadeData)
     startmenu_savescreen
     goto_if_unset(FLAG_SYS_SAVE_SUCCESSFUL,SiliconFrontier_Script_NeedToSave)
-    special(ReducePlayerPartyToSelectedMons)
+
+    callnative(Script_SiliconFrontier_GetFacilityFromCurrentChallenge)
+	if (var(VAR_TEMP_F) != SILICON_FACILITY_FACTORY)
+	{
+		special(ReducePlayerPartyToSelectedMons)
+	}
     call(SiliconFrontier_Dialogue_IfYouReset)
     closemessage
     goto(SiliconFrontier_Movement_LeaveForBattleRoom)
@@ -189,6 +202,7 @@ script SiliconFrontier_Script_WalkIntoRoom
 
 script SiliconFrontier_Script_StartBattle
 {
+	callnative(SiliconFrontier_TryResetSavedFactoryMons)
     callnative(SiliconFrontier_AllowRecordedBattle)
     call(SiliconFrontier_Movement_MovePlayerIntoBattlePosition)
     callnative(LevelUpAllPokemonForFrontier)
