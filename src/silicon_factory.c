@@ -9,30 +9,9 @@
 #include "battle_frontier.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_factory.h"
+#include "constants/silicon_factory.h"
 #include "silicon_battle_frontier.h"
 #include "silicon_frontier_accessors.h"
-
-void SiliconFrontier_SaveNextMonIdsToTemp(u32 slot, u32 monId)
-{
-    VarSet((VAR_0x8008+slot),monId);
-}
-
-void SiliconFrontier_CopyTempVarsToLast(void)
-{
-    enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetTypeFromCurrentChallenge();
-
-    for (u32 slot = 0; slot < MAX_FRONTIER_PARTY_SIZE; slot++)
-    {
-        u32 monId = VarGet(VAR_0x8008 + slot);
-        SiliconFrontier_SetFactoryRentalMon(B_SIDE_OPPONENT,challengeType,slot,monId);
-    }
-}
-
-void SiliconFrontier_ResetNextMonsTemp(void)
-{
-    for (u32 slot = 0; slot < MAX_FRONTIER_PARTY_SIZE; slot++)
-        SiliconFrontier_SaveNextMonIdsToTemp(slot,SILICON_FRONTIER_MON_NULL);
-}
 
 void SiliconFrontier_SetFactoryNext(void)
 {
@@ -50,4 +29,34 @@ void SiliconFrontier_BufferFactoryNextNames(void)
 
     StringCopy(gStringVar1,SiliconFrontier_GetTrainerName(opponentA));
     StringCopy(gStringVar2,SiliconFrontier_GetTrainerName(opponentB));
+}
+
+void SiliconFrontier_ResetSavedFactoryMonIds(enum SiliconFrontierChallengeType challengeType)
+{
+    for (enum BattleSide battleSide = 0; battleSide < NUM_BATTLE_SIDES; battleSide++)
+      for (u32 slot = 0; slot < MAX_FRONTIER_PARTY_SIZE; slot++)
+        SiliconFrontier_SetFactoryRentalMon(battleSide,challengeType,slot,SILICON_FRONTIER_MON_NULL);
+}
+
+bool32 SiliconFrontier_ShouldFactoryResetParty(void)
+{
+    enum SiliconFrontierFacility facility = SiliconFrontier_GetFacilityFromCurrentChallenge();
+
+    if (facility != SILICON_FACILITY_FACTORY)
+        return FALSE;
+
+    enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetTypeFromCurrentChallenge();
+    enum SiliconFrontierSparringTypes sparringType = SiliconFrontier_GetCurrentChallengeSparringType();
+
+    u32 currentStreak = SiliconFrontier_GetCurrentStreak(facility,challengeType, sparringType);
+
+    if (currentStreak == 0)
+        return TRUE;
+
+    return ((currentStreak % SILICON_FRONTIER_CONVENTION_RESET_POINT) == 0);
+}
+
+void Script_SiliconFrontier_ShouldFactoryResetParty(void)
+{
+    gSpecialVar_Result = SiliconFrontier_ShouldFactoryResetParty();
 }
