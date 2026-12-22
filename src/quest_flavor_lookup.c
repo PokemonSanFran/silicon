@@ -734,7 +734,6 @@ const u8 *GetQuestDesc_BuildingAnExhibit(void)
 
 const u8 *GetQuestDesc_EcosystemImpactStudy(void)
 {
-
     u32 flag = ReturnQuestState(QUEST_ECOSYSTEMIMPACTSTUDY);
     StringExpandPlaceholders(gStringVar4,sSideQuests[QUEST_ECOSYSTEMIMPACTSTUDY].desc[flag]);
 
@@ -742,17 +741,17 @@ const u8 *GetQuestDesc_EcosystemImpactStudy(void)
     {
         StringCopy(gStringVar3,GetSpeciesName(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET));
     }
-    else if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY,FLAG_GET_COMPLETED,SUB_QUEST_2))
+    else if ((flag == FLAG_GET_ACTIVE) && QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY,FLAG_GET_COMPLETED,SUB_QUEST_2))
     {
         GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B1),MAP_NUM(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C1))->regionMapSectionId,0);
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Help Dimu to stop {STR_VAR_1} from being overrun by bird Pokemon."));
     }
-    else if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY,FLAG_GET_COMPLETED,SUB_QUEST_1))
+    else if ((flag == FLAG_GET_ACTIVE) && QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY,FLAG_GET_COMPLETED,SUB_QUEST_1))
     {
         GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B1),MAP_NUM(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B1))->regionMapSectionId,0);
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Help Dimu to stop the bugs swarming {STR_VAR_1}."));
     }
-    else
+    else if (flag == FLAG_GET_ACTIVE)
     {
         GetMapName(gStringVar1,Overworld_GetMapHeaderByGroupAndId(MAP_GROUP(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),MAP_NUM(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN))->regionMapSectionId,0);
         StringExpandPlaceholders(gStringVar4, COMPOUND_STRING("Help Dimu restore water to the river on {STR_VAR_1}!"));
