@@ -2441,4 +2441,130 @@ const struct Zap gZaps[] =
         .dislikeCount = COMPOUND_STRING(""),
         .likeCount = COMPOUND_STRING(""),
     },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_CROSSING] =
+    {
+        .userId = BUZZR_USER_FLAGRANTSOLUTION50,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLakeRiverNotRestored,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_ON_ROUTE] =
+    {
+        .userId = BUZZR_USER_PUFFYANXIETY56,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsScarecrowNotPlanted,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_LAKE_1] =
+    {
+        .userId = BUZZR_USER_MUDDLEDPENALTY25,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_RegularZap,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_LAKE_2] =
+    {
+        .userId = BUZZR_USER_EMBARRASSEDPAINTING55,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_RegularZap,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET] =
+    {
+        .userId = BUZZR_USER_LATEPERMISSION37,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLostPetNotFound,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_FOUND] =
+    {
+        .userId = BUZZR_USER_LATEPERMISSION37,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLostPetNotFound,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_1] =
+    {
+        .userId = BUZZR_USER_NASTYSONG59,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLakeRiverRestored,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_2] =
+    {
+        .userId = BUZZR_USER_TALENTEDFINDING38,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLakeRiverRestored,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_3] =
+    {
+        .userId = BUZZR_USER_REMARKABLEFISHING6,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsLakeRiverRestored,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BUGS_RIVERBANK] =
+    {
+        .userId = BUZZR_USER_PASTLADY30,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_AreBugsOnRiverBank,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_FINISHED] =
+    {
+        .userId = BUZZR_USER_IRATESCENE12,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_AreBugsOnRiverBank,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANTED] =
+    {
+        .userId = BUZZR_USER_GODLYBASIS4,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_IsScarecrowPlanted,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_HODOU_1] =
+    {
+        .userId = BUZZR_USER_WANDERINGAPPEARANCE82,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_AreBirdsInHodou,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
+    [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_HODOU_2] =
+    {
+        .userId = BUZZR_USER_BROKENCHAPTER59,
+        .content = COMPOUND_STRING(""),
+        .isPrivate = FALSE,
+        .criteria = ZapCriteria_AreBirdsInHodou,
+        .dislikeCount = COMPOUND_STRING(""),
+        .likeCount = COMPOUND_STRING(""),
+    },
 };
