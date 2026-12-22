@@ -4,6 +4,11 @@ mapscripts Route4_MapScripts {
         call(ThisIsntRandom_HideObject_AboveGround_Script)
         call_if_subquest_complete(QUEST_RESTOREHODOUGYM,SUB_QUEST_3,Quest_Restorehodoucity_HideBlackbelt_Route4_Script)
         call_if_subquest_complete(QUEST_BODEGABURNOUT,SUB_QUEST_19,Quest_Bodegaburnout_Script_Hide_BodegaburnoutRescueStrengthR)
+        call_if_subquest_not_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2,EcosystemImpactStudy_Script_HidePet)
+        call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_3,EcosystemImpactStudy_Script_HidePet)
+        call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_3,EcosystemImpactStudy_Script_HidePetOwner)
+        call_if_gt(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_OWNER,EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm)
+
     }
     MAP_SCRIPT_ON_LOAD
     {

@@ -14,13 +14,10 @@ script Route99_Dialogue_Scarecrowmaker
         release
         end
     }
-    msgbox(format("Now that I'm retired, I can focus on my art..."),,SPEAKER_SCARECROWMAKER)
-    msgbox(format("Artisinal scarecrows!"),,SPEAKER_SCARECROWMAKER)
-    bufferspeciesname(STR_VAR_1,SPECIES_ROOKIDEE)
-    bufferspeciesname(STR_VAR_2,SPECIES_DRAGONITE)
-    msgbox(format("{STR_VAR_1} to {STR_VAR_2}, if its Flying-type, I'll make it go away."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC explains that their greatest passion is working on artistinal scarecrows."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC claims they can scare away any Flying type with thie scarecrows."),,SPEAKER_SCARECROWMAKER)
     goto_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_1,EcosystemImpactStudy_Dialogue_InteractScarecrowmakerReadyToPlant)
-    msgbox(format("We've had a giant influx of Flying-types recently, so I've been working on something to get rid of em... come back later!"),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC has noticed a huge influx on Flying-type and is building something to solve it once and for all."),,SPEAKER_SCARECROWMAKER)
     closemessage
     applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
     waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)

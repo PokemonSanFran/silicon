@@ -216,11 +216,39 @@
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Route4_Script_Interact_Quest_Restaurantexpansionlinecook",
       "flag": "FLAG_TEMP_7"
+    },
+    {
+      "local_id": "LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER",
+      "graphics_id": "OBJ_EVENT_GFX_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER",
+      "x": 2,
+      "y": 49,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Dialogue_InteractLostcatowner",
+      "flag": "FLAG_TEMP_8"
+    },
+    {
+      "local_id": "LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET",
+      "graphics_id": "OBJ_EVENT_MON+SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET",
+      "x": 9,
+      "y": 93,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "EcosystemImpactStudy_Script_InteractPet",
+      "flag": "FLAG_TEMP_9"
     }
   ],
   "warp_events": [
     {
-        "warp_id": "WARP_ID_ROUTE4_TO_SECRET_PATH",
+      "warp_id": "WARP_ID_ROUTE4_TO_SECRET_PATH",
       "x": 13,
       "y": 17,
       "elevation": 0,
@@ -233,7 +261,7 @@
       "y": 89,
       "elevation": 0,
       "dest_map": "MAP_FERRYBUILDING",
-        "dest_warp_id": "WARP_ID_FERRY_BUILDING_TO_ROUTE4_LEFT"
+      "dest_warp_id": "WARP_ID_FERRY_BUILDING_TO_ROUTE4_LEFT"
     },
     {
       "warp_id": "WARP_ID_ROUTE4_TO_GROTTO",
@@ -241,7 +269,7 @@
       "y": 45,
       "elevation": 0,
       "dest_map": "MAP_ROUTE4_GROTTO",
-        "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE4_A"
+      "dest_warp_id": "WARP_ID_GROTTO_TO_ROUTE4_A"
     }
   ],
   "coord_events": [],

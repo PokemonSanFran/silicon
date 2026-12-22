@@ -3,6 +3,77 @@ script EcosystemImpactStudy_Script_HideDimu
     setobjectflagfromlocalid(LOCALID_HALERBA_CITY_DIMU)
 }
 
+script EcosystemImpactStudy_Script_HidePet
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+}
+
+script EcosystemImpactStudy_Script_HidePetOwner
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER)
+}
+
+script EcosystemImpactStudy_Dialogue_HideBugs
+{
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_A)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_B)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_C)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_D)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_E)
+    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_F)
+}
+
+script EcosystemImpactStudy_Script_LoadBugSprites
+{
+    callnative(Quest_EcosystemImpactStudy_LoadBug)
+}
+
+script EcosystemImpactStudy_Script_LoadBirdSprites
+{
+    callnative(Quest_EcosystemImpactStudy_LoadBird)
+}
+
+script EcosystemImpactStudy_Dialogue_HideBirdsRoute99
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
+}
+
+script EcosystemImpactStudy_Script_HideScarecrow
+{
+    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+}
+
+script EcosystemImpactStudy_Script_RemoveBirds
+{
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
+    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
+}
+
+script EcosystemImpactStudy_Script_AddScarecrow
+{
+    clearobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+    addobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+}
+
+script EcosystemImpactStudy_Script_HideBirdsHodou
+{
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
+    setobjectflagfromlocalid(LOCALID_HODOU_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
+}
+
 script EcosystemImpactStudy_Script_InteractDimu
 {
     lock
@@ -30,7 +101,7 @@ script EcosystemImpactStudy_Dialogue_StartQuest
         msgbox(format("Dimu is glad to see the Flying-types aren't drving away the Bug Pokemon from Route 99, but she's heard reports of a ton of birds roosting in Hodou City."),,SPEAKER_DIMU)
         case 0:
         msgbox(format("Dimu remarks that they've noticed all of the player's efforts around Resido to help improve the local eocsystem of Route 98. Dimu says she's been so busy and it feels good to know there are other Trainers that are working towards improving Resido."),,SPEAKER_DIMU)
-        callnative(Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward)
+        call(EcosystemImpactStudy_Script_TryProgressReward)
         goto(EcosystemImpactStudy_Dialogue_Reward)
     }
     msgbox(format("Dimu asks the Player to investigate."),,SPEAKER_DIMU)
@@ -83,10 +154,10 @@ script EcosystemImpactStudy_Dialogue_DiscussBirds
 
 script EcosystemImpactStudy_Dialogue_Reward
 {
-    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1)
+    checkitemspace(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1)
     if (var(VAR_RESULT) == FALSE)
     {
-        msgbox(format("Dimu has learned about the Player's hard work and has something for them,and has somehthing for the player."),,SPEAKER_DIMU)
+        msgbox(format("Dimu has learned about the Player's hard work and has something for them,and has something for the player, but the player needs space in their bag."),,SPEAKER_DIMU)
         closemessage
         release
         end
@@ -112,7 +183,7 @@ script EcosystemImpactStudy_Script_InteractTrash
 {
     lock
     buffermovename(STR_VAR_1,MOVE_WHIRLPOOL)
-    msgbox(format("Its a huge swirl of floating...trash. Would you like to use {STR_VAR_1}?"),MSGBOX_YESNO)
+    msgbox(format("Ask the player if they want to use Whirlpool on what is basically a floating cyclone of trash."),MSGBOX_YESNO)
     if (var(VAR_RESULT) == NO)
     {
         closemessage
@@ -143,19 +214,31 @@ script EcosystemImpactStudy_Dialogue_TrashDone
     end
 }
 
-script EcosystemImpactStudy_Dialogue_HideBugs
+script EcosystemImpactStudy_Dialogue_InteractComplainBugs
 {
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_A)
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_B)
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_C)
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_D)
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_E)
-    setobjectflagfromlocalid(LOCALID_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_F)
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_ROUTE99)
+    msgbox(format("Exclaims that they couldn't believe it when they heard about it."),,SPEAKER_BUG_COMPLAINER,,EMOTE_SHOCK)
+    msgbox(format("NPC shocked that so many Bug-types from Route 99 are here."),,SPEAKER_BUG_COMPLAINER)
+    msgbox(format("NPC wonders where they came from."),,SPEAKER_BUG_COMPLAINER,,EMOTE_CONFUSE)
+    closemessage
+    release
+    end
 }
 
-script EcosystemImpactStudy_Script_LoadBugSprites
+script EcosystemImpactStudy_Dialogue_InteractExplainBugs
 {
-    callnative(Quest_EcosystemImpactStudy_LoadBug)
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_ROUTE98)
+    msgbox(format("NPC remarks that it looks like the Pokemon are trying to cross Route 98, but now that the river has returned, they can't."),,SPEAKER_BUG_EXPLAINER)
+    msgbox(format("NPC wonders how long those Pokemon have crossing the route."),,SPEAKER_BUG_EXPLAINER)
+    closemessage
+    applymovement(VAR_LAST_TALKED,moves(face_original_direction))
+    waitmovement(VAR_LAST_TALKED)
+    release
+    end
 }
 
 script EcosystemImpactStudy_Dialogue_InteractBug
@@ -169,66 +252,22 @@ script EcosystemImpactStudy_Dialogue_InteractBug
        case 0:
         playse(SE_PIN)
         applymovement(VAR_LAST_TALKED,moves(emote_exclamation_mark))
-        msgbox(format("{STR_VAR_1} seems stressed out."))
+        msgbox(format("Flavor text interacting with the Bug-type Pokemon. The species will be randomly chosen from a Bug type that can be found on Route 99."))
         waitmovement(VAR_LAST_TALKED)
         waitse
        case 1:
         applymovement(VAR_LAST_TALKED,moves(face_right))
-        msgbox(format("{STR_VAR_1} is looking at the other side of the river."))
+        msgbox(format("Flavor text interacting with the Bug-type Pokemon. The species will be randomly chosen from a Bug type that can be found on Route 99."))
         waitmovement(VAR_LAST_TALKED)
        case 2:
         applymovement(VAR_LAST_TALKED,moves(face_away_player))
-        msgbox(format("{STR_VAR_1} was distracted by something else."))
+        msgbox(format("Flavor text interacting with the Bug-type Pokemon. The species will be randomly chosen from a Bug type that can be found on Route 99."))
         waitmovement(VAR_LAST_TALKED)
     }
     waitmoncry
     closemessage
     release
     end
-}
-
-
-script EcosystemImpactStudy_Dialogue_InteractComplainBugs
-{
-    lock
-    faceplayer
-    buffermapname(STR_VAR_1,MAP_ROUTE99)
-    msgbox(format("I came when I heard but... I couldn't believe it!"),,SPEAKER_BUG_COMPLAINER,,EMOTE_SHOCK)
-    msgbox(format("So many of the Bug-types from {STR_VAR_1} are suddenly here now!"),,SPEAKER_BUG_COMPLAINER)
-    msgbox(format("I wonder what caused them to come...?"),,SPEAKER_BUG_COMPLAINER,,EMOTE_CONFUSE)
-    closemessage
-    release
-    end
-}
-
-script EcosystemImpactStudy_Dialogue_InteractExplainBugs
-{
-    lock
-    faceplayer
-    buffermapname(STR_VAR_1,MAP_ROUTE98)
-    msgbox(format("It looks like these Pokemon are trying to cross {STR_VAR_1}..."),,SPEAKER_BUG_EXPLAINER)
-    msgbox(format("but now that the river has returned, they can't."),,SPEAKER_BUG_EXPLAINER)
-    msgbox(format("How long have they been doing this for?"),,SPEAKER_BUG_EXPLAINER)
-    closemessage
-    applymovement(VAR_LAST_TALKED,moves(face_original_direction))
-    waitmovement(VAR_LAST_TALKED)
-    release
-    end
-}
-
-script EcosystemImpactStudy_Script_LoadBirdSprites
-{
-    callnative(Quest_EcosystemImpactStudy_LoadBird)
-}
-
-script EcosystemImpactStudy_Dialogue_HideBirdsRoute99
-{
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
 }
 
 script EcosystemImpactStudy_Dialogue_InteractBird
@@ -242,15 +281,15 @@ script EcosystemImpactStudy_Dialogue_InteractBird
        case 0:
         playse(SE_PIN)
         applymovement(VAR_LAST_TALKED,moves(face_player, delay_16, face_away_player))
-        msgbox(format("{STR_VAR_1} doesn't even seem to phased by your presence."))
+        msgbox(format("Flavor text interacting with the Flying-type Pokemon. The species will be randomly chosen from a Flying type that can be found on Route 4."))
         waitmovement(VAR_LAST_TALKED)
         waitse
        case 1:
         applymovement(VAR_LAST_TALKED,moves(face_left))
-        msgbox(format("{STR_VAR_1} quickly glanced west before looking back down again."))
+        msgbox(format("Flavor text interacting with the Flying-type Pokemon. The species will be randomly chosen from a Flying type that can be found on Route 4."))
         waitmovement(VAR_LAST_TALKED)
        case 2:
-        msgbox(format("{STR_VAR_1} seems to be eyeing the Berry trees..."))
+        msgbox(format("Flavor text interacting with the Flying-type Pokemon. The species will be randomly chosen from a Flying type that can be found on Route 4."))
     }
     waitmoncry
     closemessage
@@ -258,9 +297,28 @@ script EcosystemImpactStudy_Dialogue_InteractBird
     end
 }
 
-script EcosystemImpactStudy_Script_HideScarecrow
+script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerReadyToPlant
 {
-    setobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
+    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    if (var(VAR_RESULT) == TRUE)
+    {
+        msgbox(format("NPC claims it should be easy for the player to plant the scarecrow, because they're a Trainer."),,SPEAKER_SCARECROWMAKER)
+        call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
+        closemessage
+        release
+        end
+    }
+    msgbox(format("NPC exclaims that the scarecrow is done."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC claims putting up the scarecrow will scare all the birds away from the route."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC knows the Berry trees that the birds are attracted to are surronded by tall grass, and because they're a Trainer, they're too afraid to go into the grass to put up the scarecrow, so they're going to have the player do it instread."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("Player is surprised."),,SPEAKER_PLAYER,TAIL_SHOUT,EMOTE_CONFUSE)
+    closemessage
+    cueobjectplayer(LOCAID_ROUTE99_SCARECROWMAKER)
+    giveitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
+    call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
+    closemessage
+    release
+    end
 }
 
 script EcosystemImpactStudy_Script_TryScarecrow
@@ -275,94 +333,296 @@ script EcosystemImpactStudy_Script_TryScarecrow
     goto(EcosystemImpactStudy_Script_PlantScarecrow)
 }
 
-script EcosystemImpactStudy_Script_RemoveBirds
-{
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_A)
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_B)
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_C)
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_D)
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_E)
-    removeobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_BIRD_F)
-}
-
-script EcosystemImpactStudy_Script_AddScarecrow
-{
-    clearobjectflagfromlocalid(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
-    addobject(LOCALID_ROUTE99_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW)
-}
-
-script EcosystemImpactStudy_Dialogue_InteractScarecrow
-{
-    bufferspeciesname(STR_VAR_1,SPECIES_TINKATON)
-    msgbox(format("It's the scarecrow made by Scarecrowmaker."))
-    msgbox(format("It looks like a horrifying {STR_VAR_1}, but its doing its job at keeping Flying-type Pokemon away."))
-    closemessage
-    release
-    end
-}
-
 script EcosystemImpactStudy_Script_PlantScarecrow
 {
     subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2)
     removeitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
     lock
-    msgbox(format("This is near the Berry trees... right?"),,SPEAKER_PLAYER,TAIL_THOUGHT)
+    msgbox(format("Player is questioning if this is the correct place to place the scarecrow."),,SPEAKER_PLAYER,TAIL_THOUGHT)
     closemessage
     fadescreenswapbuffers(FADE_TO_BLACK)
     playse(SE_M_WING_ATTACK)
-    moveobjecttocoords(LOCALID_PLAYER,7,33,DIR_EAST)
-    call(EcosystemImpactStudy_Script_AddScarecrow)
     call(EcosystemImpactStudy_Script_RemoveBirds)
+    moveobjecttocoords(LOCALID_PLAYER,7,33,DIR_EAST)
     waitmovement(LOCALID_PLAYER)
     waitse
+    call(EcosystemImpactStudy_Script_AddScarecrow)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     msgbox(format("All of the Flying-type Pokemon flew away!"))
     closemessage
     release
     end
 }
-script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerAfterPlanting
+
+script EcosystemImpactStudy_Dialogue_InteractScarecrow
 {
-    lock
-    msgbox(format("I'll be honest... that was my first scarecrow!"),,SPEAKER_SCARECROWMAKER)
-    msgbox(format("They take so long to make that I never tested it out!"),,SPEAKER_SCARECROWMAKER)
-    bufferspeciesname(STR_VAR_1,SPECIES_LUXRAY)
-    msgbox(format("I wonder if this one is going to be any faster... I'm making a giant {STR_VAR_1} next!"),,SPEAKER_SCARECROWMAKER)
-    applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
+    bufferspeciesname(STR_VAR_1,SPECIES_TINKATON)
+    msgbox(format("Flavor text for interacting with the scarecrow that the player placed into the ground. The scarecrow looks like a horrifying Tinkaton."))
     closemessage
-    waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
     release
     end
 }
 
-script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerReadyToPlant
+script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerAfterPlanting
 {
-    checkitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
-    if (var(VAR_RESULT) == TRUE)
-    {
-        msgbox(format("You're a Trainer! Putting that state of the art scarwcrow down should be easy, right?"),,SPEAKER_SCARECROWMAKER)
-        call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
-        closemessage
-        release
-        end
-    }
-    msgbox(format("And my latest one is done!"),,SPEAKER_SCARECROWMAKER)
-    msgbox(format("Ya put this down, the birds won't come anywhere near the route anymore!"),,SPEAKER_SCARECROWMAKER)
-    msgbox(format("Here's the rub... I ain't a Trainer, and those wild Pokemon will rip me limb from limb."),,SPEAKER_SCARECROWMAKER)
-    msgbox(format("So I'm gonna have you install it!"),,SPEAKER_SCARECROWMAKER,,EMOTE_HAPPY)
-    msgbox(format("Me?!"),,SPEAKER_PLAYER,TAIL_SHOUT,EMOTE_CONFUSE)
+    lock
+    msgbox(format("NPC admits this is their first completed scarecrow."),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC explains that they take a really long time to make."),,SPEAKER_SCARECROWMAKER)
+    bufferspeciesname(STR_VAR_1,SPECIES_LUXRAY)
+    msgbox(format("NPC wonders if the next scarecrow will be any faster."),,SPEAKER_SCARECROWMAKER)
+    applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
     closemessage
-    cueobjectplayer(LOCAID_ROUTE99_SCARECROWMAKER)
-    giveitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1)
-    call(EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions)
-    closemessage
+    waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
     release
     end
 }
 
 script EcosystemImpactStudy_Dialogue_InteractScarecrowmakerInstructions
 {
-    msgbox(format("It's easy. Just walk over to those Berry trees, raise the scarecrow, and slam her in the ground!"),,SPEAKER_SCARECROWMAKER)
+    msgbox(format("NPC exclaims that the Player just needs to go over to the berry trees and plant the scarecrow into the ground."),,SPEAKER_SCARECROWMAKER)
     applymovement(LOCAID_ROUTE99_SCARECROWMAKER,moves(face_original_direction))
     waitmovement(LOCAID_ROUTE99_SCARECROWMAKER)
+}
+
+script EcosystemImpactStudy_Dialogue_InteractComplainBirds
+{
+    lock
+    faceplayer
+    msgbox(format("NPC explains that Resido's skies have lots of Flying-types but they are rarely on the ground."),,SPEAKER_BIRD_COMPLAINER)
+    msgbox(format("NPC makes reference to Alfred Hitchock's The Birds."),,SPEAKER_BIRD_COMPLAINER)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_InteractExplainBirds
+{
+    lock
+    faceplayer
+    buffermapname(STR_VAR_1,MAP_ROUTE4)
+    msgbox(format("NPC notes that the skies over Route 4 seem emptier than usual, and asks what would cause them to want to land in Hodou City."),,SPEAKER_BIRD_EXPLAINER)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_InteractLostcatowner
+{
+    lock
+    msgbox(format("NPC wonders outloud if their pet is safe..."),,SPEAKER_LOST_PET_OWNER,TAIL_WHISPER,EMOTE_SAD)
+    call_if_subquest_complete(QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_2,EcosystemImpactStudy_Dialogue_DescribeLostPet)
+    closemessage
+    release
+    end
+}
+
+script EcosystemImpactStudy_Dialogue_DescribeLostPet
+{
+    faceplayer
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("NPC explains that their pet is lost."),,SPEAKER_LOST_PET_OWNER,,EMOTE_SAD)
+    buffermapname(STR_VAR_1,MAP_HODOU_CITY)
+    msgbox(format("NPC saw them run out of Hodou City but the pet has been missing since then."),,SPEAKER_LOST_PET_OWNER,,EMOTE_SAD)
+}
+
+script EcosystemImpactStudy_Script_InteractPet
+{
+    lock
+    switch(var(VAR_DIMU_STATE))
+    {
+        case DIMU_QUEST_PROGRESS_TALKED_PET_OWNER: goto(EcosystemImpactStudy_Script_InteractPet0)
+        case DIMU_QUEST_PROGRESS_TALKED_PET_1: goto(EcosystemImpactStudy_Script_InteractPet1)
+        case DIMU_QUEST_PROGRESS_TALKED_PET_2: goto(EcosystemImpactStudy_Script_InteractPet2)
+        case DIMU_QUEST_PROGRESS_TALKED_PET_3: goto(EcosystemImpactStudy_Script_InteractPet3)
+        case DIMU_QUEST_PROGRESS_TALKED_PET_4: goto(EcosystemImpactStudy_Script_InteractPet4)
+    }
+}
+
+script EcosystemImpactStudy_Script_MoveObjectPetFromVariable
+{
+    switch(var(VAR_DIMU_STATE))
+    {
+    case DIMU_QUEST_PROGRESS_TALKED_PET_OWNER: moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,93,DIR_NORTH,2)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_1: moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,12,81,DIR_NORTH,2)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_2: moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,13,42,DIR_NORTH,3)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_3: moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,5,24,DIR_NORTH,3)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_4: moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,4,DIR_NORTH,3)
+    }
+}
+
+script EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm
+{
+    switch(var(VAR_DIMU_STATE))
+    {
+    case DIMU_QUEST_PROGRESS_TALKED_PET_OWNER:
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,93)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,93)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_1:
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,12,81)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,12,81)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_2:
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,13,42)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,13,42)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_3:
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,5,24)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,5,24)
+    case DIMU_QUEST_PROGRESS_TALKED_PET_4:
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,4)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,9,4)
+    }
+}
+
+script EcosystemImpactStudy_Script_InteractPet0
+{
+    setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_1)
+    playse(SE_PIN)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_NORMAL)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(emote_exclamation_mark,face_player,delay_16))
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    call(EcosystemImpactStudy_Script_MoveObjectPetFromVariable)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("Flavor text for the mon running away."))
+    closemessage
+    delay(24)
+    call(EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_InteractPet1
+{
+    playse(SE_PIN)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_NORMAL)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(emote_exclamation_mark,face_player,delay_16))
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    callnative(Script_Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_2)
+    }
+    else
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_OWNER)
+    }
+call(EcosystemImpactStudy_Script_MoveObjectPetFromVariable)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("Flavor text for the mon running away."))
+    closemessage
+    delay(24)
+    call(EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_InteractPet2
+{
+    playse(SE_PIN)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_NORMAL)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(emote_exclamation_mark,face_player,delay_16))
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    callnative(Script_Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_3)
+    }
+    else
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_1)
+    }
+call(EcosystemImpactStudy_Script_MoveObjectPetFromVariable)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("Flavor text for the mon running away."))
+    closemessage
+    delay(24)
+    call(EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_InteractPet3
+{
+    playse(SE_PIN)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_NORMAL)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(emote_exclamation_mark,face_player,delay_16))
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    callnative(Script_Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId)
+    if (var(VAR_RESULT) == FALSE)
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_4)
+    }
+    else
+    {
+        setvar(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_2)
+    }
+call(EcosystemImpactStudy_Script_MoveObjectPetFromVariable)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("Flavor text for the mon running away."))
+    closemessage
+    delay(24)
+    call(EcosystemImpactStudy_Script_MoveObjectPetFromVariablePerm)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_InteractPet4
+{
+    playse(SE_PIN)
+    setflag(FLAG_FORCE_NO_SHINY)
+    setflag(FLAG_SYS_NO_CATCHING)
+    setwildbattle(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,LEVEL_QUEST_ECOSYSTEMIMPACTSTUDY_PET,ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_NORMAL)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(emote_exclamation_mark,face_player,delay_16,face_left,delay_16,face_right,delay_16,face_player))
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    playmoncry(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET,CRY_MODE_ENCOUNTER)
+    bufferspeciesname(STR_VAR_1,SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET)
+    msgbox(format("Flavor text for the mon attacking."))
+    closemessage
+    waitse
+    dowildbattle
+    goto(EcosystemImpactStudy_Dialogue_DefeatPet)
+}
+
+script EcosystemImpactStudy_Dialogue_DefeatPet
+{
+    subquestmenu(QUEST_MENU_COMPLETE_QUEST,QUEST_ECOSYSTEMIMPACTSTUDY,SUB_QUEST_3)
+    call_if_quest_active(QUEST_ECOSYSTEMIMPACTSTUDY,EcosystemImpactStudy_Script_TryProgressReward)
+    applymovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,moves(face_down))
+    msgbox(format("Lostcatowner calls out the Purugly's nickname!"),,SPEAKER_LOST_PET_OWNER,TAIL_SHOUT)
+    closemessage
+    moveobjecttocoords(LOCALID_PLAYER,8,4,DIR_SOUTH)
+    setobjectxy(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,9,12)
+    setobjectxyperm(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,9,12)
+    waitmovement(LOCALID_PLAYER)
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,9,5,DIR_NORTH)
+    msgbox(format("Lostcatowner calls out the Purugly's nickname!"),,SPEAKER_LOST_PET_OWNER,TAIL_SHOUT)
+    closemessage
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER)
+    msgbox(format("Lostcatowner calls out the Purugly's nickname one last time!"),,SPEAKER_LOST_PET_OWNER,TAIL_SHOUT)
+    msgbox(format("Lostcatowner asks if the Pokemon is okay."),,SPEAKER_LOST_PET_OWNER,TAIL_SHOUT)
+    closemessage
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,9,3,DIR_SOUTH)
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER)
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,10,4,DIR_WEST)
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER)
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,8,5,DIR_NORTH)
+    msgbox(format("Lostcatowner says they recognized their pet's battle cry from a mile away"),,SPEAKER_LOST_PET_OWNER)
+    msgbox(format("Lostcatowner says sometimes the Pokemon gets super hungry for battles, but was surprised they ran away so they could fight."),,SPEAKER_LOST_PET_OWNER)
+    msgbox(format("Lostcatowner wonders if their pet was scaring away the flying types on the route so badly that they took solace in Hodou City..."),,SPEAKER_LOST_PET_OWNER,,EMOTE_SWEAT)
+    closemessage
+    waitmovement(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET,12,37,DIR_SOUTH)
+    moveobjecttocoords(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER,12,36,DIR_SOUTH)
+    delay(48)
+    fadescreenswapbuffers(FADE_TO_BLACK)
+    delay(16)
+    removeobject(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET)
+    removeobject(LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET_OWNER)
+    fadescreenswapbuffers(FADE_FROM_BLACK)
+    release
+    end
+}
+
+script EcosystemImpactStudy_Script_TryProgressReward
+{
+    callnative(Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward)
 }
