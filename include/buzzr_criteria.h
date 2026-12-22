@@ -118,5 +118,12 @@ void ZapCriteria_HasPlayerBattledTala(void);
 void ZapCriteria_HasPlayerBattledEmrysWithZMoves(void);
 void ZapCriteria_IsShutdownMedicineManIncomplete(void);
 void ZapCriteria_IsShutdownMedicineManComplete(void);
-
+void ZapCriteria_IsLostPetNotFound(void);
+void ZapCriteria_IsScarecrowNotPlanted(void);
+void ZapCriteria_AreBirdsInHodou(void);
+void ZapCriteria_AreBugsOnRiverBank(void);
+void ZapCriteria_IsLakeRiverNotRestored(void);
+void ZapCriteria_IsLostPetFound(void);
+void ZapCriteria_IsScarecrowPlanted(void);
+void ZapCriteria_IsLakeRiverRestored(void);
 #endif // GUARD_BUZZR_CRITERIA_H

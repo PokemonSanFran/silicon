@@ -734,3 +734,50 @@ void ZapCriteria_IsShutdownMedicineManIncomplete(void)
         gSpecialVar_Result = ZapCriteria_CheckSteps(ZAP_CHATTER_STEPS);
 }
 
+void ZapCriteria_IsLakeRiverRestored(void)
+{
+    gSpecialVar_Result = QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_1);
+}
+
+void ZapCriteria_IsScarecrowPlanted(void)
+{
+    gSpecialVar_Result = QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_2);
+}
+
+void ZapCriteria_IsLostPetFound(void)
+{
+    gSpecialVar_Result = QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_3);
+}
+
+void ZapCriteria_IsLakeRiverNotRestored(void)
+{
+    gSpecialVar_Result = !(QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_1));
+}
+
+void ZapCriteria_AreBugsOnRiverBank(void)
+{
+    if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_1))
+        gSpecialVar_Result = TRUE;
+
+    if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_2))
+        gSpecialVar_Result = FALSE;
+}
+
+void ZapCriteria_AreBirdsInHodou(void)
+{
+    if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_2))
+        gSpecialVar_Result = TRUE;
+
+    if (QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_3))
+        gSpecialVar_Result = FALSE;
+}
+
+void ZapCriteria_IsScarecrowNotPlanted(void)
+{
+    gSpecialVar_Result = !(QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_2));
+}
+
+void ZapCriteria_IsLostPetNotFound(void)
+{
+    gSpecialVar_Result = !(QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_GET_COMPLETED, SUB_QUEST_3));
+}
