@@ -5686,6 +5686,7 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
     {
         .name = COMPOUND_STRING("Ecosystem Impact Study"),
         .desc[FLAG_GET_ACTIVE] = COMPOUND_STRING("???"),
+        .desc[FLAG_GET_REWARD] = COMPOUND_STRING(""),
         .desc[FLAG_GET_COMPLETED] = COMPOUND_STRING("You stopped the lost {STR_VAR_3} from disrupting the ecosystem of eastern Resido."),
         .descFunc = GetQuestDesc_EcosystemImpactStudy,
         .map = COMPOUND_STRING("???"),
