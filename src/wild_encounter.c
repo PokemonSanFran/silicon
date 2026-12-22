@@ -520,6 +520,7 @@ u16 GetCurrentMapWildMonHeaderId(void)
                 i += alteringCaveId;
             }
 
+            i += EcosystemImpactStudy_ShouldUseAlternateEncounters(); // siliconQuests
             return i;
         }
     }

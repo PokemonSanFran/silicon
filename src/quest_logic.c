@@ -7268,14 +7268,14 @@ void DebugQuest_EcosystemImpactStudy(u8 state)
     return;
 }
 
+u32 Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
+{
+    return Quest_Generic_CountRemainingSubquests(QUEST_ECOSYSTEMIMPACTSTUDY);
+}
+
 void Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward(void)
 {
     Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_ECOSYSTEMIMPACTSTUDY);
-}
-
-void Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
-{
-    Quest_Generic_CountAndBufferRemainingSubquests(QUEST_ECOSYSTEMIMPACTSTUDY);
 }
 
 static const u16 trashFlagList[] =
@@ -7409,5 +7409,53 @@ void Quest_EcosystemImpactStudy_LoadSpeciesNameFromVariable(void)
 {
     enum Species species = Quest_EcosystemImpactStudy_GetSpeciesFromVariableGfx();
     StringCopy(gStringVar1,GetSpeciesName(species));
+}
+
+bool32 Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId(void)
+{
+    u16 target[AXIS_COUNT] = {0,0};
+    u16 player[AXIS_COUNT] = {gSaveBlock1Ptr->pos.x,gSaveBlock1Ptr->pos.y};
+
+    GetObjectPosition(&target[AXIS_X], &target[AXIS_Y], LOCALID_ROUTE4_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET, FALSE);
+
+    return (player[AXIS_Y] < target[AXIS_Y]);
+}
+
+void Script_Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId(void)
+{
+    gSpecialVar_Result = Quest_EcosystemImpactStudy_IsPlayerNorthOfLocalId();
+}
+
+bool32 EcosystemImpactStudy_ShouldSupressFlyEncounters(void)
+{
+    if (GetCurrentMap() != MAP_ROUTE4)
+        return FALSE;
+
+    return (Quest_EcosystemImpactStudy_CountRemainingSubquests() > 0);
+}
+
+bool32 EcosystemImpactStudy_ShouldUseAlternateEncounters(void)
+{
+    bool32 checkComplete[QUEST_ECOSYSTEMIMPACTSTUDY_SUB_COUNT];
+    for (u32 subquest = 0; subquest < QUEST_ECOSYSTEMIMPACTSTUDY_SUB_COUNT; subquest++)
+    {
+        checkComplete[subquest] = QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY,FLAG_GET_COMPLETED,subquest) ? TRUE : FALSE;
+    }
+
+    u32 currentMapGroup = gSaveBlock1Ptr->location.mapGroup;
+    u32 currentMapNum = gSaveBlock1Ptr->location.mapNum;
+    u32 currentMap = (currentMapNum | (currentMapGroup << 8));
+
+    switch (currentMap)
+    {
+        case MAP_ROUTE99:
+            return (checkComplete[SUB_QUEST_3] == FALSE);
+        case MAP_ROUTE98:
+            return ((checkComplete[SUB_QUEST_1] == TRUE) && (checkComplete[SUB_QUEST_2] == FALSE));
+        case MAP_HODOU_CITY:
+            return ((checkComplete[SUB_QUEST_2] == TRUE) && (checkComplete[SUB_QUEST_3] == FALSE));
+        default:
+            return FALSE;
+    }
 }
 

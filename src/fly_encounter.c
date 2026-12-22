@@ -32,6 +32,9 @@ const struct WildPokemonInfo *GetHeaderFlyMonsInfo(void)
 
 static bool8 DoesDestinationHaveFlyMons(void)
 {
+    if (EcosystemImpactStudy_ShouldSupressFlyEncounters())
+        return FALSE;
+
     return (GetHeaderFlyMonsInfo() != NULL);
 }
 
