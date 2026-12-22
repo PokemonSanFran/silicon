@@ -51,6 +51,7 @@ script YouHaveYourOrders_Assignment_Dialogue
     startcutscene(JUMPPLAYER_YOUHAVEYOURORDERS)
     setvar(VAR_HOWDISAPPOINTING_STATE,MISSION_ASSIGNED)
 
+	playbgm(MUS_ENCOUNTER_KEI_YING,TRUE)
     msgbox(format("{PLAYER}, are you sure you're ready for this mission?"),MSGBOX_NPC,,SPEAKER_KEIYING)
 
     specialvar(VAR_RESULT,GetFalseTimelineCompletion)
@@ -124,6 +125,7 @@ script YouHaveYourOrders_Assignment_Dialogue
 
       msgbox(format("Hopefully, you can accomplish what I can't bring myself to do."),,SPEAKER_KEIYING)
 
+		fadedefaultbgm
         startquest(QUEST_HOWDISAPPOINTING)
 
         buffermapname(STR_VAR_1,MAP_HODOU_CITY)

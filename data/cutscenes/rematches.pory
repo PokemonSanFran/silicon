@@ -80,6 +80,7 @@ script Rematches_Script_InteractKeiYing
 {
     lock
     faceplayer
+	playbgm(MUS_ENCOUNTER_KEI_YING,TRUE)
     goto_if_subquest_not_complete(QUEST_DIGGINGUPADAORASDIRT,SUB_QUEST_4,Quest_Diggingupadaorasdirt_Dialogue_ExplainAdaora)
     goto_if_eq(VAR_KEIYING_STATE,STATE_KEIYING_TALKED_IN_HODOU,Rematches_Dialogue_FirstKeiYingBattle)
     goto_if_lt(VAR_KEIYING_STATE,STATE_KEIYING_SCROLLS_RECEIVED,Rematches_Script_GiveKubfu)
@@ -92,6 +93,7 @@ script Rematches_Dialogue_FirstKeiYingBattle
     closemessage
     call(Rematches_Script_BattleKeiYing)
     setvar(VAR_KEIYING_STATE,STATE_KEIYING_BATTLE_WON)
+	playbgm(MUS_ENCOUNTER_KEI_YING,TRUE)
     msgbox(format("You did not disappoint."),,SPEAKER_KEIYING,TAIL_TALK)
     msgbox(format("Where I’m from, you need to pass three extreme tests to earn the right to train with the greatest armor."),,SPEAKER_KEIYING,TAIL_TALK)
     msgbox(format("I believe you’ve more than proven your strength and determination."),,SPEAKER_KEIYING,TAIL_TALK)
@@ -123,6 +125,7 @@ script Rematches_Script_GaveKubfu
     msgbox(format("{PLAYER} received a {STR_VAR_1}!"))
     waitmessage
     waitfanfare
+	fadedefaultbgm
     msgbox(gText_NicknameThisPokemon,MSGBOX_YESNO)
     goto_if_eq(VAR_TEMP_1,MON_GIVEN_TO_PARTY,Rematches_Script_NameKubfuParty)
     goto_if_eq(VAR_TEMP_1,MON_GIVEN_TO_PC,Rematches_Script_NameKubfuPC)
@@ -154,6 +157,7 @@ script Rematches_Script_GiveKubfu1
     if (var(VAR_RESULT) == MON_CANT_GIVE)
     {
         msgbox(format("Make some room for two in your party or boxes, please."),,SPEAKER_KEIYING,TAIL_TALK)
+		fadedefaultbgm
         closemessage
         release
         end
@@ -172,6 +176,7 @@ script Rematches_Script_GiveKubfu2
     if (var(VAR_RESULT) == MON_CANT_GIVE)
     {
         msgbox(format("Make some room for another in your party or boxes, please."),,SPEAKER_KEIYING,TAIL_TALK)
+		fadedefaultbgm
         closemessage
         release
         end
@@ -186,6 +191,7 @@ script Rematches_Script_GiveScrolls
     if (var(VAR_RESULT) == FALSE)
     {
         msgbox(format("Make some room in your bag, please."),,SPEAKER_KEIYING,TAIL_TALK)
+		fadedefaultbgm
         closemessage
         release
         end
@@ -201,6 +207,7 @@ script Rematches_Script_GiveScrolls
 script Rematches_Dialogue_AfterKubfu
 {
     msgbox(format("Take care of them, train well as I know you will…And come see me for a rematch one day."),,SPEAKER_KEIYING,TAIL_TALK)
+	fadedefaultbgm
     closemessage
     release
     end
@@ -225,6 +232,7 @@ script Rematches_Script_DailyRematchKeiying
     msgbox(format("You’re back! For a rematch I assume? Magnificent."),,SPEAKER_KEIYING,TAIL_TALK)
     msgbox(format("I shan’t hold back! I know you wouldn’t forgive me."),,SPEAKER_KEIYING,TAIL_TALK)
     call(Rematches_Script_BattleKeiYing)
+	fadedefaultbgm
     closemessage
     release
     end
