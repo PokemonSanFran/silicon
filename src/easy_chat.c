@@ -1491,9 +1491,11 @@ void ShowEasyChatScreen(void)
     case EASY_CHAT_TYPE_QUIZ_SET_ANSWER:
         words = &gSaveBlock1Ptr->lilycoveLady.quiz.correctAnswer;
         break;
+#if FREE_APPRENTICE == FALSE
     case EASY_CHAT_TYPE_APPRENTICE:
         words = gSaveBlock2Ptr->apprentices[0].speechWon;
         break;
+#endif // FREE_APPRENTICE
     case EASY_CHAT_TYPE_QUESTIONNAIRE:
         words = GetQuestionnaireWordsPtr();
         break;

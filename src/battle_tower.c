@@ -64,7 +64,9 @@ static void SetMultiPartnerGfx(void);
 static void SetTowerInterviewData(void);
 static void ValidateBattleTowerRecordChecksums(void);
 static void SaveCurrentWinStreak(void);
+#if FREE_APPRENTICE == FALSE
 static void ValidateApprenticesChecksums(void);
+#endif // FREE_APPRENTICE
 static void SetNextBattleTentOpponent(void);
 static void ClearBattleTowerRecord(struct EmeraldBattleTowerRecord *record);
 static void FillTentTrainerParty_(u16 trainerId, u8 firstMonId, u8 monCount);
@@ -827,6 +829,7 @@ static bool8 ChooseSpecialBattleTowerTrainer(void)
         }
     }
 
+#if FREE_APPRENTICE == FALSE
     if (battleMode == FRONTIER_MODE_SINGLES)
     {
         ValidateApprenticesChecksums();
@@ -841,6 +844,7 @@ static bool8 ChooseSpecialBattleTowerTrainer(void)
             }
         }
     }
+#endif // FREE_APPRENTICE
 
     if (idsCount != 0)
     {
@@ -1025,10 +1029,12 @@ static void GetOpponentIntroSpeech(void)
     if (trainerId < FRONTIER_TRAINERS_COUNT)
 #endif //FREE_BATTLE_TOWER_E_READER
         FrontierSpeechToString(gFacilityTrainers[trainerId].speechBefore);
+#if FREE_APPRENTICE == FALSE
     else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
         FrontierSpeechToString(gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].greeting);
     else
         BufferApprenticeChallengeText(trainerId - TRAINER_RECORD_MIXING_APPRENTICE);
+#endif // FREE_APPRENTICE
 }
 
 static void SaveCurrentWinStreak(void)
@@ -1117,6 +1123,7 @@ static void BattleTowerNop2(void)
 
 static void GetApprenticeMultiPartnerParty(u16 trainerId)
 {
+#if FREE_APPRENTICE == FALSE
     s32 i, count;
     enum Species validSpecies[MULTI_PARTY_SIZE];
     enum Species species1 = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES);
@@ -1138,6 +1145,7 @@ static void GetApprenticeMultiPartnerParty(u16 trainerId)
     {
         gFrontierTempParty[1] = validSpecies[Random() % count];
     } while (gFrontierTempParty[0] == gFrontierTempParty[1]);
+#endif // FREE_APPRENTICE
 }
 
 static void GetRecordMixFriendMultiPartnerParty(u16 trainerId)
@@ -1238,6 +1246,7 @@ static void LoadMultiPartnerCandidatesData(void)
     }
 
     r10 = 0;
+#if FREE_APPRENTICE == FALSE
     ValidateApprenticesChecksums();
     for (i = 0; i < APPRENTICE_COUNT; i++)
     {
@@ -1261,6 +1270,7 @@ static void LoadMultiPartnerCandidatesData(void)
             }
         }
     }
+#endif // FREE_APPRENTICE
     if (r10 != 0)
     {
         gSaveBlock2Ptr->frontier.trainerIds[6] = spArray[Random() % r10];
@@ -1313,6 +1323,7 @@ static void LoadMultiPartnerCandidatesData(void)
     }
 }
 
+#if FREE_APPRENTICE == FALSE
 static void GetPotentialPartnerMoveAndSpecies(u16 trainerId, u16 monId)
 {
     enum Move move = MOVE_NONE;
@@ -1347,6 +1358,7 @@ static void GetPotentialPartnerMoveAndSpecies(u16 trainerId, u16 monId)
     StringCopy(gStringVar1, GetMoveName(move));
     StringCopy(gStringVar2, GetSpeciesName(species));
 }
+#endif // FREE_APPRENTICE
 
 // For multi battles in the Battle Tower, the player may choose a partner by talking to them
 // These partners can be an NPC or a former/record-mixed Apprentice
@@ -1358,6 +1370,7 @@ static void GetPotentialPartnerMoveAndSpecies(u16 trainerId, u16 monId)
 // PARTNER_MSGID_REJECT - If the player declines to be their partner
 static void ShowPartnerCandidateMessage(void)
 {
+#if FREE_APPRENTICE == FALSE
     s32 i, j, partnerId;
     s32 monId;
     u16 winStreak = GetCurrentFacilityWinStreak();
@@ -1462,6 +1475,7 @@ static void ShowPartnerCandidateMessage(void)
         u8 apprenticeId = gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].id;
         ShowFieldMessage(sPartnerApprenticeTextTables[apprenticeId][gSpecialVar_0x8005]);
     }
+#endif // FREE_APPRENTICE
 }
 
 static void LoadLinkMultiOpponentsData(void)
@@ -1852,6 +1866,7 @@ void CalcApprenticeChecksum(struct Apprentice *apprentice)
         apprentice->checksum += ((u32 *)apprentice)[i];
 }
 
+#if FREE_APPRENTICE == FALSE
 static void ClearApprentice(struct Apprentice *apprentice)
 {
     s32 i;
@@ -1875,6 +1890,7 @@ static void ValidateApprenticesChecksums(void)
             ClearApprentice(&gSaveBlock2Ptr->apprentices[i]);
     }
 }
+#endif // FREE_APPRENTICE
 
 void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId)
 {
@@ -1893,6 +1909,7 @@ void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId)
         else
             *dst = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].language;
     }
+#if FREE_APPRENTICE == FALSE
     else
     {
         if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
@@ -1900,6 +1917,7 @@ void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId)
         else
             *dst = gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].language;
     }
+#endif // FREE_APPRENTICE
 }
 
 static u16 GetBattleTentTrainerId(void)

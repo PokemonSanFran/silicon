@@ -589,6 +589,7 @@ static const u8 sQuestionPossibilities[MAX_APPRENTICE_QUESTIONS] =
 
 static void (*const sApprenticeFunctions[])(void) =
 {
+#if FREE_APPRENTICE == FALSE
     [APPRENTICE_FUNC_GAVE_LVLMODE]        = Script_GivenApprenticeLvlMode,
     [APPRENTICE_FUNC_SET_LVLMODE]         = Script_SetApprenticeLvlMode,
     [APPRENTICE_FUNC_SET_ID]              = Script_SetApprenticeId,
@@ -615,6 +616,34 @@ static void (*const sApprenticeFunctions[])(void) =
     [APPRENTICE_FUNC_SET_GFX]             = SetPlayerApprenticeTrainerGfxId,
     [APPRENTICE_FUNC_SHOULD_LEAVE]        = GetShouldApprenticeLeave,
     [APPRENTICE_FUNC_SHIFT_SAVED]         = ShiftSavedApprentices,
+#else
+    [APPRENTICE_FUNC_GAVE_LVLMODE]        = Nop,
+    [APPRENTICE_FUNC_SET_LVLMODE]         = Nop,
+    [APPRENTICE_FUNC_SET_ID]              = Nop,
+    [APPRENTICE_FUNC_SHUFFLE_SPECIES]     = Nop,
+    [APPRENTICE_FUNC_RANDOMIZE_QUESTIONS] = Nop,
+    [APPRENTICE_FUNC_ANSWERED_QUESTION]   = Nop,
+    [APPRENTICE_FUNC_IS_FINAL_QUESTION]   = Nop,
+    [APPRENTICE_FUNC_MENU]                = Nop,
+    [APPRENTICE_FUNC_PRINT_MSG]           = Nop,
+    [APPRENTICE_FUNC_RESET]               = Nop,
+    [APPRENTICE_FUNC_CHECK_GONE]          = Nop,
+    [APPRENTICE_FUNC_GET_QUESTION]        = Nop,
+    [APPRENTICE_FUNC_GET_NUM_PARTY_MONS]  = Nop,
+    [APPRENTICE_FUNC_SET_PARTY_MON]       = Nop,
+    [APPRENTICE_FUNC_INIT_QUESTION_DATA]  = Nop,
+    [APPRENTICE_FUNC_FREE_QUESTION_DATA]  = Nop,
+    [APPRENTICE_FUNC_BUFFER_STRING]       = Nop,
+    [APPRENTICE_FUNC_SET_MOVE]            = Nop,
+    [APPRENTICE_FUNC_SET_LEAD_MON]        = Nop,
+    [APPRENTICE_FUNC_OPEN_BAG]            = Nop,
+    [APPRENTICE_FUNC_TRY_SET_HELD_ITEM]   = Nop,
+    [APPRENTICE_FUNC_SAVE]                = Nop,
+    [APPRENTICE_FUNC_SET_GFX_SAVED]       = Nop,
+    [APPRENTICE_FUNC_SET_GFX]             = Nop,
+    [APPRENTICE_FUNC_SHOULD_LEAVE]        = Nop,
+    [APPRENTICE_FUNC_SHIFT_SAVED]         = Nop,
+#endif // FREE_APPRENTICE
 };
 
 // The first Apprentice can only be one of these

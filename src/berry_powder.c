@@ -121,11 +121,12 @@ static const struct WindowTemplate UNUSED sBerryPowderWindowTemplates[] =
         .baseBlock = 19
     },
 };
-
+#if FREE_BERRY_CRUSH == FALSE
 static u32 DecryptBerryPowder(u32 *powder)
 {
     return *powder ^ gSaveBlock2Ptr->encryptionKey;
 }
+#endif // FREE_BERRY_CRUSH
 
 void SetBerryPowder(u32 *powder, u32 amount)
 {
@@ -134,10 +135,13 @@ void SetBerryPowder(u32 *powder, u32 amount)
 
 void ApplyNewEncryptionKeyToBerryPowder(u32 encryptionKey)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     ApplyNewEncryptionKeyToWord(powder, encryptionKey);
+#endif // FREE_BERRY_CRUSH == FALSE
 }
 
+#if FREE_BERRY_CRUSH == FALSE
 static bool8 HasEnoughBerryPowder_(u32 cost)
 {
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
@@ -146,18 +150,22 @@ static bool8 HasEnoughBerryPowder_(u32 cost)
     else
         return TRUE;
 }
+#endif // FREE_BERRY_CRUSH == FALSE
 
 bool8 HasEnoughBerryPowder(void)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     if (DecryptBerryPowder(powder) < gSpecialVar_0x8004)
         return FALSE;
     else
+#endif // FREE_BERRY_CRUSH
         return TRUE;
 }
 
 bool8 GiveBerryPowder(u32 amountToAdd)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     u32 amount = DecryptBerryPowder(powder) + amountToAdd;
     if (amount > MAX_BERRY_POWDER)
@@ -170,32 +178,43 @@ bool8 GiveBerryPowder(u32 amountToAdd)
         SetBerryPowder(powder, amount);
         return TRUE;
     }
+#else
+    return TRUE;
+#endif // FREE_BERRY_CRUSH == FALSE
 }
 
 static bool8 UNUSED TakeBerryPowder_(u32 cost)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     if (!HasEnoughBerryPowder_(cost))
         return FALSE;
 
     SetBerryPowder(powder, DecryptBerryPowder(powder) - cost);
+#endif // FREE_BERRY_CRUSH == FALSE
     return TRUE;
 }
 
 bool8 TakeBerryPowder(void)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     if (!HasEnoughBerryPowder_(gSpecialVar_0x8004))
         return FALSE;
 
     SetBerryPowder(powder, DecryptBerryPowder(powder) - gSpecialVar_0x8004);
+#endif // FREE_BERRY_CRUSH == FALSE
     return TRUE;
 }
 
 u32 GetBerryPowder(void)
 {
+#if FREE_BERRY_CRUSH == FALSE
     u32 *powder = &gSaveBlock2Ptr->berryCrush.berryPowderAmount;
     return DecryptBerryPowder(powder);
+#else
+    return 0;
+#endif // FREE_BERRY_CRUSH == FALSE
 }
 
 static void PrintBerryPowderAmount(u8 windowId, int amount, u8 x, u8 y, u8 speed)
