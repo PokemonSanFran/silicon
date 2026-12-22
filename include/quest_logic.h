@@ -120,4 +120,6 @@ bool8 AlohaFromAlola_GetPartyStatus(void);
 bool32 IsCurrentBattleAlolaExhibition(void);
 void TryIncrementAlohaFromAlolaQuestState(enum BattlerId battler);
 void AlolaFromAlola_HideAllOverworldZCrystals(void);
+u32 EcosystemImpactStudy_ShouldUseAlternateEncounters(void);
+bool32 EcosystemImpactStudy_ShouldSupressFlyEncounters(void);
 #endif //GUARD_QUESTLOGIC_H
