@@ -1,6 +1,7 @@
 const PLAYER = OBJ_EVENT_ID_PLAYER
 const LOCALID_ADAORA_FAINTED = (LOCALID_CAMERA + 1)
 const LOCALID_LEAGUEOPS_CHIEF = LOCALID_CAMERA + 6
+const LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON = LOCALID_CAMERA + 5
 
 script HowDisappointing_ManageObject_Script
 {
@@ -77,15 +78,18 @@ script HowDisappointing_HideAll_Script
 {
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A)
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_B)
-    setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON)
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_CHIEF)
     call(HowDisappointing_HideThe_Tide_Script)
     return
 }
 
+script HowDisappointing_Script_AddPoliceMon
+{
+    spawnobject((OBJ_EVENT_MON + SPECIES_LUXRAY),LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,27,9,MOVEMENT_TYPE_FACE_UP)
+}
+
 script HowDisappointing_HideThe_Tide_Script
 {
-    setvar(VAR_OBJ_GFX_ID_0,OBJ_EVENT_GFX_MEW)
     call(HowDisappointing_HideAdaora_Script)
     call(HowDisappointing_HideGruntA_Script)
     call(HowDisappointing_HideGruntB_Script)
@@ -116,7 +120,6 @@ script HowDisappointing_HidePolice_Script
 {
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A)
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_B)
-    setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON)
     setobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_CHIEF)
     return
 }
@@ -319,12 +322,10 @@ script HowDisappointing_ArrestScene_Dialogue
     clearobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_B)
     clearobjectflagfromlocalid(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON)
     setvar(VAR_OBJ_GFX_ID_0,OBJ_EVENT_GFX_SUDOWOODO)
-    addobject(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON)
     addobject(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A)
+    spawnobject((OBJ_EVENT_MON + SPECIES_LUXRAY),LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,36,13,MOVEMENT_TYPE_FACE_UP)
     setobjectxyperm(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,35,13)
     setobjectxy(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,35,13)
-    setobjectxyperm(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,36,13)
-    setobjectxy(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,36,13)
     applymovement(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,HowDisappointing_WalkToArrest)
     applymovement(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,HowDisappointing_WalkToArrest)
     applymovement(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_ADAORA,Common_Movement_FaceUp)
@@ -500,12 +501,10 @@ script HowDisappointing_GruntB_Arrest_Script
     addvar(VAR_HOWDISAPPOINTING_STATE,1)
 
     addobject(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A)
-    addobject(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON)
+    spawnobject((OBJ_EVENT_MON + SPECIES_LUXRAY),LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,21,22,MOVEMENT_TYPE_FACE_UP)
 
     setobjectxyperm(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,22,22)
     setobjectxy(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,22,22)
-    setobjectxyperm(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,21,22)
-    setobjectxy(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,21,22)
 
     applymovement(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_A,HowDisappointing_WalkUp5_Movement)
     applymovement(LOCALID_HODOU_CITY_HOW_DISAPPOINTING_POLICE_MON,HowDisappointing_WalkUp5_Movement)
