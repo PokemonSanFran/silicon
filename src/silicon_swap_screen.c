@@ -1,12 +1,16 @@
 #include "global.h"
-#include "silicon_factory.h"
 #include "event_data.h"
 #include "string_util.h"
 #include "move.h"
+#include "menu_helpers.h"
+#include "menu.h"
+#include "palette.h"
+#include "bg.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle.h"
 #include "frontier_util.h"
 #include "battle_frontier.h"
+#include "constants/characters.h"
 #include "constants/battle_frontier.h"
 #include "constants/battle_factory.h"
 #include "constants/silicon_factory.h"
@@ -14,8 +18,42 @@
 #include "silicon_swap_screen.h"
 #include "silicon_battle_frontier.h"
 #include "silicon_frontier_accessors.h"
+#include "silicon_factory.h"
 
-static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][2][MAX_FRONTIER_PARTY_SIZE][AXIS_COUNT] = 
+static void SiliconSwap_VBlankCB(void);
+static void SiliconSwap_MainCB(void);
+static bool8 SiliconSwap_InitalizeBackgrounds(void);
+static bool8 AllocZeroedTilemapBuffers(void);
+static void HandleAndShowBgs(void);
+static void SetScheduleBgs(enum SiliconSwapBackgrounds backgroundId);
+static bool8 AreTilesOrTilemapEmpty(enum SiliconSwapBackgrounds backgroundId);
+static void LoadGraphics(void);
+static void LoadSiliconSwapPalettes(void);
+static void PlaySoundStartFadeQuitApp(u8 taskId);
+static void Task_WaitFadeAndExitGracefully(u8 taskId);
+void SiliconSwap_FadescreenAndExitGracefully(void);
+static void SiliconSwap_FreeStructs(void);
+static void SiliconSwap_FreeResources(void);
+static void SiliconSwap_FreeBackgrounds(void);
+void Task_SiliconSwap_Init(u8 taskId);
+static bool8 SiliconSwap_AllocateStructs(void);
+void SiliconSwap_SetupCallback(void);
+static void SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics(void);
+static void SiliconSwap_CreateHandleTask(void);
+static void SiliconSwap_ResetAllSpriteIds(void);
+static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id);
+static u32 SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId);
+static void SiliconSwap_InitWindows(void);
+static void SiliconSwap_InitMsgboxWindow(void);
+static void Task_HandleInput(u8 taskId);
+static void DisplayHelpBar(enum SiliconSwapWindows windowId);
+static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId);
+static void SiliconSwap_MoveCursor(s32 direction);
+
+struct SiliconSwapState *sSiliconSwapState = NULL;
+static u8 *sBgTilemapBuffer[BG_SILICONSWAP_COUNT] = {NULL};
+
+static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTIER_PARTY_SIZE][AXIS_COUNT] = 
 {
     [B_SIDE_PLAYER] =
     {
@@ -53,14 +91,14 @@ static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][2][MAX_FRONTIER_P
 
 static const struct BgTemplate sSiliconSwapBgTemplates[] =
 {
-    [BG0_SILICONSWAP_TEXT] =
+    [BG0_SILICONSWAP_MSGBOX] =
     {
         .bg = BG0_SILICONSWAP_TEXT,
         .charBaseIndex = 0,
         .mapBaseIndex = 31,
         .priority = 0,
     },
-    [BG1_SILICONSWAP_WHEEL] =
+    [BG1_SILICONSWAP_UI] =
     {
         .bg = BG1_SILICONSWAP_WHEEL,
         .charBaseIndex = 1,
@@ -88,25 +126,25 @@ static const struct {
     const u32 *tilemap;
 } sSiliconSwap_BackgroundGraphics[BG_SILICONSWAP_COUNT] =
 {
-    [BG0_SILICONSWAP_TEXT] =
+    [BG0_SILICONSWAP_MSGBOX] =
     {
         .tiles = NULL,
         .tilemap = NULL,
     },
-    [BG1_SILICONSWAP_WHEEL] =
+    [BG1_SILICONSWAP_UI] =
     {
-        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/wheel.4bpp.smol"),
-        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/wheel.bin.smolTM"),
+        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.4bpp.smol"),
+        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.bin.smolTM"),
     },
     [BG2_SILICONSWAP_UI] =
     {
-        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/interface.4bpp.smol"),
-        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/interface.bin.smolTM"),
+        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.4bpp.smol"),
+        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.bin.smolTM"),
     },
     [BG3_SILICONSWAP_BACKGROUNDS] =
     {
-        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/background.4bpp.smol"),
-        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/siliconSwap/background.bin.smolTM"),
+        .tiles = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.4bpp.smol"),
+        .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.bin.smolTM"),
     },
 };
 
@@ -166,7 +204,7 @@ static void SiliconSwap_MainCB(void)
 
 static bool8 SiliconSwap_InitalizeBackgrounds(void)
 {
-    ResetAllBgsCoordinates();
+    ResetAllBgsCoordinatesAndBgCntRegs();
 
     if (!AllocZeroedTilemapBuffers())
         return FALSE;
@@ -193,7 +231,7 @@ static bool8 AllocZeroedTilemapBuffers(void)
 static void HandleAndShowBgs(void)
 {
     ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sSiliconSwapBgTemplates, NELEMS(sDexnavBgTemplates));
+    InitBgsFromTemplates(0, sSiliconSwapBgTemplates, NELEMS(sSiliconSwapBgTemplates));
 
     for (enum SiliconSwapBackgrounds backgroundId = 0; backgroundId < BG_SILICONSWAP_COUNT; backgroundId++)
     {
@@ -202,7 +240,7 @@ static void HandleAndShowBgs(void)
     }
 }
 
-static void SetScheduleBgs(enum DexnavBackgrounds backgroundId)
+static void SetScheduleBgs(enum SiliconSwapBackgrounds backgroundId)
 {
     SetBgTilemapBuffer(backgroundId, sBgTilemapBuffer[backgroundId]);
     ScheduleBgCopyTilemapToVram(backgroundId);
@@ -210,46 +248,46 @@ static void SetScheduleBgs(enum DexnavBackgrounds backgroundId)
 
 static const u16 dexnavPalettesText[] = INCBIN_U16("graphics/ui_menus/dexnav/palettes/text.gbapal");
 
-static bool8 AreTilesOrTilemapEmpty(enum DexnavBackgrounds backgroundId)
+static bool8 AreTilesOrTilemapEmpty(enum SiliconSwapBackgrounds backgroundId)
 {
-    return (sDexnav_BackgroundGraphics[backgroundId].tiles == NULL || sDexnav_BackgroundGraphics[backgroundId].tilemap== NULL);
+    return (sSiliconSwap_BackgroundGraphics[backgroundId].tiles == NULL || sSiliconSwap_BackgroundGraphics[backgroundId].tilemap== NULL);
 }
 
 static void LoadGraphics(void)
 {
     ResetTempTileDataBuffers();
 
-    for (enum DexnavBackgrounds backgroundId = BG0_DEXNAV_TEXT; backgroundId < BG_DEXNAV_COUNT; backgroundId++)
+    for (enum SiliconSwapBackgrounds backgroundId = BG0_SILICONSWAP_TEXT; backgroundId < BG_SILICONSWAP_COUNT; backgroundId++)
     {
         if (AreTilesOrTilemapEmpty(backgroundId))
             continue;
 
-        DecompressAndLoadBgGfxUsingHeap(backgroundId, sDexnav_BackgroundGraphics[backgroundId].tiles,0,0,0);
-        CopyToBgTilemapBuffer(backgroundId, sDexnav_BackgroundGraphics[backgroundId].tilemap,0,0);
+        DecompressAndLoadBgGfxUsingHeap(backgroundId, sSiliconSwap_BackgroundGraphics[backgroundId].tiles,0,0,0);
+        CopyToBgTilemapBuffer(backgroundId, sSiliconSwap_BackgroundGraphics[backgroundId].tilemap,0,0);
     }
 
-    LoadDexnavPalettes();
+    LoadSiliconSwapPalettes();
 
-    for (u32 spriteId = 0; spriteId < DEXNAV_SPRITEIDS_COUNT; spriteId++)
+    for (u32 spriteId = 0; spriteId < SILICONSWAP_SPRITEIDS_COUNT; spriteId++)
     {
-        if (sDexnavSpriteSheets[spriteId].spriteSheet.tag == 0)
+        if (sSiliconSwapSpriteSheets[spriteId].spriteSheet.tag == 0)
             continue;
 
-        LoadSpriteSheet(&sDexnavSpriteSheets[spriteId].spriteSheet);
+        LoadSpriteSheet(&sSiliconSwapSpriteSheets[spriteId].spriteSheet);
 
-        if (sDexnavSpriteSheets[spriteId].palette.tag == 0)
+        if (sSiliconSwapSpriteSheets[spriteId].palette.tag == 0)
             continue;
 
-        LoadSpritePalette(&sDexnavSpriteSheets[spriteId].palette);
+        LoadSpritePalette(&sSiliconSwapSpriteSheets[spriteId].palette);
     }
     CpuFill32(RGB_BLACK, gPlttBufferFaded, PLTT_SIZE);
 }
 
-static void LoadDexnavPalettes(void)
+static void LoadSiliconSwapPalettes(void)
 {
-    FillPalette(RGB_DEXNAV_GRAY, DEXNAV_PALETTE_ALL_BLACK_SLOT, PLTT_SIZE_4BPP);
+    FillPalette(RGB_SILICONSWAP_GRAY, SILICONSWAP_PALETTE_ALL_BLACK_SLOT, PLTT_SIZE_4BPP);
     LoadMonIconPalettes();
-    LoadPalette(dexnavPalettesText, DEXNAV_PALETTE_TEXT_SLOT, PLTT_SIZE_4BPP);
+    LoadPalette(dexnavPalettesText, SILICONSWAP_PALETTE_TEXT_SLOT, PLTT_SIZE_4BPP);
 }
 
 static void PlaySoundStartFadeQuitApp(u8 taskId)
@@ -266,82 +304,82 @@ static void Task_WaitFadeAndExitGracefully(u8 taskId)
 
     SetMainCallback2(CB2_ReturnToFieldContinueScript);
 
-    Dexnav_FreeResources();
+    SiliconSwap_FreeResources();
     DestroyTask(taskId);
 }
 
-void Dexnav_FadescreenAndExitGracefully(void)
+void SiliconSwap_FadescreenAndExitGracefully(void)
 {
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     CreateTask(Task_WaitFadeAndExitGracefully,0);
-    SetVBlankCallback(Dexnav_VBlankCB);
-    SetMainCallback2(Dexnav_MainCB);
+    SetVBlankCallback(SiliconSwap_VBlankCB);
+    SetMainCallback2(SiliconSwap_MainCB);
 }
 
-static void Dexnav_FreeStructs(void)
+static void SiliconSwap_FreeStructs(void)
 {
-    Dexnav_RemoveSelectedMonSprite();
-    TRY_FREE_AND_SET_NULL(sDexnavState);
+    SiliconSwap_RemoveSelectedMonSprite();
+    TRY_FREE_AND_SET_NULL(sSiliconSwapState);
 }
 
-static void Dexnav_FreeResources(void)
+static void SiliconSwap_FreeResources(void)
 {
     FreeSpritePalettesResetSpriteData();
-    Dexnav_FreeStructs();
-    Dexnav_FreeBackgrounds();
+    SiliconSwap_FreeStructs();
+    SiliconSwap_FreeBackgrounds();
     FreeAllWindowBuffers();
     ResetSpriteData();
 }
 
-static void Dexnav_FreeBackgrounds(void)
+static void SiliconSwap_FreeBackgrounds(void)
 {
-    for (enum DexnavBackgrounds backgroundId = 0; backgroundId < BG_DEXNAV_COUNT; backgroundId++)
+    for (enum SiliconSwapBackgrounds backgroundId = 0; backgroundId < BG_SILICONSWAP_COUNT; backgroundId++)
         if (sBgTilemapBuffer[backgroundId] != NULL)
             TRY_FREE_AND_SET_NULL(sBgTilemapBuffer[backgroundId]);
 }
 
-void Task_Dexnav_Init(u8 taskId)
+void Task_SiliconSwap_Init(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
 
     CleanupOverworldWindowsAndTilemaps();
-    struct DexnavSavedData savedData = {DEXNAV_HABITAT_NONE, 0, SPECIES_NONE};
-    Dexnav_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI, savedData);
+    struct SiliconSwapSavedData savedData = {SILICONSWAP_HABITAT_NONE, 0, SPECIES_NONE};
+    SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI, savedData);
     DestroyTask(taskId);
 }
 
-static void Dexnav_InitializeAndSaveCallback(MainCallback callback, struct DexnavSavedData savedData)
+static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback, struct SiliconSwapSavedData savedData)
 {
-    enum AdventureGuideList targetGuide = GUIDE_DEXNAV;
+    enum AdventureGuideList targetGuide = GUIDE_SILICONSWAP;
 
     if (!shouldSkipGuide(targetGuide))
     {
         VarSet(VAR_ADVENTURE_GUIDE_TO_OPEN,targetGuide);
         gMain.savedCallback = callback;
-        Adventure_Guide_Init(Dexnav_ReturnFromAdventureGuide);
+        Adventure_Guide_Init(SiliconSwap_ReturnFromAdventureGuide);
         return;
     }
 
-    if (Dexnav_AllocateStructs())
+    if (SiliconSwap_AllocateStructs())
     {
         SetMainCallback2(callback);
         return;
     }
-    SaveCallbackToDexnav(callback);
-    Dexnav_RestoreFromSave(savedData);
-    SetMainCallback2(Dexnav_SetupCallback);
+    SaveCallbackToSiliconSwap(callback);
+    SiliconSwap_RestoreFromSave(savedData);
+    SetMainCallback2(SiliconSwap_SetupCallback);
 }
 
-static bool8 Dexnav_AllocateStructs(void)
+static bool8 SiliconSwap_AllocateStructs(void)
 {
-    sDexnavState = AllocZeroed(sizeof(struct DexnavState));
+    sSiliconSwapState = AllocZeroed(sizeof(struct SiliconSwapState));
 
-    return (sDexnavState == NULL
+    return (sSiliconSwapState == NULL
            );
 }
 
-void Dexnav_SetupCallback(void)
+void SiliconSwap_SetupCallback(void)
 {
     switch (gMain.state)
     {
@@ -357,87 +395,87 @@ void Dexnav_SetupCallback(void)
             ResetPaletteFade();
             ResetTasks();
             FreeSpritePalettesResetSpriteData();
-            Dexnav_ResetAllSpriteIds();
+            SiliconSwap_ResetAllSpriteIds();
             gMain.state++;
             break;
         case 2:
-            Dexnav_LoadEncounterData();
-            Dexnav_SetHabitat(Dexnav_CalculateInitialHabitat());
-            Dexnav_SetMode(Dexnav_CalculateInitialMode());
-            Dexnav_SetCursorPosition(Dexnav_GetSavedCursorPosition());
-            Dexnav_InitializeBackgroundsAndLoadBackgroundGraphics();
-            Dexnav_CreateCompletionSprite();
-            Dexnav_CreateRegisterSprite();
+            SiliconSwap_LoadEncounterData();
+            SiliconSwap_SetHabitat(SiliconSwap_CalculateInitialHabitat());
+            SiliconSwap_SetMode(SiliconSwap_CalculateInitialMode());
+            SiliconSwap_SetCursorPosition(SiliconSwap_GetSavedCursorPosition());
+            SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics();
+            SiliconSwap_CreateCompletionSprite();
+            SiliconSwap_CreateRegisterSprite();
             gMain.state++;
             break;
         case 3:
-            Dexnav_InitWindows();
-            Dexnav_DisplayOverworldPokemon();
-            Dexnav_DisplayAllHabitatPokemon();
-            Dexnav_DisplayAllStatIndicator();
-            Dexnav_DisplayMonInfo();
-            Dexnav_PrintFloatingActionButton();
-            Dexnav_HandleHabitatHeader();
-            Dexnav_DisplayHeader(WIN_DEXNAV_HEADER);
-            DisplayHelpBar(WIN_DEXNAV_HELP_BAR);
-            Dexnav_DisplayInsight();
-            Dexnav_DisplayStarsInsight();
-            Dexnav_DisplayStreak();
-            Dexnav_DisplayStarsStreak();
-            Dexnav_DisplayCursors();
-            Dexnav_ScanMode_DisplayAbility();
-            Dexnav_ScanMode_DisplayFirstMove();
-            Dexnav_PrintOverworldIndicators();
+            SiliconSwap_InitWindows();
+            SiliconSwap_DisplayOverworldPokemon();
+            SiliconSwap_DisplayAllHabitatPokemon();
+            SiliconSwap_DisplayAllStatIndicator();
+            SiliconSwap_DisplayMonInfo();
+            SiliconSwap_PrintFloatingActionButton();
+            SiliconSwap_HandleHabitatHeader();
+            SiliconSwap_DisplayHeader(WIN_SILICONSWAP_HEADER);
+            DisplayHelpBar(WIN_SILICONSWAP_HELP_BAR);
+            SiliconSwap_DisplayInsight();
+            SiliconSwap_DisplayStarsInsight();
+            SiliconSwap_DisplayStreak();
+            SiliconSwap_DisplayStarsStreak();
+            SiliconSwap_DisplayCursors();
+            SiliconSwap_ScanMode_DisplayAbility();
+            SiliconSwap_ScanMode_DisplayFirstMove();
+            SiliconSwap_PrintOverworldIndicators();
             gMain.state++;
             break;
         case 4:
-            Dexnav_CreateHandleTask();
+            SiliconSwap_CreateHandleTask();
             BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
-            SetVBlankCallback(Dexnav_VBlankCB);
-            SetMainCallback2(Dexnav_MainCB);
+            SetVBlankCallback(SiliconSwap_VBlankCB);
+            SetMainCallback2(SiliconSwap_MainCB);
             break;
     }
 }
 
-static void Dexnav_InitializeBackgroundsAndLoadBackgroundGraphics(void)
+static void SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics(void)
 {
-    if (Dexnav_InitalizeBackgrounds())
+    if (SiliconSwap_InitalizeBackgrounds())
         LoadGraphics();
     else
-        Dexnav_FadescreenAndExitGracefully();
+        SiliconSwap_FadescreenAndExitGracefully();
 }
-static void Dexnav_CreateHandleTask(void)
+static void SiliconSwap_CreateHandleTask(void)
 {
-    if (Dexnav_IsCurrentModeScan())
+    if (SiliconSwap_IsCurrentModeScan())
         CreateTask(Task_HandleScanInput,0);
     else
         CreateTask(Task_HandleInput,0);
 }
 
-static void Dexnav_ResetAllSpriteIds(void)
+static void SiliconSwap_ResetAllSpriteIds(void)
 {
-    for (enum DexnavSpriteIds spriteId = 0; spriteId < DEXNAV_SPRITEIDS_COUNT; spriteId++)
-        Dexnav_SaveSpriteId(spriteId, SPRITE_NONE);
+    for (enum SiliconSwapSpriteIds spriteId = 0; spriteId < SILICONSWAP_SPRITEIDS_COUNT; spriteId++)
+        SiliconSwap_SaveSpriteId(spriteId, SPRITE_NONE);
 }
 
-static void Dexnav_SaveSpriteId(enum DexnavSpriteIds spriteId, u32 id)
+static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id)
 {
-    sDexnavState->spriteId[spriteId] = id;
+    sSiliconSwapState->spriteId[spriteId] = id;
 }
 
-static u32 Dexnav_GetSpriteId(enum DexnavSpriteIds spriteId)
+static u32 SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId)
 {
-    return sDexnavState->spriteId[spriteId];
+    return sSiliconSwapState->spriteId[spriteId];
 }
 
-static void Dexnav_InitWindows(void)
+static void SiliconSwap_InitWindows(void)
 {
-    const struct WindowTemplate *templates = sDexnavWindows;
+    const struct WindowTemplate *templates = sSiliconSwapWindows;
 
     InitWindows(templates);
 
     u32 baseBlock = 1;
-    for (enum DexnavWindows windowId = 0; windowId < WIN_DEXNAV_STANDARD_COUNT; windowId++)
+    for (enum SiliconSwapWindows windowId = 0; windowId < WIN_SILICONSWAP_STANDARD_COUNT; windowId++)
     {
         SetWindowAttribute(windowId, WINDOW_BASE_BLOCK, baseBlock);
         ClearWindowCopyToVram(windowId);
@@ -446,14 +484,14 @@ static void Dexnav_InitWindows(void)
     DeactivateAllTextPrinters();
 }
 
-static void Dexnav_InitMsgboxWindow(void)
+static void SiliconSwap_InitMsgboxWindow(void)
 {
-    AddWindow(&sDexnavWindows[WIN_DEXNAV_MSGBOX]);
-    LoadMessageBoxGfx(WIN_DEXNAV_MSGBOX,DEXNAV_MSGBOX_BASE_TILE,DEXNAV_PALETTE_MSGBOX_SLOT);
-    u32 baseBlock = GetWindowAttribute(WIN_DEXNAV_HABITAT_HEADER,WINDOW_BASE_BLOCK);
-    baseBlock += (sDexnavWindows[WIN_DEXNAV_HABITAT_HEADER].width * sDexnavWindows[WIN_DEXNAV_HABITAT_HEADER].height);
-    SetWindowAttribute(WIN_DEXNAV_MSGBOX, WINDOW_BASE_BLOCK, baseBlock);
-    ClearWindowCopyToVram(WIN_DEXNAV_MSGBOX);
+    AddWindow(&sSiliconSwapWindows[WIN_SILICONSWAP_MSGBOX]);
+    LoadMessageBoxGfx(WIN_SILICONSWAP_MSGBOX,SILICONSWAP_MSGBOX_BASE_TILE,SILICONSWAP_PALETTE_MSGBOX_SLOT);
+    u32 baseBlock = GetWindowAttribute(WIN_SILICONSWAP_HABITAT_HEADER,WINDOW_BASE_BLOCK);
+    baseBlock += (sSiliconSwapWindows[WIN_SILICONSWAP_HABITAT_HEADER].width * sSiliconSwapWindows[WIN_SILICONSWAP_HABITAT_HEADER].height);
+    SetWindowAttribute(WIN_SILICONSWAP_MSGBOX, WINDOW_BASE_BLOCK, baseBlock);
+    ClearWindowCopyToVram(WIN_SILICONSWAP_MSGBOX);
 }
 
 static void Task_HandleInput(u8 taskId)
@@ -469,45 +507,33 @@ static void Task_HandleInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || JOY_REPEAT(A_BUTTON))
     {
-        Dexnav_StartOverworldSearch(taskId);
+        SiliconSwap_StartOverworldSearch(taskId);
         return;
     }
 
     if (JOY_NEW(DPAD_DOWN) || JOY_REPEAT(DPAD_DOWN) || JOY_NEW(DPAD_UP) || JOY_REPEAT(DPAD_UP))
     {
-        if(Dexnav_SwitchHabitat())
+        if(SiliconSwap_SwitchHabitat())
         {
-            if (Dexnav_GetCurrentlySelectedSpecies() == SPECIES_NONE)
-                Dexnav_SetCursorPosition(0);
-            Dexnav_DisplayMonInfo();
-            Dexnav_DisplayAllHabitatPokemon();
-            Dexnav_HandleHabitatHeader();
+            if (SiliconSwap_GetCurrentlySelectedSpecies() == SPECIES_NONE)
+                SiliconSwap_SetCursorPosition(0);
+            SiliconSwap_DisplayMonInfo();
+            SiliconSwap_DisplayAllHabitatPokemon();
+            SiliconSwap_HandleHabitatHeader();
         }
         return;
     }
 
     if (JOY_NEW(DPAD_LEFT) || JOY_REPEAT(DPAD_LEFT))
     {
-        Dexnav_MoveCursor(DEXNAV_DECREMENT_POSITION);
-        Dexnav_DisplayMonInfo();
+        SiliconSwap_MoveCursor(SILICONSWAP_DECREMENT_POSITION);
+        SiliconSwap_DisplayMonInfo();
     }
 
     if (JOY_NEW(DPAD_RIGHT) || JOY_REPEAT(DPAD_RIGHT))
     {
-        Dexnav_MoveCursor(DEXNAV_INCREMENT_POSITION);
-        Dexnav_DisplayMonInfo();
-    }
-
-    if (JOY_NEW(L_BUTTON) || JOY_REPEAT(L_BUTTON))
-    {
-        Dexnav_LaunchPokedex(taskId);
-        return;
-    }
-
-    if (JOY_NEW(R_BUTTON) || JOY_REPEAT(R_BUTTON))
-    {
-        Dexnav_RegisterCurrentlySelectedMon();
-        return;
+        SiliconSwap_MoveCursor(SILICONSWAP_INCREMENT_POSITION);
+        SiliconSwap_DisplayMonInfo();
     }
 
     if (JOY_NEW(START_BUTTON) || JOY_REPEAT(START_BUTTON))
@@ -516,37 +542,35 @@ static void Task_HandleInput(u8 taskId)
     }
 }
 
-static void DisplayHelpBar(enum DexnavWindows windowId)
+static void DisplayHelpBar(enum SiliconSwapWindows windowId)
 {
     FillWindowPixelBuffer(windowId, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
-    Dexnav_PrintHelpBarText(windowId);
+    SiliconSwap_PrintHelpBarText(windowId);
     CopyWindowToVram(windowId, COPYWIN_GFX);
 }
 
-static void Dexnav_PrintHelpBarText(enum DexnavWindows windowId)
+static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId)
 {
     u32 x = 4;
     u32 y = 0;
-    u32 fontId = FONT_DEXNAV_HELPBAR;
+    u32 fontId = FONT_SILICONSWAP_HELPBAR;
     u32 lineSpacing = GetFontAttribute(fontId, FONTATTR_LINE_SPACING);
     u32 letterSpacing = GetFontAttribute(fontId, FONTATTR_LETTER_SPACING);
 
-    bool32 isScanMode = Dexnav_IsCurrentModeScan();
+    StringCopy(gStringVar4, COMPOUND_STRING("No Pokemon found."));
 
-    if (isScanMode)
-    {
-        StringCopy(gStringVar4, COMPOUND_STRING("{B_BUTTON} Overworld {START_BUTTON} Start Menu"));
-    }
-    else
-    {
-        StringCopy(gStringVar4, COMPOUND_STRING("{L_BUTTON} Pokedex {R_BUTTON} Register"));
+    AddTextPrinterParameterized4(windowId, fontId, x, y, letterSpacing, lineSpacing, sSiliconSwapWindowFontColors[SILICONSWAP_FONT_COLOR_WHITE], TEXT_SKIP_DRAW, gStringVar4);
+}
 
-        if ((Dexnav_HasMultipleHabitats()) && (QuestMenu_GetSetQuestState(QUEST_HANG20,FLAG_GET_INACTIVE) == FALSE))
-            StringAppend(gStringVar4,COMPOUND_STRING(" {DPAD_UPDOWN} Switch Habitat"));
+static void SiliconSwap_MoveCursor(s32 direction)
+{
+    s32 future = SiliconSwap_GetCursorPosition() + direction;
+    u32 maxPosition;
 
-        if ((Dexnav_GetNumberHabitatMons(DEXNAV_HABITAT_LAND) == 0) && (Dexnav_GetNumberHabitatMons(DEXNAV_HABITAT_WATER) == 0))
-            StringCopy(gStringVar4, COMPOUND_STRING("No Pokemon found."));
-    }
+    if (future >= maxPosition)
+        future = 0;
+    else if (future < 0)
+        future = (maxPosition-1);
 
-    AddTextPrinterParameterized4(windowId, fontId, x, y, letterSpacing, lineSpacing, sDexnavWindowFontColors[DEXNAV_FONT_COLOR_WHITE], TEXT_SKIP_DRAW, gStringVar4);
+    SiliconSwap_SetCursorPosition(future);
 }
