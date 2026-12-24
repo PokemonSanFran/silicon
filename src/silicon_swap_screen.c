@@ -1,7 +1,17 @@
 #include "global.h"
 #include "event_data.h"
+#include "frontier_pass.h"
+#include "dma3.h"
+#include "text_window.h"
 #include "string_util.h"
+#include "scanline_effect.h"
+#include "overworld.h"
+#include "constants/songs.h"
+#include "pokemon_icon.h"
+#include "sound.h"
 #include "move.h"
+#include "constants/rgb.h"
+#include "malloc.h"
 #include "menu_helpers.h"
 #include "menu.h"
 #include "palette.h"
@@ -23,7 +33,9 @@
 static void SiliconSwap_VBlankCB(void);
 static void SiliconSwap_MainCB(void);
 static bool8 SiliconSwap_InitalizeBackgrounds(void);
+static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback);
 static bool8 AllocZeroedTilemapBuffers(void);
+static void FreeSpritePalettesResetSpriteData(void);
 static void HandleAndShowBgs(void);
 static void SetScheduleBgs(enum SiliconSwapBackgrounds backgroundId);
 static bool8 AreTilesOrTilemapEmpty(enum SiliconSwapBackgrounds backgroundId);
@@ -32,8 +44,11 @@ static void LoadSiliconSwapPalettes(void);
 static void PlaySoundStartFadeQuitApp(u8 taskId);
 static void Task_WaitFadeAndExitGracefully(u8 taskId);
 void SiliconSwap_FadescreenAndExitGracefully(void);
+static void ClearWindowCopyToVram(u32 windowId);
 static void SiliconSwap_FreeStructs(void);
 static void SiliconSwap_FreeResources(void);
+static void SiliconSwap_SetCursorPosition(u32 value);
+static u32 SiliconSwap_GetCursorPosition(void);
 static void SiliconSwap_FreeBackgrounds(void);
 void Task_SiliconSwap_Init(u8 taskId);
 static bool8 SiliconSwap_AllocateStructs(void);
@@ -70,7 +85,7 @@ static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTIER_P
             [2]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
             [3]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
         },
-    }
+    },
     [B_SIDE_OPPONENT] =
     {
         [SILICON_FRONTIER_CHALLENGE_TYPE_SINGLE] =
@@ -93,14 +108,14 @@ static const struct BgTemplate sSiliconSwapBgTemplates[] =
 {
     [BG0_SILICONSWAP_MSGBOX] =
     {
-        .bg = BG0_SILICONSWAP_TEXT,
+        .bg = BG0_SILICONSWAP_MSGBOX,
         .charBaseIndex = 0,
         .mapBaseIndex = 31,
         .priority = 0,
     },
     [BG1_SILICONSWAP_UI] =
     {
-        .bg = BG1_SILICONSWAP_WHEEL,
+        .bg = BG1_SILICONSWAP_UI,
         .charBaseIndex = 1,
         .mapBaseIndex = 30,
         .priority = 1,
@@ -118,6 +133,22 @@ static const struct BgTemplate sSiliconSwapBgTemplates[] =
         .charBaseIndex = 3,
         .mapBaseIndex = 28,
         .priority = 2,
+    },
+};
+
+static const struct SiliconSwapSpriteSheet sSiliconSwapSpriteSheets[SILICONSWAP_SPRITEID_COUNT] =
+{
+    [0] =
+    {
+        {
+            .data = (const u16[])INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/completion.4bpp"),
+            .size = TILE_OFFSET_4BPP(4),
+            .tag = 0,
+        },
+        {
+            .data = (const u16[])INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/completion.gbapal"),
+            .tag = 0,
+        },
     },
 };
 
@@ -152,7 +183,7 @@ static const struct WindowTemplate sSiliconSwapWindows[] =
 {
     [WIN_SILICONSWAP_MON_AREA] =
     {
-        .bg = BG0_SILICONSWAP_TEXT,
+        .bg = BG0_SILICONSWAP_MSGBOX,
         .tilemapLeft = 0,
         .tilemapTop = 0,
         .width = 30,
@@ -161,7 +192,7 @@ static const struct WindowTemplate sSiliconSwapWindows[] =
     },
     [WIN_SILICONSWAP_HELP_BAR] =
     {
-        .bg = BG0_SILICONSWAP_TEXT,
+        .bg = BG0_SILICONSWAP_MSGBOX,
         .tilemapLeft = 0,
         .tilemapTop = 18,
         .width = 30,
@@ -170,7 +201,7 @@ static const struct WindowTemplate sSiliconSwapWindows[] =
     },
     [WIN_SILICONSWAP_MSGBOX] =
     {
-        .bg = BG0_SILICONSWAP_TEXT,
+        .bg = BG0_SILICONSWAP_MSGBOX,
         .tilemapLeft = 1,
         .tilemapTop = 11,
         .width = DISPLAY_TILE_WIDTH - 2,
@@ -246,7 +277,7 @@ static void SetScheduleBgs(enum SiliconSwapBackgrounds backgroundId)
     ScheduleBgCopyTilemapToVram(backgroundId);
 }
 
-static const u16 dexnavPalettesText[] = INCBIN_U16("graphics/ui_menus/dexnav/palettes/text.gbapal");
+static const u16 siliconSwapPalettesText[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/palettes/text.gbapal");
 
 static bool8 AreTilesOrTilemapEmpty(enum SiliconSwapBackgrounds backgroundId)
 {
@@ -257,7 +288,7 @@ static void LoadGraphics(void)
 {
     ResetTempTileDataBuffers();
 
-    for (enum SiliconSwapBackgrounds backgroundId = BG0_SILICONSWAP_TEXT; backgroundId < BG_SILICONSWAP_COUNT; backgroundId++)
+    for (enum SiliconSwapBackgrounds backgroundId = BG0_SILICONSWAP_MSGBOX; backgroundId < BG_SILICONSWAP_COUNT; backgroundId++)
     {
         if (AreTilesOrTilemapEmpty(backgroundId))
             continue;
@@ -268,7 +299,7 @@ static void LoadGraphics(void)
 
     LoadSiliconSwapPalettes();
 
-    for (u32 spriteId = 0; spriteId < SILICONSWAP_SPRITEIDS_COUNT; spriteId++)
+    for (u32 spriteId = 0; spriteId < SILICONSWAP_SPRITEID_COUNT; spriteId++)
     {
         if (sSiliconSwapSpriteSheets[spriteId].spriteSheet.tag == 0)
             continue;
@@ -285,9 +316,8 @@ static void LoadGraphics(void)
 
 static void LoadSiliconSwapPalettes(void)
 {
-    FillPalette(RGB_SILICONSWAP_GRAY, SILICONSWAP_PALETTE_ALL_BLACK_SLOT, PLTT_SIZE_4BPP);
     LoadMonIconPalettes();
-    LoadPalette(dexnavPalettesText, SILICONSWAP_PALETTE_TEXT_SLOT, PLTT_SIZE_4BPP);
+    LoadPalette(siliconSwapPalettesText, SILICONSWAP_PALETTE_TEXT_SLOT, PLTT_SIZE_4BPP);
 }
 
 static void PlaySoundStartFadeQuitApp(u8 taskId)
@@ -318,7 +348,6 @@ void SiliconSwap_FadescreenAndExitGracefully(void)
 
 static void SiliconSwap_FreeStructs(void)
 {
-    SiliconSwap_RemoveSelectedMonSprite();
     TRY_FREE_AND_SET_NULL(sSiliconSwapState);
 }
 
@@ -344,30 +373,17 @@ void Task_SiliconSwap_Init(u8 taskId)
         return;
 
     CleanupOverworldWindowsAndTilemaps();
-    struct SiliconSwapSavedData savedData = {SILICONSWAP_HABITAT_NONE, 0, SPECIES_NONE};
-    SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI, savedData);
+    SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI);
     DestroyTask(taskId);
 }
 
-static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback, struct SiliconSwapSavedData savedData)
+static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback)
 {
-    enum AdventureGuideList targetGuide = GUIDE_SILICONSWAP;
-
-    if (!shouldSkipGuide(targetGuide))
-    {
-        VarSet(VAR_ADVENTURE_GUIDE_TO_OPEN,targetGuide);
-        gMain.savedCallback = callback;
-        Adventure_Guide_Init(SiliconSwap_ReturnFromAdventureGuide);
-        return;
-    }
-
     if (SiliconSwap_AllocateStructs())
     {
         SetMainCallback2(callback);
         return;
     }
-    SaveCallbackToSiliconSwap(callback);
-    SiliconSwap_RestoreFromSave(savedData);
     SetMainCallback2(SiliconSwap_SetupCallback);
 }
 
@@ -399,33 +415,13 @@ void SiliconSwap_SetupCallback(void)
             gMain.state++;
             break;
         case 2:
-            SiliconSwap_LoadEncounterData();
-            SiliconSwap_SetHabitat(SiliconSwap_CalculateInitialHabitat());
-            SiliconSwap_SetMode(SiliconSwap_CalculateInitialMode());
-            SiliconSwap_SetCursorPosition(SiliconSwap_GetSavedCursorPosition());
+            SiliconSwap_SetCursorPosition(0);
             SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics();
-            SiliconSwap_CreateCompletionSprite();
-            SiliconSwap_CreateRegisterSprite();
             gMain.state++;
             break;
         case 3:
             SiliconSwap_InitWindows();
-            SiliconSwap_DisplayOverworldPokemon();
-            SiliconSwap_DisplayAllHabitatPokemon();
-            SiliconSwap_DisplayAllStatIndicator();
-            SiliconSwap_DisplayMonInfo();
-            SiliconSwap_PrintFloatingActionButton();
-            SiliconSwap_HandleHabitatHeader();
-            SiliconSwap_DisplayHeader(WIN_SILICONSWAP_HEADER);
             DisplayHelpBar(WIN_SILICONSWAP_HELP_BAR);
-            SiliconSwap_DisplayInsight();
-            SiliconSwap_DisplayStarsInsight();
-            SiliconSwap_DisplayStreak();
-            SiliconSwap_DisplayStarsStreak();
-            SiliconSwap_DisplayCursors();
-            SiliconSwap_ScanMode_DisplayAbility();
-            SiliconSwap_ScanMode_DisplayFirstMove();
-            SiliconSwap_PrintOverworldIndicators();
             gMain.state++;
             break;
         case 4:
@@ -446,15 +442,12 @@ static void SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics(void)
 }
 static void SiliconSwap_CreateHandleTask(void)
 {
-    if (SiliconSwap_IsCurrentModeScan())
-        CreateTask(Task_HandleScanInput,0);
-    else
-        CreateTask(Task_HandleInput,0);
+    CreateTask(Task_HandleInput,0);
 }
 
 static void SiliconSwap_ResetAllSpriteIds(void)
 {
-    for (enum SiliconSwapSpriteIds spriteId = 0; spriteId < SILICONSWAP_SPRITEIDS_COUNT; spriteId++)
+    for (enum SiliconSwapSpriteIds spriteId = 0; spriteId < SILICONSWAP_SPRITEID_COUNT; spriteId++)
         SiliconSwap_SaveSpriteId(spriteId, SPRITE_NONE);
 }
 
@@ -486,10 +479,11 @@ static void SiliconSwap_InitWindows(void)
 
 static void SiliconSwap_InitMsgboxWindow(void)
 {
+    u32 lastWindow = WIN_SILICONSWAP_HELP_BAR;
     AddWindow(&sSiliconSwapWindows[WIN_SILICONSWAP_MSGBOX]);
     LoadMessageBoxGfx(WIN_SILICONSWAP_MSGBOX,SILICONSWAP_MSGBOX_BASE_TILE,SILICONSWAP_PALETTE_MSGBOX_SLOT);
-    u32 baseBlock = GetWindowAttribute(WIN_SILICONSWAP_HABITAT_HEADER,WINDOW_BASE_BLOCK);
-    baseBlock += (sSiliconSwapWindows[WIN_SILICONSWAP_HABITAT_HEADER].width * sSiliconSwapWindows[WIN_SILICONSWAP_HABITAT_HEADER].height);
+    u32 baseBlock = GetWindowAttribute(lastWindow,WINDOW_BASE_BLOCK);
+    baseBlock += (sSiliconSwapWindows[lastWindow].width * sSiliconSwapWindows[lastWindow].height);
     SetWindowAttribute(WIN_SILICONSWAP_MSGBOX, WINDOW_BASE_BLOCK, baseBlock);
     ClearWindowCopyToVram(WIN_SILICONSWAP_MSGBOX);
 }
@@ -507,33 +501,22 @@ static void Task_HandleInput(u8 taskId)
 
     if (JOY_NEW(A_BUTTON) || JOY_REPEAT(A_BUTTON))
     {
-        SiliconSwap_StartOverworldSearch(taskId);
         return;
     }
 
     if (JOY_NEW(DPAD_DOWN) || JOY_REPEAT(DPAD_DOWN) || JOY_NEW(DPAD_UP) || JOY_REPEAT(DPAD_UP))
     {
-        if(SiliconSwap_SwitchHabitat())
-        {
-            if (SiliconSwap_GetCurrentlySelectedSpecies() == SPECIES_NONE)
-                SiliconSwap_SetCursorPosition(0);
-            SiliconSwap_DisplayMonInfo();
-            SiliconSwap_DisplayAllHabitatPokemon();
-            SiliconSwap_HandleHabitatHeader();
-        }
         return;
     }
 
     if (JOY_NEW(DPAD_LEFT) || JOY_REPEAT(DPAD_LEFT))
     {
         SiliconSwap_MoveCursor(SILICONSWAP_DECREMENT_POSITION);
-        SiliconSwap_DisplayMonInfo();
     }
 
     if (JOY_NEW(DPAD_RIGHT) || JOY_REPEAT(DPAD_RIGHT))
     {
         SiliconSwap_MoveCursor(SILICONSWAP_INCREMENT_POSITION);
-        SiliconSwap_DisplayMonInfo();
     }
 
     if (JOY_NEW(START_BUTTON) || JOY_REPEAT(START_BUTTON))
@@ -565,7 +548,7 @@ static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId)
 static void SiliconSwap_MoveCursor(s32 direction)
 {
     s32 future = SiliconSwap_GetCursorPosition() + direction;
-    u32 maxPosition;
+    u32 maxPosition = 0;
 
     if (future >= maxPosition)
         future = 0;
@@ -574,3 +557,29 @@ static void SiliconSwap_MoveCursor(s32 direction)
 
     SiliconSwap_SetCursorPosition(future);
 }
+
+static void FreeSpritePalettesResetSpriteData(void)
+{
+    ResetSpriteData();
+    FreeSpriteTileRanges();
+    FreeAllSpritePalettes();
+    ClearDma3Requests();
+}
+
+static void SiliconSwap_SetCursorPosition(u32 value)
+{
+    sSiliconSwapState->position = value;
+}
+
+static u32 SiliconSwap_GetCursorPosition(void)
+{
+    return sSiliconSwapState->position;
+}
+
+static void ClearWindowCopyToVram(u32 windowId)
+{
+    FillWindowPixelBuffer(windowId, PIXEL_FILL(TEXT_COLOR_TRANSPARENT));
+    PutWindowTilemap(windowId);
+    CopyWindowToVram(windowId, COPYWIN_FULL);
+}
+

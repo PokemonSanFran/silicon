@@ -5,8 +5,14 @@ struct SiliconSwapState
 {
     void* savedCallback;
     u8 position;
-    u8 spriteId[SILICONSWAP_SPRITEIDS_COUNT];
+    u8 spriteId[SILICONSWAP_SPRITEID_COUNT];
     enum SiliconSwapStates currentState;
+};
+
+struct SiliconSwapSpriteSheet
+{
+  const struct SpriteSheet spriteSheet;
+  const struct SpritePalette palette;
 };
 
 #endif //GUARD_SILICON_SWAP_SCREEN_H
