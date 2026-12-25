@@ -167,6 +167,7 @@ script EcosystemImpactStudy_Dialogue_Reward
     closemessage
     cueobjectplayer(LOCALID_HALERBA_CITY_DIMU)
     giveitem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1)
+    msgbox(format("Dimu says they invented the Hyper Aroma, which generates an odor that will keep wild Pokemon away as long as it is turned on. They're working on some upgrades too, but they're not quite done."),,SPEAKER_DIMU)
     msgbox(format("Dimu has more activism to do and wonders if she'll see you around..."),,SPEAKER_DIMU)
     moveobjecttocoords(LOCALID_HALERBA_CITY_DIMU,39,12,DIR_EAST)
     closemessage
