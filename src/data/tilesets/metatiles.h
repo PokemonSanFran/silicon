@@ -432,3 +432,9 @@ const u16 gMetatileAttributes_PorytilesManaged_Petarosa[] = INCBIN_U16("data/til
 
 const u16 gMetatiles_PorytilesManaged_Volcano[] = INCBIN_U16("data/tilesets/secondary/volcano/porytiles_bin/metatiles.bin");
 const u16 gMetatileAttributes_PorytilesManaged_Volcano[] = INCBIN_U16("data/tilesets/secondary/volcano/porytiles_bin/metatile_attributes.bin");
+
+const u16 gMetatiles_PorytilesManaged_Mermereza[] = INCBIN_U16("data/tilesets/secondary/mermereza/porytiles_bin/metatiles.bin");
+const u16 gMetatileAttributes_PorytilesManaged_Mermereza[] = INCBIN_U16("data/tilesets/secondary/mermereza/porytiles_bin/metatile_attributes.bin");
+
+const u16 gMetatiles_PorytilesManaged_Glavez[] = INCBIN_U16("data/tilesets/secondary/glavez/porytiles_bin/metatiles.bin");
+const u16 gMetatileAttributes_PorytilesManaged_Glavez[] = INCBIN_U16("data/tilesets/secondary/glavez/porytiles_bin/metatile_attributes.bin");

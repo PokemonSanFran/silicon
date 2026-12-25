@@ -535,11 +535,15 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PuaWalking;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PuaSurfing;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_KeiyingWalking;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagnusWalking;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_FrankWalking;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TalaWalking;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EleanorWalking;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NerieneWalking;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ShinzoWalking;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BaiyaFainted;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AdaoraFainted;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BaiyaFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TalaFieldMove;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Comrade_1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Comrade_2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Comrade_3;
@@ -557,6 +561,11 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Founder_1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Founder_2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Product_Manager_1;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Product_Manager_2;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CharlotteNormal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CharlotteFieldMove;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Trachy;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Shinji;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_AmiArgento;
 // End silicon
 // Begin Pokémon event objects
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PokeBall;
@@ -892,11 +901,15 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_PUA_SURFING] =            &gObjectEventGraphicsInfo_PuaSurfing,
     [OBJ_EVENT_GFX_KEIYING] =                  &gObjectEventGraphicsInfo_KeiyingWalking,
     [OBJ_EVENT_GFX_MAGNUS] =                   &gObjectEventGraphicsInfo_MagnusWalking,
+    [OBJ_EVENT_GFX_ELEANOR] =                   &gObjectEventGraphicsInfo_EleanorWalking,
+    [OBJ_EVENT_GFX_TALA] =                   &gObjectEventGraphicsInfo_TalaWalking,
+    [OBJ_EVENT_GFX_FRANK] =                   &gObjectEventGraphicsInfo_FrankWalking,
     [OBJ_EVENT_GFX_NERIENE] =                  &gObjectEventGraphicsInfo_NerieneWalking,
     [OBJ_EVENT_GFX_SHINZO] =                   &gObjectEventGraphicsInfo_ShinzoWalking,
     [OBJ_EVENT_GFX_BAIYA_FAINTED] =              &gObjectEventGraphicsInfo_BaiyaFainted,
     [OBJ_EVENT_GFX_ADAORA_FAINTED] =           &gObjectEventGraphicsInfo_AdaoraFainted,
     [OBJ_EVENT_GFX_BAIYA_FIELD_MOVE] =           &gObjectEventGraphicsInfo_BaiyaFieldMove,
+    [OBJ_EVENT_GFX_TALA_FIELD_MOVE] =           &gObjectEventGraphicsInfo_TalaFieldMove,
     // End silicon
     [OBJ_EVENT_GFX_LIGHT_SPRITE] =             &gObjectEventGraphicsInfo_BallLight,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
@@ -1063,6 +1076,11 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_FOUNDER_2] = &gObjectEventGraphicsInfo_Founder_2,
     [OBJ_EVENT_GFX_PRODUCT_MANAGER_1] = &gObjectEventGraphicsInfo_Product_Manager_1,
     [OBJ_EVENT_GFX_PRODUCT_MANAGER_2] = &gObjectEventGraphicsInfo_Product_Manager_2,
+    [OBJ_EVENT_GFX_CHARLOTTE] =               &gObjectEventGraphicsInfo_CharlotteNormal,
+    [OBJ_EVENT_GFX_CHARLOTTE_FIELD_MOVE] =               &gObjectEventGraphicsInfo_CharlotteFieldMove,
+    [OBJ_EVENT_GFX_TRACHY] =               &gObjectEventGraphicsInfo_Trachy,
+    [OBJ_EVENT_GFX_AMIARGENTO] =               &gObjectEventGraphicsInfo_AmiArgento,
+    [OBJ_EVENT_GFX_SHINJI] =               &gObjectEventGraphicsInfo_Shinji,
     // End silicon
 };
 

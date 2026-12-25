@@ -341,46 +341,39 @@ Serious Nature
 - Night Slash  
 - Trick Room  
 
-=== PARTNER_TALA ===
-Name: Tala
-Class: Leader
-Pic: Tala
-Gender: Male
-Music: Male
-Overworld Sprite: Tala
-
-Buneary
-Level: 1
-
 === PARTNER_AMIARGENTO ===
-Name: AmiArgento
-Class: Leader
-Pic: Ami
-Gender: Male
-Music: Male
-Overworld Sprite: AmiArgento
+Name: Ami Argento
+Class: Leader 
+Pic: AmiArgento
+Gender: Female 
+Music: Female 
 
-Buneary
-Level: 1
-
-=== PARTNER_FRANK ===
-Name: Frank
-Class: Leader
-Pic: Frank
-Gender: Male
-Music: Male
-Overworld Sprite: Frank
-
-Buneary
-Level: 1
+Porygon-Z @ Lagging Tail
+Level: 100
 
 === PARTNER_ELEANOR ===
 Name: Eleanor
-Class: Leader
-Pic: Eleanor
-Gender: Male
-Music: Male
-Overworld Sprite: Eleanor
+Pic: Eleanor 
+Gender: Female 
+Music: Female 
 
-Buneary
-Level: 1
+Swampert @ Swampertite
+Level: 100
+
+=== PARTNER_FRANK ===
+Name: Frank
+Pic: Frank 
+Gender: Male 
+Music: Male 
+
+Magmortar @ Firium Z  
+Level: 100
+
+=== PARTNER_TALA ===
+Name: Tala 
+Pic: Tala 
+Gender: Female 
+Music: Female 
+
+Pidgeot @ Pidgeotite
+Level: 100

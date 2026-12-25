@@ -1878,6 +1878,21 @@ const struct SpriteFrameImage gObjectEventPicTable_MagnusWalking[] =
     overworld_ascending_frames(gObjectEventPic_MagnusWalking,4,4),
 };
 
+const struct SpriteFrameImage gObjectEventPicTable_TalaWalking[] =
+{
+    overworld_ascending_frames(gObjectEventPic_TalaWalking,4,4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_FrankWalking[] =
+{
+    overworld_ascending_frames(gObjectEventPic_FrankWalking,4,4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_EleanorWalking[] =
+{
+    overworld_ascending_frames(gObjectEventPic_EleanorWalking,4,4),
+};
+
 const struct SpriteFrameImage gObjectEventPicTable_NerieneWalking[] =
 {
     overworld_ascending_frames(gObjectEventPic_NerieneWalking,4,4),
@@ -1973,6 +1988,33 @@ const struct SpriteFrameImage gObjectEventPicTable_Product_Manager_2[] =
 
 static const struct SpriteFrameImage sPicTable_Unknown[] = {
     obj_frame_tiles(gObjectEventPic_UnknownNormal),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_CharlotteNormal[] = {
+    overworld_ascending_frames(gObjectEventPic_CharlotteNormal,4,4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_CharlotteFieldMove[] =
+{
+    overworld_ascending_frames(gObjectEventPic_CharlotteFieldMove, 4, 4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_TalaFieldMove[] =
+{
+    overworld_ascending_frames(gObjectEventPic_TalaFieldMove, 4, 4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_Trachy[] = {
+    overworld_ascending_frames(gObjectEventPic_Trachy,4,4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_Shinji[] = {
+    overworld_ascending_frames(gObjectEventPic_Shinji,4,4),
+};
+
+const struct SpriteFrameImage gObjectEventPicTable_AmiArgento[] =
+{
+        overworld_ascending_frames(gObjectEventPic_AmiArgento,4,4),
 };
 // End silicon
 

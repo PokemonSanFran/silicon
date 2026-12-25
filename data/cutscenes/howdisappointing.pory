@@ -373,6 +373,7 @@ script HowDisappointing_MissionComplete_Dialogue
 	removeobject(LOCALID_LEAGUEOPS_CHIEF)
     fadescreenswapbuffers(FADE_FROM_BLACK)
     completequest(QUEST_HOWDISAPPOINTING)
+
     call(HowDisappointing_HandleDebrief_Dialogue)
 
     release
@@ -384,6 +385,7 @@ script HowDisappointing_MissionComplete_Dialogue
 
 script HowDisappointing_HandleDebrief_Dialogue
 {
+	playbgm(MUS_ENCOUNTER_KEI_YING,TRUE)
     specialvar(VAR_RESULT,GetFalseTimelineCompletion)
     switch(var(VAR_RESULT))
     {
@@ -399,6 +401,7 @@ script HowDisappointing_HandleDebrief_Dialogue
             call(HowDisappointing_Debrief_Dialogue)
     }
     closemessage
+	fadedefaultbgm
     return
 }
 
