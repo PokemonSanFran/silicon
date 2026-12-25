@@ -25,7 +25,7 @@ script FriendsForDinner_Intro_Dialogue
     lock
     startcutscene(JUMPPLAYER_FRIENDSFORDINNER)
 
-    playbgm(MUS_MT_PYRE,FALSE)
+    playbgm(MUS_ENCOUNTER_KEI_YING,FALSE)
 
     applymovement(KEIYING,Common_Movement_FaceRight)
     waitmovement(KEIYING)

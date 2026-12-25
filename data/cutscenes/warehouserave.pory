@@ -90,6 +90,7 @@ script WarehouseRave_Intro_Dialogue
         closemessage
 
         clearobjectflagfromlocalid(LOCALID_WAREHOUSE_KEI_YING)
+		playbgm(MUS_ENCOUNTER_KEI_YING,TRUE)
         addobject(LOCALID_WAREHOUSE_KEI_YING)
         applymovement(LOCALID_WAREHOUSE_KEI_YING, moves(walk_right * 4, step_end))
         waitmovement(0)
