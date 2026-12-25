@@ -2444,7 +2444,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BUG_CROSSING] =
     {
         .userId = BUZZR_USER_FLAGRANTSOLUTION50,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody mentions they noticed bugs were crossing Route 98 but weren't certain why"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLakeRiverNotRestored,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2453,7 +2453,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_ON_ROUTE] =
     {
         .userId = BUZZR_USER_PUFFYANXIETY56,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody asks if anybody else has noticed how many birds are around Route 98"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsScarecrowNotPlanted,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2462,7 +2462,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_LAKE_1] =
     {
         .userId = BUZZR_USER_MUDDLEDPENALTY25,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Oroland resident talks about how disguisting the water in Lake Wishassst is"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_RegularZap,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2471,7 +2471,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_LAKE_2] =
     {
         .userId = BUZZR_USER_EMBARRASSEDPAINTING55,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody says they saw floating whirlpools of trash in the lake"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_RegularZap,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2480,7 +2480,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_LOST_PET] =
     {
         .userId = BUZZR_USER_LATEPERMISSION37,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Lostpetowner asks if anybody has seen their lost Purugly"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLostPetNotFound,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2492,13 +2492,13 @@ const struct Zap gZaps[] =
         .content = COMPOUND_STRING(""),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLostPetNotFound,
-        .dislikeCount = COMPOUND_STRING(""),
+        .dislikeCount = COMPOUND_STRING("Lostpetowner is overjoyed that their pet Purugly came home"),
         .likeCount = COMPOUND_STRING(""),
     },
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_1] =
     {
         .userId = BUZZR_USER_NASTYSONG59,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Person talks about how good Route 98 looks now that the river is restored"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLakeRiverRestored,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2507,7 +2507,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_2] =
     {
         .userId = BUZZR_USER_TALENTEDFINDING38,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Person exclaims about being shocked to see the river suddenly restored"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLakeRiverRestored,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2516,7 +2516,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_RIVER_FIXED_3] =
     {
         .userId = BUZZR_USER_REMARKABLEFISHING6,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody talks about how much easier it is to get to the Oroland Coliseum now that the river is restored"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsLakeRiverRestored,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2525,7 +2525,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BUGS_RIVERBANK] =
     {
         .userId = BUZZR_USER_PASTLADY30,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Mention that a lot of Bug-type Pokemon are on the coast on Route 98 but doesn't know why"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_AreBugsOnRiverBank,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2534,7 +2534,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_FINISHED] =
     {
         .userId = BUZZR_USER_IRATESCENE12,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Scarecrowmaker exclaims that their magnus opus is finally complete"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_AreBugsOnRiverBank,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2543,7 +2543,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANTED] =
     {
         .userId = BUZZR_USER_GODLYBASIS4,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody noticed the scarecrow on Route 99 and thinks it looks super cool"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_IsScarecrowPlanted,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2552,7 +2552,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_HODOU_1] =
     {
         .userId = BUZZR_USER_WANDERINGAPPEARANCE82,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody freaks out about the how the birds have decended on Hodou City and have taken over the city"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_AreBirdsInHodou,
         .dislikeCount = COMPOUND_STRING(""),
@@ -2561,7 +2561,7 @@ const struct Zap gZaps[] =
     [ZAP_QUEST_ECOSYSTEMIMPACTSTUDY_BIRDS_HODOU_2] =
     {
         .userId = BUZZR_USER_BROKENCHAPTER59,
-        .content = COMPOUND_STRING(""),
+        .content = COMPOUND_STRING("Somebody asks where all the birds suddenly came from and talks about how it has impacted their day"),
         .isPrivate = FALSE,
         .criteria = ZapCriteria_AreBirdsInHodou,
         .dislikeCount = COMPOUND_STRING(""),

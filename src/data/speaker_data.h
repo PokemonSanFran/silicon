@@ -3370,7 +3370,7 @@ static const struct SpeakerData sSpeakerData[NUM_SPEAKERS] =
     },
     [SPEAKER_LOST_PET_OWNER] =
     {
-        .name = COMPOUND_STRING("Lostcatowner"),
+        .name = COMPOUND_STRING("Lostpetowner"),
         .title = COMPOUND_STRING(""),
         .gender = MALE,
         .speakerIcon = SPEAKER_ICON_BLAINE,
