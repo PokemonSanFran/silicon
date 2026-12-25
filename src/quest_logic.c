@@ -7260,12 +7260,22 @@ void Script_ShouldPlayBaiyaKnowledgeCutscene(void)
 }
 
 // ***********************************************************************
+// Quest: Whirlpool Ferry
+// ***********************************************************************
+
+void DebugQuest_WhirlpoolFerry(void)
+{
+    QuestMenu_ScriptSetComplete(QUEST_HANG20);
+    QuestMenu_ScriptSetComplete(QUEST_WHIRLPOOLFERRY);
+}
+
+// ***********************************************************************
 // Quest: Ecosystem Impact Study
 // ***********************************************************************
 
-void DebugQuest_EcosystemImpactStudy(u8 state)
+void Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward(void)
 {
-    return;
+    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_ECOSYSTEMIMPACTSTUDY);
 }
 
 u32 Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
@@ -7273,9 +7283,72 @@ u32 Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
     return Quest_Generic_CountRemainingSubquests(QUEST_ECOSYSTEMIMPACTSTUDY);
 }
 
-void Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward(void)
+void Script_Quest_EcosystemImpactStudy_CountRemainingSubquests(void)
 {
-    Quest_Generic_CountRemainingSubquestsTryProgressReward(QUEST_ECOSYSTEMIMPACTSTUDY);
+    gSpecialVar_Result = Quest_Generic_CountRemainingSubquests(QUEST_ECOSYSTEMIMPACTSTUDY);
+}
+
+void DebugQuest_EcosystemImpactStudy(u8 state)
+{
+    switch (state)
+    {
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_NOT_STARTED:
+            FlagSet(FLAG_SYS_STARTER_APPS_GET);
+            JumpPlayerTo_OffYouGo_Phone(JUMP_DEBUG);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_STARTED:
+            QuestMenu_ScriptSetActive(QUEST_ECOSYSTEMIMPACTSTUDY);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_1:
+            DebugQuest_WhirlpoolFerry();
+            FlagSet(FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_A);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_2:
+            FlagSet(FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_B);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_3:
+            FlagSet(FLAG_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_C);
+            QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_SET_COMPLETED, SUB_QUEST_1);
+            Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_GIVEN_BEFORE:
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_GIVEN_AFTER:
+            AddBagItem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANT_BEFORE:
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANT_AFTER:
+            RemoveBagItem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW,1);
+            QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_SET_COMPLETED, SUB_QUEST_2);
+            Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_BEFORE:
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_ONCE:
+            VarSet(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_1);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_TWICE:
+            VarSet(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_2);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_THRICE:
+            VarSet(VAR_DIMU_STATE,DIMU_QUEST_PROGRESS_TALKED_PET_3);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_BATTLE_BEFORE:
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_BATTLE_AFTER:
+            GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_QUEST_ECOSYSTEMIMPACTSTUDY_PET), FLAG_SET_SEEN);
+            QuestMenu_GetSetSubquestState(QUEST_ECOSYSTEMIMPACTSTUDY, FLAG_SET_COMPLETED, SUB_QUEST_3);
+            Quest_EcosystemImpactStudy_CountRemainingSubquestsTryProgressReward();
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD:
+            QuestMenu_ScriptSetReward(QUEST_ECOSYSTEMIMPACTSTUDY);
+            break;
+        case STATE_QUEST_ECOSYSTEMIMPACTSTUDY_COMPLETE:
+            AddBagItem(ITEM_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD,1);
+            QuestMenu_ScriptSetComplete(QUEST_ECOSYSTEMIMPACTSTUDY);
+            break;
+    }
 }
 
 static const u16 trashFlagList[] =
