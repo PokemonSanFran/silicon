@@ -5696,9 +5696,131 @@ const struct SideQuest sSideQuests[QUEST_COUNT] =
         .numSubquests = QUEST_ECOSYSTEMIMPACTSTUDY_SUB_COUNT,
         .states =
         {
-            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_NOT_STARTED]  =
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_NOT_STARTED] =
             {
                 .name = COMPOUND_STRING("Not Started"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),
+                .warpId = WARP_ID_HALERBA_CITY_TO_GYM,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_STARTED] =
+            {
+                .name = COMPOUND_STRING("Started"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),
+                .warpId = WARP_ID_HALERBA_CITY_TO_GYM,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_1] =
+            {
+                .name = COMPOUND_STRING("Trash Cleared 1"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_A),
+                .x = 19,
+                .y = 44,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_2] =
+            {
+                .name = COMPOUND_STRING("Trash Cleared 2"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_A),
+                .x = 19,
+                .y = 44,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_TRASH_CLEARED_3] =
+            {
+                .name = COMPOUND_STRING("Trash Cleared 3"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B1),
+                .x = 64,
+                .y = 12,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_GIVEN_BEFORE] =
+            {
+                .name = COMPOUND_STRING("Scarecrow Given Before"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B3),
+                .warpId = WARP_ID_SCARECROWMAKER_HOUSE_TO_ROUTE_99_LEFT,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_GIVEN_AFTER] =
+            {
+                .name = COMPOUND_STRING("Scarecrow Given After"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B3),
+                .warpId = WARP_ID_SCARECROWMAKER_HOUSE_TO_ROUTE_99_LEFT,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANT_BEFORE] =
+            {
+                .name = COMPOUND_STRING("Scarecrow Plant Before"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B2),
+                .x = 8,
+                .y = 37,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_SCARECROW_PLANT_AFTER] =
+            {
+                .name = COMPOUND_STRING("Scarecrow Plant After"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_B2),
+                .x = 8,
+                .y = 37,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_BEFORE] =
+            {
+                .name = COMPOUND_STRING("Pet Interact Before"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C1),
+                .warpId = WARP_ID_HODOU_TO_CENTER,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_ONCE] =
+            {
+                .name = COMPOUND_STRING("Pet Interact Once"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2),
+                .x = 9,
+                .y = 94,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_TWICE] =
+            {
+                .name = COMPOUND_STRING("Pet Interact Twice"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2),
+                .x = 12,
+                .y = 81,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_INTERACT_THRICE] =
+            {
+                .name = COMPOUND_STRING("Pet Interact Thrice"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2),
+                .x = 13,
+                .y = 42,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_BATTLE_BEFORE] =
+            {
+                .name = COMPOUND_STRING("Pet Battle Before"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2),
+                .x = 5,
+                .y = 24,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_PET_BATTLE_AFTER] =
+            {
+                .name = COMPOUND_STRING("Pet Battle After"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_C2),
+                .x = 9,
+                .y = 4,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_REWARD] =
+            {
+                .name = COMPOUND_STRING("Reward"),
+                .setupFunc = DebugQuest_EcosystemImpactStudy,
+                side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),
+                .warpId = WARP_ID_HALERBA_CITY_TO_GYM,
+            },
+            [STATE_QUEST_ECOSYSTEMIMPACTSTUDY_COMPLETE] =
+            {
+                .name = COMPOUND_STRING("Complete"),
                 .setupFunc = DebugQuest_EcosystemImpactStudy,
                 side_quest_map(MAP_QUEST_ECOSYSTEMIMPACTSTUDY_ORIGIN),
                 .warpId = WARP_ID_HALERBA_CITY_TO_GYM,
