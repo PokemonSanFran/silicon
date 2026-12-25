@@ -88,7 +88,7 @@ script EcosystemImpactStudy_Script_InteractDimu
 script EcosystemImpactStudy_Dialogue_StartQuest
 {
     msgbox(format("Dimu greets the player. Dimu talks about how much... work they have to do. This work is absolutely some ecoterrorism, but she doesn't want to reveal this."),,SPEAKER_DIMU)
-    callnative(Quest_EcosystemImpactStudy_CountRemainingSubquests)
+    callnative(Script_Quest_EcosystemImpactStudy_CountRemainingSubquests)
     switch (var(VAR_RESULT))
     {
         case 3:
@@ -115,7 +115,7 @@ script EcosystemImpactStudy_Dialogue_StartQuest
 
 script EcosystemImpactStudy_Dialogue_Active
 {
-    callnative(Quest_EcosystemImpactStudy_CountRemainingSubquests)
+    callnative(Script_Quest_EcosystemImpactStudy_CountRemainingSubquests)
     switch (var(VAR_RESULT))
     {
         case 3: goto(EcosystemImpactStudy_Dialogue_DiscussLake)
