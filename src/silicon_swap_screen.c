@@ -19,6 +19,7 @@
 #include "menu_helpers.h"
 #include "move.h"
 #include "overworld.h"
+#include "item.h" // DEBUG ONLY
 #include "palette.h"
 #include "pokemon_icon.h"
 #include "random.h"
@@ -72,9 +73,12 @@ static enum SiliconSwapStates SiliconSwap_GetCurrentState(void);
 static void SiliconSwap_ZeroChosenPokemon(void);
 static void SiliconSwap_LoadChosenPokemon(void);
 static void SiliconSwap_GeneratePokemonForReset(void);
-static u32 SiliconSwap_GetXYFromPosition(u32 position, u32 axis);
+static u32 SiliconSwap_GetCursorXYFromPosition(u32 position, u32 axis);
 static enum BattleSide SiliconSwap_GetSideFromCursor(void);
 static void SiliconSwap_CreatePlayerCursorSprite(void);
+static void SiliconSwap_DisplayActualMon(u32 index);
+static u32 SiliconSwap_GetMonXYFromPosition(u32 position, u32 axis);
+static void SiliconSwap_DisplayAllActualMons(void);
 
 struct SiliconSwapState *sSiliconSwapState = NULL;
 static u8 *sBgTilemapBuffer[BG_SILICONSWAP_COUNT] = {NULL};
@@ -117,24 +121,24 @@ static const u8 conventionSwapMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTI
 
 static const u8 conventionResetMonIconCoordinates[SILICONSWAP_RESET_MON_COUNT][AXIS_COUNT] =
 {
-    [0]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [1]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [2]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [3]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [4]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [5]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [6]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [7]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [8]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [9]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [10]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [11]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [12]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [13]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [14]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [15]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [16]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
-    [17]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [0]  = {[AXIS_X] = 1+16,  [AXIS_Y] = 12+16},
+    [1]  = {[AXIS_X] = 42+16,  [AXIS_Y] = 12+16},
+    [2]  = {[AXIS_X] = 83+16,  [AXIS_Y] = 12+16},
+    [3]  = {[AXIS_X] = 124+16,  [AXIS_Y] = 12+16},
+    [4]  = {[AXIS_X] = 165+16,  [AXIS_Y] = 12+16},
+    [5]  = {[AXIS_X] = 206+16,  [AXIS_Y] = 12+16},
+    [6]  = {[AXIS_X] = 1+16,  [AXIS_Y] = 53+16},
+    [7]  = {[AXIS_X] = 42+16,  [AXIS_Y] = 53+16},
+    [8]  = {[AXIS_X] = 83+16,  [AXIS_Y] = 53+16},
+    [9]  = {[AXIS_X] = 124+16,  [AXIS_Y] = 53+16},
+    [10]  = {[AXIS_X] = 165+16,  [AXIS_Y] = 53+16},
+    [11]  = {[AXIS_X] = 206+16,  [AXIS_Y] = 53+16},
+    [12]  = {[AXIS_X] = 1+16,  [AXIS_Y] = 94+16},
+    [13]  = {[AXIS_X] = 42+16,  [AXIS_Y] = 94+16},
+    [14]  = {[AXIS_X] = 83+16,  [AXIS_Y] = 94+16},
+    [15]  = {[AXIS_X] = 124+16,  [AXIS_Y] = 94+16},
+    [16]  = {[AXIS_X] = 165+16,  [AXIS_Y] = 94+16},
+    [17]  = {[AXIS_X] = 206+16,  [AXIS_Y] = 94+16},
 };
 
 static const struct BgTemplate sSiliconSwapBgTemplates[] =
@@ -480,6 +484,7 @@ void SiliconSwap_SetupCallback(void)
             break;
         case SILICONSWAP_SETUP_CALLBACK_LOAD_SPRITES:
             SiliconSwap_CreatePlayerCursorSprite();
+            SiliconSwap_DisplayAllActualMons();
             gMain.state++;
             break;
         case SILICONSWAP_SETUP_CALLBACK_PRINT_TEXT:
@@ -671,44 +676,45 @@ static void SiliconSwap_ZeroChosenPokemon(void)
 
 static void SiliconSwap_GeneratePokemonForReset(void)
 {
-    u32 i = 0, j = 0;
+    u32 completeMons = 0, oldMonIndex = 0;
     u32 otID = Random32();
-    while (i != SILICONSWAP_RESET_MON_COUNT)
-    {
-        u32 monId = RandomUniform(RNG_RANDOM_SILICON_FRONTIER_MON,0,SILICON_FRONTIER_MON_COUNT);
 
-        for (j = 0; j < i; j++)
+    while (completeMons != SILICONSWAP_RESET_MON_COUNT)
+    {
+        enum SiliconFrontierMonIds monId = RandomUniform(RNG_RANDOM_SILICON_FRONTIER_MON,0,SILICON_FRONTIER_MON_COUNT);
+        enum Species potentialSpecies = gSiliconFrontierMons[monId].species;
+        enum Item potentialItem = gSiliconFrontierMons[monId].heldItem;
+        //DebugPrintf("monId %d | %S (%d) | %S (%d)",monId,GetSpeciesName(potentialSpecies),potentialSpecies,GetItemName(potentialItem),potentialItem);
+
+        for (oldMonIndex = 0; oldMonIndex < SILICONSWAP_RESET_MON_COUNT; oldMonIndex++)
         {
-            for (u32 k = 0; k < SILICONSWAP_RESET_MON_COUNT; k++)
-            {
-                if (GetMonData(&sSiliconSwapState->actualMons[k], MON_DATA_SPECIES) == gSiliconFrontierMons[monId].species)
-                    break;
-            }
+            enum Species checkSpecies = GetMonData(&sSiliconSwapState->actualMons[oldMonIndex],MON_DATA_SPECIES);
+            enum Item checkItem = GetMonData(&sSiliconSwapState->actualMons[oldMonIndex],MON_DATA_HELD_ITEM);
+
+            //DebugPrintf("oldMonIndex %d | %S (%d) | %S (%d)",oldMonIndex,GetSpeciesName(checkSpecies),checkSpecies,GetItemName(checkItem),checkItem);
+            //DebugPrintf("species compare potential %d vs check %d",potentialSpecies,checkSpecies);
+
+            if (checkSpecies == potentialSpecies)
+                break;
+
+            if (checkItem == potentialItem)
+                break;
         }
 
-        if (j != i)
+        if (oldMonIndex != SILICONSWAP_RESET_MON_COUNT)
             continue;
 
-        for (j = 0; j < i; j++)
-        {
-            for (u32 k = 0; k < SILICONSWAP_RESET_MON_COUNT; k++)
-            {
-                if (GetMonData(&sSiliconSwapState->actualMons[k], MON_DATA_HELD_ITEM) == gSiliconFrontierMons[monId].heldItem)
-                    break;
-            }
-        }
-
-        CreateFacilityMon(&gSiliconFrontierMons[monId], SILICON_FRONTIER_LEVEL, MAX_PER_STAT_IVS, otID, 0, &sSiliconSwapState->actualMons[i]);
-
-        i++;
+        //DebugPrintf("create Mon %d in slot %d",monId,completeMons);
+        CreateFacilityMon(&gSiliconFrontierMons[monId], SILICON_FRONTIER_LEVEL, MAX_PER_STAT_IVS, otID, 0, &sSiliconSwapState->actualMons[completeMons]);
+        completeMons++;
     }
 }
 
 static void SpriteCB_Cursor(struct Sprite* sprite)
 {
     u32 position = SiliconSwap_GetCursorPosition();
-    sprite->x = SiliconSwap_GetXYFromPosition(position,AXIS_X);
-    sprite->y = SiliconSwap_GetXYFromPosition(position,AXIS_Y);
+    sprite->x = SiliconSwap_GetCursorXYFromPosition(position,AXIS_X);
+    sprite->y = SiliconSwap_GetCursorXYFromPosition(position,AXIS_Y);
 }
 
 static void SiliconSwap_CreatePlayerCursorSprite(void)
@@ -741,7 +747,7 @@ static enum BattleSide SiliconSwap_GetSideFromCursor(void)
         return B_SIDE_OPPONENT;
 }
 
-static u32 SiliconSwap_GetXYFromPosition(u32 position, u32 axis)
+static u32 SiliconSwap_GetCursorXYFromPosition(u32 position, u32 axis)
 {
     enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE : SILICONSWAP_STATE_BATTLE_MESSAGE;
 
@@ -755,4 +761,25 @@ static u32 SiliconSwap_GetXYFromPosition(u32 position, u32 axis)
         position -= 3;
 
     return conventionSwapMonIconCoordinates[side][challengeType][position][axis];
+}
+
+static void SiliconSwap_DisplayAllActualMons(void)
+{
+    for (u32 index = 0; index < SILICONSWAP_RESET_MON_COUNT; index++)
+        SiliconSwap_DisplayActualMon(index);
+}
+
+static void SiliconSwap_DisplayActualMon(u32 index)
+{
+    u32 species = GetMonData(&sSiliconSwapState->actualMons[index], MON_DATA_SPECIES);
+    u32 x = SiliconSwap_GetMonXYFromPosition(index, AXIS_X);
+    u32 y = SiliconSwap_GetMonXYFromPosition(index, AXIS_Y);
+    u32 spriteId = CreateMonIcon(species,SpriteCB_MonIcon,x,y,0,0);
+    SiliconSwap_SaveSpriteId(SILICONSWAP_SPRITEID_MON_0 + index,spriteId);
+}
+
+static u32 SiliconSwap_GetMonXYFromPosition(u32 position, u32 axis)
+{
+    return conventionResetMonIconCoordinates[position][axis];
+    return SiliconSwap_GetCursorXYFromPosition(position,axis);
 }
