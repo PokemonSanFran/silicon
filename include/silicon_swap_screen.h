@@ -3,10 +3,11 @@
 
 struct SiliconSwapState
 {
-    void* savedCallback;
-    u8 position;
-    u8 spriteId[SILICONSWAP_SPRITEID_COUNT];
-    enum SiliconSwapStates currentState;
+  void* savedCallback;
+  u8 position;
+  u8 spriteId[SILICONSWAP_SPRITEID_COUNT];
+  enum SiliconSwapStates currentState;
+  struct Pokemon actualMons[SILICONSWAP_RESET_MON_COUNT];
 };
 
 struct SiliconSwapSpriteSheet

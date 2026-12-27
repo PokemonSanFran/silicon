@@ -6,6 +6,7 @@
 #include "constants/battle.h"
 #include "constants/battle_partner.h"
 #include "constants/nameplate.h"
+
 u16 SiliconFrontier_GetTrainerClass(enum SiliconFrontierTrainerIds trainerId);
 const u8* SiliconFrontier_GetTrainerName(enum SiliconFrontierTrainerIds trainerId);
 const u8* SiliconFrontier_GetBattleText(enum SiliconFrontierSpeechStrings stringId, enum SiliconFrontierTrainerIds trainerId);

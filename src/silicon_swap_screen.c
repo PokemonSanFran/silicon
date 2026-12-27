@@ -1,39 +1,42 @@
 #include "global.h"
-#include "event_data.h"
-#include "frontier_pass.h"
-#include "dma3.h"
-#include "text_window.h"
-#include "string_util.h"
-#include "scanline_effect.h"
-#include "overworld.h"
-#include "constants/songs.h"
-#include "pokemon_icon.h"
-#include "sound.h"
-#include "move.h"
-#include "constants/rgb.h"
-#include "malloc.h"
-#include "menu_helpers.h"
-#include "menu.h"
-#include "palette.h"
-#include "bg.h"
-#include "constants/battle_move_effects.h"
 #include "constants/battle.h"
-#include "frontier_util.h"
-#include "battle_frontier.h"
-#include "constants/characters.h"
-#include "constants/battle_frontier.h"
 #include "constants/battle_factory.h"
+#include "constants/battle_frontier.h"
+#include "constants/battle_move_effects.h"
+#include "constants/characters.h"
+#include "constants/rgb.h"
 #include "constants/silicon_factory.h"
 #include "constants/silicon_swap_screen.h"
-#include "silicon_swap_screen.h"
+#include "constants/songs.h"
+#include "battle_frontier.h"
+#include "bg.h"
+#include "dma3.h"
+#include "event_data.h"
+#include "frontier_pass.h"
+#include "frontier_util.h"
+#include "malloc.h"
+#include "menu.h"
+#include "menu_helpers.h"
+#include "move.h"
+#include "overworld.h"
+#include "palette.h"
+#include "pokemon_icon.h"
+#include "random.h"
+#include "scanline_effect.h"
 #include "silicon_battle_frontier.h"
-#include "silicon_frontier_accessors.h"
 #include "silicon_factory.h"
+#include "silicon_frontier_accessors.h"
+#include "silicon_swap_screen.h"
+#include "sound.h"
+#include "string_util.h"
+#include "text_window.h"
+
+extern const struct TrainerMon gSiliconFrontierMons[SILICON_FRONTIER_MON_COUNT];
 
 static void SiliconSwap_VBlankCB(void);
 static void SiliconSwap_MainCB(void);
 static bool8 SiliconSwap_InitalizeBackgrounds(void);
-static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback);
+static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback, enum SiliconSwapStates initalState);
 static bool8 AllocZeroedTilemapBuffers(void);
 static void FreeSpritePalettesResetSpriteData(void);
 static void HandleAndShowBgs(void);
@@ -53,7 +56,7 @@ static void SiliconSwap_FreeBackgrounds(void);
 void Task_SiliconSwap_Init(u8 taskId);
 static bool8 SiliconSwap_AllocateStructs(void);
 void SiliconSwap_SetupCallback(void);
-static void SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics(void);
+static void SiliconSwap_InitializeBackgroundsAndLoadGraphics(void);
 static void SiliconSwap_CreateHandleTask(void);
 static void SiliconSwap_ResetAllSpriteIds(void);
 static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id);
@@ -64,11 +67,19 @@ static void Task_HandleInput(u8 taskId);
 static void DisplayHelpBar(enum SiliconSwapWindows windowId);
 static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId);
 static void SiliconSwap_MoveCursor(s32 direction);
+static void SiliconSwap_SetCurrentState(enum SiliconSwapStates state);
+static enum SiliconSwapStates SiliconSwap_GetCurrentState(void);
+static void SiliconSwap_ZeroChosenPokemon(void);
+static void SiliconSwap_LoadChosenPokemon(void);
+static void SiliconSwap_GeneratePokemonForReset(void);
+static u32 SiliconSwap_GetXYFromPosition(u32 position, u32 axis);
+static enum BattleSide SiliconSwap_GetSideFromCursor(void);
+static void SiliconSwap_CreatePlayerCursorSprite(void);
 
 struct SiliconSwapState *sSiliconSwapState = NULL;
 static u8 *sBgTilemapBuffer[BG_SILICONSWAP_COUNT] = {NULL};
 
-static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTIER_PARTY_SIZE][AXIS_COUNT] = 
+static const u8 conventionSwapMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTIER_PARTY_SIZE][AXIS_COUNT] = 
 {
     [B_SIDE_PLAYER] =
     {
@@ -102,6 +113,28 @@ static const u8 conventionMonIconCoordinates[NUM_BATTLE_SIDES][3][MAX_FRONTIER_P
             [3]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
         },
     }
+};
+
+static const u8 conventionResetMonIconCoordinates[SILICONSWAP_RESET_MON_COUNT][AXIS_COUNT] =
+{
+    [0]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [1]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [2]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [3]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [4]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [5]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [6]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [7]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [8]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [9]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [10]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [11]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [12]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [13]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [14]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [15]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [16]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
+    [17]  = {[AXIS_X] = 0,  [AXIS_Y] = 0},
 };
 
 static const struct BgTemplate sSiliconSwapBgTemplates[] =
@@ -138,16 +171,16 @@ static const struct BgTemplate sSiliconSwapBgTemplates[] =
 
 static const struct SiliconSwapSpriteSheet sSiliconSwapSpriteSheets[SILICONSWAP_SPRITEID_COUNT] =
 {
-    [0] =
+    [SILICONSWAP_SPRITEID_CURSOR_PLAYER] =
     {
         {
-            .data = (const u16[])INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/completion.4bpp"),
-            .size = TILE_OFFSET_4BPP(4),
-            .tag = 0,
+            .data = (const u16[])INCBIN_U16("graphics/ui_menus/glass/trainer/cursors/mon.4bpp"),
+            .size = TILE_OFFSET_4BPP(16),
+            .tag = SILICONSWAP_SPRITETAG_CURSOR,
         },
         {
-            .data = (const u16[])INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/completion.gbapal"),
-            .tag = 0,
+            .data = (const u16[])INCBIN_U16("graphics/ui_menus/glass/trainer/cursors/mon.gbapal"),
+            .tag = SILICONSWAP_PALTAG_CURSOR,
         },
     },
 };
@@ -178,6 +211,9 @@ static const struct {
         .tilemap = (const u32[])INCBIN_U32("graphics/ui_menus/silicon_frontier/convention/background.bin.smolTM"),
     },
 };
+
+static const u16 siliconSwapPalettesText[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/palettes/text.gbapal");
+static const u16 siliconSwapPalettesInterface[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/background.gbapal");
 
 static const struct WindowTemplate sSiliconSwapWindows[] =
 {
@@ -235,8 +271,7 @@ static void SiliconSwap_MainCB(void)
 
 static bool8 SiliconSwap_InitalizeBackgrounds(void)
 {
-    ResetAllBgsCoordinatesAndBgCntRegs();
-
+    ResetGpuRegsAndBgs();
     if (!AllocZeroedTilemapBuffers())
         return FALSE;
 
@@ -277,8 +312,6 @@ static void SetScheduleBgs(enum SiliconSwapBackgrounds backgroundId)
     ScheduleBgCopyTilemapToVram(backgroundId);
 }
 
-static const u16 siliconSwapPalettesText[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/palettes/text.gbapal");
-
 static bool8 AreTilesOrTilemapEmpty(enum SiliconSwapBackgrounds backgroundId)
 {
     return (sSiliconSwap_BackgroundGraphics[backgroundId].tiles == NULL || sSiliconSwap_BackgroundGraphics[backgroundId].tilemap== NULL);
@@ -318,6 +351,7 @@ static void LoadSiliconSwapPalettes(void)
 {
     LoadMonIconPalettes();
     LoadPalette(siliconSwapPalettesText, SILICONSWAP_PALETTE_TEXT_SLOT, PLTT_SIZE_4BPP);
+    LoadPalette(siliconSwapPalettesInterface, SILICONSWAP_PALETTE_INTERFACE_SLOT, PLTT_SIZE_4BPP);
 }
 
 static void PlaySoundStartFadeQuitApp(u8 taskId)
@@ -367,23 +401,33 @@ static void SiliconSwap_FreeBackgrounds(void)
             TRY_FREE_AND_SET_NULL(sBgTilemapBuffer[backgroundId]);
 }
 
+void SiliconSwap_Init(void)
+{
+    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    CreateTask(Task_SiliconSwap_Init, 0);
+}
+
 void Task_SiliconSwap_Init(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
 
     CleanupOverworldWindowsAndTilemaps();
-    SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI);
+
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE : SILICONSWAP_STATE_BATTLE_MESSAGE;
+    initalState = SILICONSWAP_STATE_RESET_MESSAGE;
+    SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI,initalState);
     DestroyTask(taskId);
 }
 
-static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback)
+static void SiliconSwap_InitializeAndSaveCallback(MainCallback callback, enum SiliconSwapStates initalState)
 {
     if (SiliconSwap_AllocateStructs())
     {
         SetMainCallback2(callback);
         return;
     }
+    SiliconSwap_SetCurrentState(initalState);
     SetMainCallback2(SiliconSwap_SetupCallback);
 }
 
@@ -399,32 +443,50 @@ void SiliconSwap_SetupCallback(void)
 {
     switch (gMain.state)
     {
-        case 0:
+        case SILICONSWAP_SETUP_CALLBACK_GFX_1:
             ResetGpuRegsAndBgs();
             DmaClearLarge16(3, (void *)VRAM, VRAM_SIZE, 0x1000);
             SetVBlankHBlankCallbacksToNull();
             ClearScheduledBgCopiesToVram();
             gMain.state++;
             break;
-        case 1:
+        case SILICONSWAP_SETUP_CALLBACK_GFX_2:
             ScanlineEffect_Stop();
             ResetPaletteFade();
             ResetTasks();
             FreeSpritePalettesResetSpriteData();
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_LOAD_INITAL_DATA:
             SiliconSwap_ResetAllSpriteIds();
+            SiliconSwap_ZeroChosenPokemon();
             gMain.state++;
             break;
-        case 2:
-            SiliconSwap_SetCursorPosition(0);
-            SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics();
-            gMain.state++;
-            break;
-        case 3:
+        case SILICONSWAP_SETUP_CALLBACK_LOAD_WIN_BG:
+            SiliconSwap_InitializeBackgroundsAndLoadGraphics();
             SiliconSwap_InitWindows();
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_LOAD_TARGET_POKEMON:
+            SiliconSwap_LoadChosenPokemon();
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_LOAD_PLAYER_POKEMON:
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_CURSOR:
+            SiliconSwap_SetCursorPosition(0);
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_LOAD_SPRITES:
+            SiliconSwap_CreatePlayerCursorSprite();
+            gMain.state++;
+            break;
+        case SILICONSWAP_SETUP_CALLBACK_PRINT_TEXT:
             DisplayHelpBar(WIN_SILICONSWAP_HELP_BAR);
             gMain.state++;
             break;
-        case 4:
+        case SILICONSWAP_SETUP_CALLBACK_START_CONTROL_TASK:
             SiliconSwap_CreateHandleTask();
             BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             SetVBlankCallback(SiliconSwap_VBlankCB);
@@ -433,7 +495,7 @@ void SiliconSwap_SetupCallback(void)
     }
 }
 
-static void SiliconSwap_InitializeBackgroundsAndLoadBackgroundGraphics(void)
+static void SiliconSwap_InitializeBackgroundsAndLoadGraphics(void)
 {
     if (SiliconSwap_InitalizeBackgrounds())
         LoadGraphics();
@@ -583,3 +645,114 @@ static void ClearWindowCopyToVram(u32 windowId)
     CopyWindowToVram(windowId, COPYWIN_FULL);
 }
 
+static enum SiliconSwapStates SiliconSwap_GetCurrentState(void)
+{
+    return sSiliconSwapState->currentState;
+}
+
+static void SiliconSwap_SetCurrentState(enum SiliconSwapStates state)
+{
+    sSiliconSwapState->currentState = state;
+}
+
+static void SiliconSwap_LoadChosenPokemon(void)
+{
+    enum SiliconSwapStates state = SiliconSwap_GetCurrentState();
+
+    if (state == SILICONSWAP_STATE_RESET_MESSAGE)
+        SiliconSwap_GeneratePokemonForReset();
+}
+
+static void SiliconSwap_ZeroChosenPokemon(void)
+{
+    for (u32 position = 0; position < SILICONSWAP_RESET_MON_COUNT; position++)
+        ZeroMonData(&sSiliconSwapState->actualMons[position]);
+}
+
+static void SiliconSwap_GeneratePokemonForReset(void)
+{
+    u32 i = 0, j = 0;
+    u32 otID = Random32();
+    while (i != SILICONSWAP_RESET_MON_COUNT)
+    {
+        u32 monId = RandomUniform(RNG_RANDOM_SILICON_FRONTIER_MON,0,SILICON_FRONTIER_MON_COUNT);
+
+        for (j = 0; j < i; j++)
+        {
+            for (u32 k = 0; k < SILICONSWAP_RESET_MON_COUNT; k++)
+            {
+                if (GetMonData(&sSiliconSwapState->actualMons[k], MON_DATA_SPECIES) == gSiliconFrontierMons[monId].species)
+                    break;
+            }
+        }
+
+        if (j != i)
+            continue;
+
+        for (j = 0; j < i; j++)
+        {
+            for (u32 k = 0; k < SILICONSWAP_RESET_MON_COUNT; k++)
+            {
+                if (GetMonData(&sSiliconSwapState->actualMons[k], MON_DATA_HELD_ITEM) == gSiliconFrontierMons[monId].heldItem)
+                    break;
+            }
+        }
+
+        CreateFacilityMon(&gSiliconFrontierMons[monId], SILICON_FRONTIER_LEVEL, MAX_PER_STAT_IVS, otID, 0, &sSiliconSwapState->actualMons[i]);
+
+        i++;
+    }
+}
+
+static void SpriteCB_Cursor(struct Sprite* sprite)
+{
+    u32 position = SiliconSwap_GetCursorPosition();
+    sprite->x = SiliconSwap_GetXYFromPosition(position,AXIS_X);
+    sprite->y = SiliconSwap_GetXYFromPosition(position,AXIS_Y);
+}
+
+static void SiliconSwap_CreatePlayerCursorSprite(void)
+{
+    struct SpriteTemplate TempSpriteTemplate = gDummySpriteTemplate;
+
+    TempSpriteTemplate.tileTag = SILICONSWAP_SPRITETAG_CURSOR;
+    TempSpriteTemplate.paletteTag = SILICONSWAP_PALTAG_CURSOR;
+    TempSpriteTemplate.callback = SpriteCB_Cursor;
+
+    u32 x = 0;
+    u32 y = 0;
+    u32 spriteId = CreateSprite(&TempSpriteTemplate, x, y, 0);
+
+    gSprites[spriteId].oam.shape = SPRITE_SHAPE(32x32);
+    gSprites[spriteId].oam.size = SPRITE_SIZE(32x32);
+    gSprites[spriteId].oam.priority = 0;
+    gSprites[spriteId].subpriority = 0;
+    gSprites[spriteId].invisible = FALSE;
+    SiliconSwap_SaveSpriteId(SILICONSWAP_SPRITEID_CURSOR_PLAYER,spriteId);
+}
+
+static enum BattleSide SiliconSwap_GetSideFromCursor(void)
+{
+    u32 position = SiliconSwap_GetCursorPosition();
+
+    if (position < MAX_FRONTIER_PARTY_SIZE)
+        return B_SIDE_PLAYER;
+    else
+        return B_SIDE_OPPONENT;
+}
+
+static u32 SiliconSwap_GetXYFromPosition(u32 position, u32 axis)
+{
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE : SILICONSWAP_STATE_BATTLE_MESSAGE;
+
+    if (initalState <= SILICONSWAP_STATE_RESET_COMPLETE)
+        return conventionResetMonIconCoordinates[position][axis];
+
+    enum BattleSide side = SiliconSwap_GetSideFromCursor();
+    enum SiliconFrontierChallengeType challengeType = SiliconFrontier_GetLastChallengeTypeFromCurrentFacility();
+
+    if (side == B_SIDE_OPPONENT)
+        position -= 3;
+
+    return conventionSwapMonIconCoordinates[side][challengeType][position][axis];
+}
