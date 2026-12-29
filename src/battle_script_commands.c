@@ -49,6 +49,7 @@
 #include "battle_pike.h"
 #include "battle_pyramid.h"
 #include "field_specials.h"
+#include "frontier_util.h"
 #include "pokemon_summary_screen.h"
 #include "pokenav.h"
 #include "menu_specialized.h"
@@ -9537,6 +9538,11 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
 
         *expAmount = value + 1;
     }
+
+    u32 highestLevel = GetHighestLevelInPlayerParty();
+    u32 expGetterMonLevel = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
+    if (highestLevel > expGetterMonLevel && highestLevel - expGetterMonLevel >= 5)
+        *expAmount *= 1 + (highestLevel - expGetterMonLevel) / 5;
 }
 
 void BS_ItemRestoreHP(void)

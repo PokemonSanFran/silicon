@@ -479,6 +479,35 @@ static const struct SiliconExpTestData sLucrezia_WecanstopyouactuallyTrainers =
 
 //  Actual tests here
 
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up experience works", s32 exp)
+{
+    u32 selectedLevel = 10;
+    u32 highestLevel = 0;
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_1);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+
+    for (u32 j = 10; j <= 20; j++) {
+        PARAMETRIZE { highestLevel = j; }
+    }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(selectedLevel); }
+        PLAYER(SPECIES_WYNAUT) { Level(highestLevel); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(10); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("The wild Wobbuffet fainted!");
+        EXPERIENCE_BAR(player, captureGainedExp: &results[i].exp);
+    } FINALLY {
+        for (u32 resultIndex = 0; resultIndex < 11; resultIndex++)
+            // result index is also the level difference
+            EXPECT_MUL_EQ(results[0].exp, Q_4_12(1 + (resultIndex / 5)), results[resultIndex].exp);
+    }
+}
+
 #if TRAINERCHECK
 
 AI_SINGLE_BATTLE_TEST("Silicon Exp Test: Belen")

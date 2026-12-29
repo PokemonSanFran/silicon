@@ -586,8 +586,8 @@ AI_ONE_VS_TWO_BATTLE_TEST("Both opponent's Pokemon give experience in battle aga
     OptionsMenu_SetSavedOptions(BATTLE_SETTINGS,BATTLE_OPTIONS_PLAYER_LEVEL,BATTLE_OPTION_LEVEL_NO_CAP); // Battle Settings: Level
     OptionsMenu_SetSavedOptions(BATTLE_SETTINGS,BATTLE_OPTIONS_EXP_MULTIPLIER,BATTLE_OPTION_MULTIPLIER_1); // Battle Settings: Exp Multiplier
     u32 expectedXp = 1; // level 1 xp
-    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7; // level (100) * scaling multipler (1 / 7)
-    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7;
+    expectedXp += gSpeciesInfo[SPECIES_WYNAUT].expYield * 100 / 7 * (1 + 99 / 5); // level (100) * scaling multipler (1 / 7) * (1 + leveldiff / 5)
+    expectedXp += gSpeciesInfo[SPECIES_WOBBUFFET].expYield * 100 / 7 * (1 + 76 / 5); // Because the first experience levels up Metapod to lv24, the level difference is different here
     GIVEN {
         WITH_CONFIG(B_SCALED_EXP, GEN_3);
         WITH_CONFIG(B_UNEVOLVED_EXP_MULTIPLIER, GEN_3);
