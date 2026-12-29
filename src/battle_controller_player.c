@@ -2409,12 +2409,20 @@ static void Controller_WaitForEvo(enum BattlerId battler)
 {
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][sMidBattleEvolvedPartyId];
+
         PlayerBufferExecCompleted(battler);
         gBattleEnvironment = sSavedBattleEnvironment; // Evolution changes terrain.
         AllocateMonSpritesGfx(); // We need to allocate gfx for mons again
         UpdateStatsAfterLevelUp(sMidBattleEvolvedPartyId);
         //  Update species in gBattleMons
-        gBattleMons[battler].species = GetMonData(&gParties[B_TRAINER_PLAYER][sMidBattleEvolvedPartyId], MON_DATA_SPECIES);
+        gBattleMons[battler].species = GetMonData(mon, MON_DATA_SPECIES);
+        gBattleMons[battler].ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+        for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        {
+            gBattleMons[battler].moves[i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+            gBattleMons[battler].pp[i] = GetMonData(mon, MON_DATA_PP1 + i);
+        }
         ReshowBattleScreenAfterMenu();
     }
 }
