@@ -1437,7 +1437,6 @@ void FlagsVarWarp_EnterAmiArgento()
     IncrementStorylineVariable();
     ClearGymTrainers(GYM_AMI);
     Buzzr_MarkZapAsRead(ZAP_GYM_IRISINA_TOWN_BADGE);
-    VarSet(VAR_AMIARGENTO_STATE, BATTLE_1_COMPLETE);
     VarSet(VAR_GYM_8_STATE, GYM_DEFEATED_LEADER);
     FlagSet(TRAINER_FLAGS_START + TRAINER_JUAN_1);
     SetWarpDestination(MAP_GROUP(MAP_IRISINA_TOWN_GYM),MAP_NUM(MAP_IRISINA_TOWN_GYM),0,USE_WARP_ID,USE_WARP_ID);
