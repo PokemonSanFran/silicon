@@ -10223,7 +10223,7 @@
       "id": "LAYOUT_CUCONU_TOWN",
       "name": "CuconuTown_Layout",
       "width": 19,
-      "height": 32,
+      "height": 44,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Rustboro",
       "border_filepath": "data/layouts/CuconuTown/border.bin",
