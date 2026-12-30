@@ -1,0 +1,19 @@
+script PopUpEvent_Script_StartEventMusic
+{
+    callnative(Script_ShouldUpdateMusicForPopUpEvent)
+	if (var(VAR_RESULT) == FALSE)
+	{
+		return
+	}
+    playbgm(MUS_IRISNA_TOWN_GYM,TRUE)
+}
+
+script PopUpEvent_Script_HideObjects
+{
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_STERLING_LEADER)
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_POPUPEVENTTRAINERE)
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_POPUPEVENTWORKERD)
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_POPUPEVENTPARENTC)
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_POPUPEVENTKIDB)
+    setobjectflagfromlocalid(LOCALID_QUEST_POPUPEVENT_POPUPEVENTWORKERA)
+}

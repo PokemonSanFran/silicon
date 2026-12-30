@@ -10,6 +10,9 @@ mapscripts CuconuTown_MapScripts
     {
         call_if_quest_reward(QUEST_ANGELDELIVERY,AngelDelivery_Script_HideBikersCuconuTown)
         call_if_quest_complete(QUEST_ANGELDELIVERY,AngelDelivery_Script_HideBikersCuconuTown)
+        call(PopUpEvent_Script_StartEventMusic)
+        call_if_quest_not_complete(QUEST_FRANCHISEDRAG,PopUpEvent_Script_HideObjects)
+        call_if_quest_complete(QUEST_POPUPEVENT,PopUpEvent_Script_HideObjects)
     }
     MAP_SCRIPT_ON_FRAME_TABLE
     [
