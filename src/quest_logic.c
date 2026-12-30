@@ -63,6 +63,29 @@
 #include "pokemon_storage_system.h"
 #include "event_scripts.h"
 
+static u32 GetDistanceFromWarpId(u32 warpId)
+{
+    s32 playerLocation[AXIS_COUNT];
+    s32 doorLocation[AXIS_COUNT];
+
+    playerLocation[AXIS_X] = gSaveBlock1Ptr->pos.x;
+    playerLocation[AXIS_Y] = gSaveBlock1Ptr->pos.y;
+
+    doorLocation[AXIS_X] = gMapHeader.events->warps[warpId].x;
+    doorLocation[AXIS_Y] = gMapHeader.events->warps[warpId].y;
+
+    u32 distance = 0;
+    u32 delta[AXIS_COUNT];
+
+    for (u32 axisIndex = 0; axisIndex < AXIS_COUNT; axisIndex++)
+    {
+        delta[axisIndex] = abs(doorLocation[axisIndex] - playerLocation[axisIndex]);
+        distance += delta[axisIndex];
+    }
+
+    return distance;
+}
+
 const struct TrainerMon Quest_Generic_GetMonFromTrainer(enum ResidoTrainerIds trainer,u32 index, const struct Trainer *trainers, u32 rows)
 {
     enum DifficultyLevel difficulty = GetCurrentDifficultyLevel();
@@ -6260,31 +6283,9 @@ static bool32 WarehouseRave_IsRaveMusicPlaying(void)
     return (GetCurrentMapMusic() == MUS_WAREHOUSE_RAVE);
 }
 
-void Script_WarehouseRave_IsRaveMusicPlaying(void)
-{
-    gSpecialVar_Result = WarehouseRave_IsRaveMusicPlaying();
-}
-
 static u32 WarehouseRave_GetDistanceFromBuilding(void)
 {
-    s32 playerLocation[AXIS_COUNT];
-    s32 doorLocation[AXIS_COUNT];
-    u32 delta[AXIS_COUNT];
-    u32 distance = 0;
-
-    playerLocation[AXIS_X] = gSaveBlock1Ptr->pos.x;
-    playerLocation[AXIS_Y] = gSaveBlock1Ptr->pos.y;
-
-    doorLocation[AXIS_X] = gMapHeader.events->warps[WARP_ID_CURENO_TO_WAREHOUSE].x;
-    doorLocation[AXIS_Y] = gMapHeader.events->warps[WARP_ID_CURENO_TO_WAREHOUSE].y;
-
-   for (u32 axisIndex = 0; axisIndex < AXIS_COUNT; axisIndex++)
-   {
-        delta[axisIndex] = abs(doorLocation[axisIndex] - playerLocation[axisIndex]);
-        distance += delta[axisIndex];
-   }
-
-   return distance;
+    return GetDistanceFromWarpId(WARP_ID_CURENO_TO_WAREHOUSE);
 }
 
 bool32 ShouldUpdateMusicForRave(void)
@@ -7259,3 +7260,66 @@ void Script_ShouldPlayBaiyaKnowledgeCutscene(void)
     gSpecialVar_Result = ShouldPlayBaiyaKnowledgeCutscene();
 }
 
+// ***********************************************************************
+// Quests: Pop Up Event
+// ***********************************************************************
+
+static bool32 PopUpEvent_IsEventHappening(void)
+{
+    if (QuestMenu_GetSetQuestState(QUEST_FRANCHISEDRAG,FLAG_GET_COMPLETED) == FALSE)
+        return FALSE;
+
+    if (QuestMenu_GetSetQuestState(QUEST_POPUPEVENT,FLAG_GET_COMPLETED) == TRUE)
+        return FALSE;
+
+    return TRUE;
+}
+
+void Script_PopUpEvent_IsEventHappening(void)
+{
+    gSpecialVar_Result = PopUpEvent_IsEventHappening();
+}
+
+static bool32 PopUpEvent_IsEventMusicPlaying(void)
+{
+    return (GetCurrentMapMusic() == MUS_IRISNA_TOWN_GYM);
+}
+
+static u32 PopUpEvent_GetDistanceFromEvent(void)
+{
+    return GetDistanceFromWarpId(WARP_ID_POP_UP_EVENT_CENTER);
+}
+
+bool32 ShouldUpdateMusicForEvent(void)
+{
+    if (PopUpEvent_IsEventHappening() == FALSE)
+        return FALSE;
+
+    u32 distance = PopUpEvent_GetDistanceFromEvent();
+    return (distance < 10);
+}
+
+void Script_ShouldUpdateMusicForPopUpEvent(void)
+{
+    gSpecialVar_Result = ShouldUpdateMusicForEvent();
+}
+
+void UpdateMusicForEvent(void)
+{
+    if (GetCurrentMap() != MAP_CUCONU_TOWN)
+        return;
+
+    if (ShouldUpdateMusicForEvent() == FALSE)
+    {
+        if (PopUpEvent_IsEventMusicPlaying() == FALSE)
+            return;
+
+        Overworld_ChangeMusicToDefault();
+        return;
+    }
+
+    if (PopUpEvent_IsEventMusicPlaying() == TRUE)
+        return;
+
+    FadeOutAndPlayNewMapMusic(MUS_IRISNA_TOWN_GYM,8);
+}
