@@ -892,6 +892,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     }
 
     UpdateMusicForRave(); // lowPassFilter
+    UpdateMusicForEvent(); //siliconQuests
     TrySetHiddenGrottoSecrets(); // hiddenGrotto
     IncrementRematchStepCounter();
     Buzzr_IncrementSteps(); // siliconMerge
