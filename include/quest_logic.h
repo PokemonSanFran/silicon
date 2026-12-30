@@ -119,4 +119,5 @@ bool8 AlohaFromAlola_GetPartyStatus(void);
 bool32 IsCurrentBattleAlolaExhibition(void);
 void TryIncrementAlohaFromAlolaQuestState(enum BattlerId battler);
 void AlolaFromAlola_HideAllOverworldZCrystals(void);
+void UpdateMusicForEvent(void);
 #endif //GUARD_QUESTLOGIC_H
