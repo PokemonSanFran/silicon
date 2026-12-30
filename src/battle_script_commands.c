@@ -351,7 +351,8 @@ static void DrawLevelUpWindow2(void);
 static void PutMonIconOnLvlUpBanner(void);
 static void DrawLevelUpBannerText(void);
 static void SpriteCB_MonIconOnLvlUpBanner(struct Sprite *sprite);
-void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler);
+u32 ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler);
+static u32 GetCatchUpMultiplier(u8 expGetterMonId);
 static void RemoveAllWeather(void);
 static void RemoveAllTerrains(void);
 static void ResetValuesForCalledMove(void);
@@ -2302,9 +2303,8 @@ static void Cmd_getexp(void)
                 gBattleStruct->battlerExpReward = 0;
                 if (B_MAX_LEVEL_EV_GAINS >= GEN_5)
                 // Start printEvs
-                    //MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                 {
-                    gBattleStruct->evsGiven = MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                    gBattleStruct->evsGiven = MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies, GetCatchUpMultiplier(*expMonId));
                     PrintMonReceivedEffortValues(wasSentOut, expMonId);
                 }
                 // End printEvs
@@ -2314,6 +2314,7 @@ static void Cmd_getexp(void)
                 // Start printEVs
                 bool32 printBoosted = FALSE;
                 u32 stringId;
+                u32 catchUpMultiplier;
                 // End printEVs
                 // Music change in a wild battle after fainting opposing Pokémon.
                 if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -2340,7 +2341,7 @@ static void Cmd_getexp(void)
                         gBattleStruct->battlerExpReward += GetSoftLevelCapExpValue(gParties[B_TRAINER_PLAYER][*expMonId].level, gBattleStruct->expShareExpValue);
                     }
 
-                    ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
+                    catchUpMultiplier = ApplyExperienceMultipliers(&gBattleStruct->battlerExpReward, *expMonId, gBattlerFainted);
 
                     if (B_EXP_CAP_TYPE == EXP_CAP_HARD && gBattleStruct->battlerExpReward != 0)
                     {
@@ -2376,12 +2377,11 @@ static void Cmd_getexp(void)
                     PREPARE_STRING_BUFFER(gBattleTextBuff2, i);
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 6, gBattleStruct->battlerExpReward);
                     */
-                    gBattleStruct->evsGiven = MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleMons[gBattlerFainted].species);
-                    gEffectBattler = gBattleStruct->evsGiven;
+                    gBattleStruct->evsGiven = MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleMons[gBattlerFainted].species, catchUpMultiplier);
                     if (gBattleStruct->evsGiven == 0)
                         stringId = PrintMonReceivedExperience(expMonId, printBoosted);
                     else
-                        stringId = PrintMonReceivedEffortAndExperience(expMonId,printBoosted);
+                        stringId = PrintMonReceivedEffortAndExperience(expMonId, printBoosted);
                     // End printEVs
 
                     // Start pointsMessage
@@ -2407,7 +2407,6 @@ static void Cmd_getexp(void)
 
                     // Start pointsMessage
                     }
-                    //MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                     // End pointsMessage
                 }
                 gBattleScripting.getexpState++;
@@ -9511,9 +9510,21 @@ u8 GetFirstFaintedPartyIndex(enum BattlerId battler)
     return PARTY_SIZE;
 }
 
-void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler)
+static u32 GetCatchUpMultiplier(u8 expGetterMonId)
+{
+    u32 highestLevel = GetHighestLevelInPlayerParty();
+    u32 monLevel = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
+
+    if (highestLevel <= monLevel || highestLevel - monLevel < 5)
+        return 1;
+
+    return 1 + (highestLevel - monLevel) / 5;
+}
+
+u32 ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBattler)
 {
     enum HoldEffect holdEffect = GetMonHoldEffect(&gParties[B_TRAINER_PLAYER][expGetterMonId]);
+    u32 catchUpMultiplier;
 
     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][expGetterMonId]))
         *expAmount = (*expAmount * 150) / 100;
@@ -9539,10 +9550,9 @@ void ApplyExperienceMultipliers(s32 *expAmount, u8 expGetterMonId, u8 faintedBat
         *expAmount = value + 1;
     }
 
-    u32 highestLevel = GetHighestLevelInPlayerParty();
-    u32 expGetterMonLevel = GetMonData(&gParties[B_TRAINER_PLAYER][expGetterMonId], MON_DATA_LEVEL);
-    if (highestLevel > expGetterMonLevel && highestLevel - expGetterMonLevel >= 5)
-        *expAmount *= 1 + (highestLevel - expGetterMonLevel) / 5;
+    catchUpMultiplier = GetCatchUpMultiplier(expGetterMonId);
+    *expAmount *= catchUpMultiplier;
+    return catchUpMultiplier;
 }
 
 void BS_ItemRestoreHP(void)

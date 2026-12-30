@@ -920,8 +920,7 @@ u16 ModifyStatByNature(u8 nature, u16 stat, enum Stat statIndex);
 void AdjustFriendship(struct Pokemon *mon, u8 event);
 s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffect itemHoldEffect);
 // Start printEVs
-s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies);
-//void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies);
+s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies, u32 catchUpMultiplier);
 // End printEVs
 u16 GetMonEVCount(struct Pokemon *mon);
 bool8 TryIncrementMonLevel(struct Pokemon *mon);
