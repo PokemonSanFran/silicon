@@ -2303,6 +2303,7 @@ static void Cmd_getexp(void)
                 gBattleStruct->battlerExpReward = 0;
                 if (B_MAX_LEVEL_EV_GAINS >= GEN_5)
                 // Start printEvs
+                //MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                 {
                     gBattleStruct->evsGiven = MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies, GetCatchUpMultiplier(*expMonId));
                     PrintMonReceivedEffortValues(wasSentOut, expMonId);
@@ -2356,6 +2357,7 @@ static void Cmd_getexp(void)
                     }
 
                     gBattleStruct->battlerExpReward *= GetExperienceExpMultiplerValue(); // Battle Settings: Experience
+                                                                                         //
                     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
                     {
                         /*
@@ -2407,6 +2409,7 @@ static void Cmd_getexp(void)
 
                     // Start pointsMessage
                     }
+                    //MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
                     // End pointsMessage
                 }
                 gBattleScripting.getexpState++;
