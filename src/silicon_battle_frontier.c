@@ -62,7 +62,6 @@ void Script_SiliconFrontier_IsPartyValidForChallenge(void);
 static bool32 SiliconFrontier_AreChosenMonsEligible(void);
 void Script_SiliconFrontier_AreChosenMonsEligible(void);
 void SiliconFrontier_ReturnPartyCodes(void);
-void BufferPartySizeForChallenge(void);
 enum SiliconFrontierTrainerIds SiliconFrontier_GenerateOpponent(enum BattlerPosition position);
 enum SiliconFrontierTrainerIds GetRandomSiliconFrontierTrainer(void);
 u16 SiliconFrontier_GetTrainerFlag(enum SiliconFrontierTrainerIds trainerId);
