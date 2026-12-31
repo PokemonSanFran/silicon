@@ -4942,24 +4942,38 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 }
 
 // Start printEVs
-//void MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
-s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
+s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies, u32 catchUpMultiplier)
 // End printEVs
 {
     u8 evs[NUM_STATS];
     u16 evIncrease = 0;
     u16 totalEVs = 0;
+    u16 totalBaseEVYield;
     enum Item heldItem;
     enum HoldEffect holdEffect;
     enum Stat i;
+    enum Stat randomStats[NUM_STATS] = {STAT_HP, STAT_ATK, STAT_DEF, STAT_SPEED, STAT_SPATK, STAT_SPDEF};
+    u32 randomStatIndex;
+    u32 extraEVsToAdd;
     int multiplier;
+    bool32 hasPokerus;
     u8 stat;
     u8 bonus;
     u32 currentEVCap = GetCurrentEVCap();
-    s32 gaintedTotal = 0; // printEVs
+    s32 gainedTotal = 0;
+
+    if (currentEVCap > MAX_TOTAL_EVS)
+        currentEVCap = MAX_TOTAL_EVS;
 
     heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, 0);
     holdEffect = GetItemHoldEffect(heldItem);
+    hasPokerus = CheckMonHasHadPokerus(mon);
+    totalBaseEVYield = gSpeciesInfo[defeatedSpecies].evYield_HP
+                     + gSpeciesInfo[defeatedSpecies].evYield_Attack
+                     + gSpeciesInfo[defeatedSpecies].evYield_Defense
+                     + gSpeciesInfo[defeatedSpecies].evYield_Speed
+                     + gSpeciesInfo[defeatedSpecies].evYield_SpAttack
+                     + gSpeciesInfo[defeatedSpecies].evYield_SpDefense;
 
     stat = GetItemSecondaryId(heldItem);
     bonus = GetItemHoldEffectParam(heldItem);
@@ -4975,7 +4989,7 @@ s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
         if (totalEVs >= currentEVCap)
             break;
 
-        if (CheckMonHasHadPokerus(mon))
+        if (hasPokerus)
             multiplier = 2;
         else
             multiplier = 1;
@@ -5037,10 +5051,45 @@ s32 MonGainEVs(struct Pokemon *mon, enum Species defeatedSpecies)
 
         evs[i] += evIncrease;
         totalEVs += evIncrease;
-        gaintedTotal += evIncrease; // printEVs
-        SetMonData(mon, MON_DATA_HP_EV + i, &evs[i]);
+        gainedTotal += evIncrease;
     }
-    return gaintedTotal; // printEVs
+
+    if (catchUpMultiplier > 1 && totalBaseEVYield > 0)
+    {
+        extraEVsToAdd = totalBaseEVYield * (catchUpMultiplier - 1);
+        if (hasPokerus)
+            extraEVsToAdd *= 2;
+        if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
+            extraEVsToAdd *= 2;
+
+        while (extraEVsToAdd > 0 && totalEVs < currentEVCap)
+        {
+            Shuffle(randomStats, NUM_STATS, sizeof(randomStats[0]));
+            for (randomStatIndex = 0; randomStatIndex < NUM_STATS; randomStatIndex++)
+            {
+                i = randomStats[randomStatIndex];
+                if (evs[i] >= MAX_PER_STAT_EVS)
+                    continue;
+
+                evs[i]++;
+                totalEVs++;
+                gainedTotal++;
+                extraEVsToAdd--;
+                break;
+            }
+
+            if (randomStatIndex == NUM_STATS)
+                break;
+        }
+    }
+
+    if (gainedTotal > 0)
+    {
+        for (i = 0; i < NUM_STATS; i++)
+            SetMonData(mon, MON_DATA_HP_EV + i, &evs[i]);
+    }
+
+    return gainedTotal;
 }
 
 u16 GetMonEVCount(struct Pokemon *mon)

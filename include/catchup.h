@@ -2,7 +2,7 @@
 #define GUARD_CATCHUP_STEPS_H
 
 void CatchUpStepExperience(void);
-u32 GetRequriedExperience(u32);
+u32 GetRequiredExperience(u32);
 
 #define IDEAL_NUM_ERRATIC_LEVEL_UP 375 // How many steps should it take an Erratic Pokemon to Level Up?
 #define NUM_STEPS_CATCHUP_CYCLE    25

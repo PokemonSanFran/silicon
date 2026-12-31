@@ -479,6 +479,164 @@ static const struct SiliconExpTestData sLucrezia_WecanstopyouactuallyTrainers =
 
 //  Actual tests here
 
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up experience works", s32 exp)
+{
+    u32 selectedLevel = 10;
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_1);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+
+    for (u32 j = 10; j <= 20; j++) {
+        PARAMETRIZE { }
+    }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(selectedLevel); }
+        PLAYER(SPECIES_WYNAUT) { Level(selectedLevel + i); }
+        OPPONENT(SPECIES_WOBBUFFET) { Level(10); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("The wild Wobbuffet fainted!");
+        EXPERIENCE_BAR(player, captureGainedExp: &results[i].exp);
+    } FINALLY {
+        for (u32 resultIndex = 0; resultIndex < 11; resultIndex++)
+            EXPECT_MUL_EQ(results[0].exp, Q_4_12(1 + (resultIndex / 5)), results[resultIndex].exp);
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up experience multiplies EV gains")
+{
+    u32 selectedLevel = 10;
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_1);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_OFF);
+
+    for (u32 j = 10; j <= 20; j++) {
+        PARAMETRIZE { }
+    }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(selectedLevel); Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_WYNAUT) { Level(selectedLevel + i); }
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP * (1 + (i / 5)));
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up EVs respect the per-stat cap and update the message")
+{
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_0);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_ON);
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Moves(MOVE_SCRATCH); HPEV(MAX_PER_STAT_EVS - 1); }
+        PLAYER(SPECIES_WYNAUT) { Level(20); }
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("The wild Caterpie fainted!");
+        MESSAGE("Wobbuffet gained 0 Exp. Points and 3 Effort Values!");
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_HP_EV), MAX_PER_STAT_EVS);
+        EXPECT_EQ(GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]), MAX_PER_STAT_EVS + 2);
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up EVs respect the total cap")
+{
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_0);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_ON);
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Moves(MOVE_SCRATCH); HPEV(252); AttackEV(252); DefenseEV(4); }
+        PLAYER(SPECIES_WYNAUT) { Level(20); }
+        OPPONENT(SPECIES_MAGIKARP) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } SCENE {
+        MESSAGE("Wobbuffet used Scratch!");
+        MESSAGE("The wild Magikarp fainted!");
+        MESSAGE("Wobbuffet gained 0 Exp. Points and 2 Effort Values!");
+    } THEN {
+        EXPECT_EQ(GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]), MAX_TOTAL_EVS);
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up EVs are doubled by Pokerus", u16 evs)
+{
+    u8 pokerus = 0;
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_0);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_OFF);
+
+    PARAMETRIZE { pokerus = 0; }
+    PARAMETRIZE { pokerus = 1; }
+
+    GIVEN {
+        WITH_CONFIG(POKERUS_ENABLED, TRUE);
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Moves(MOVE_SCRATCH); }
+        PLAYER(SPECIES_WYNAUT) { Level(15); }
+        SetMonData(&PLAYER_PARTY[0], MON_DATA_POKERUS, &pokerus);
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        results[i].evs = GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].evs, Q_4_12(2), results[1].evs);
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up EVs apply Macho Brace to bonus EVs")
+{
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_0);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_OFF);
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Moves(MOVE_SCRATCH); Item(ITEM_MACHO_BRACE); }
+        PLAYER(SPECIES_WYNAUT) { Level(15); }
+        OPPONENT(SPECIES_CATERPIE) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        EXPECT_EQ(GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]), gSpeciesInfo[SPECIES_CATERPIE].evYield_HP * 4);
+    }
+}
+
+WILD_BATTLE_TEST("Silicon Exp Test: Catch-up EVs do not multiply Power Item bonus")
+{
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_PLAYER_LEVEL, BATTLE_OPTION_LEVEL_NO_CAP);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXP_MULTIPLIER, BATTLE_OPTION_MULTIPLIER_0);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_EXPERIENCE, BATTLE_OPTION_EXPERIENCE_ACTIVE);
+    OptionsMenu_SetSavedOptions(BATTLE_SETTINGS, BATTLE_OPTIONS_POINTS_MESSAGES, BATTLE_OPTION_POINTS_MESSAGES_OFF);
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET) { Level(10); Moves(MOVE_SCRATCH); Item(ITEM_POWER_WEIGHT); }
+        PLAYER(SPECIES_WYNAUT) { Level(15); }
+        OPPONENT(SPECIES_BLISSEY) { Level(1); HP(1); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SCRATCH); }
+    } THEN {
+        u32 powerItemBonus = GetItemHoldEffectParam(ITEM_POWER_WEIGHT);
+        EXPECT_EQ(GetMonEVCount(&gParties[B_TRAINER_PLAYER][0]), gSpeciesInfo[SPECIES_BLISSEY].evYield_HP * 2 + powerItemBonus);
+    }
+}
+
 #if TRAINERCHECK
 
 AI_SINGLE_BATTLE_TEST("Silicon Exp Test: Belen")

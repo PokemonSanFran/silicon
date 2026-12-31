@@ -604,8 +604,8 @@ struct BattleStruct
     u8 padding0:4;
     u8 givenExpMons[2]; // Bits for enemy party's Pokémon that gave exp to player's party.
     u8 expSentInMons; // As bits for player party mons - not including exp share mons.
-    u8 evsGiven; // Effort values given for the pokemon, used to distinguish between 1 or more Effort Value(s) (printEVs)
     u8 wildVictorySong;
+    u16 evsGiven; // Effort values given for the pokemon, used to distinguish between 1 or more Effort Value(s) (printEVs)
     enum Type dynamicMoveType;
     enum BattlerId battlerPreventingSwitchout;
     u8 moneyMultiplier:6;

@@ -12,7 +12,7 @@ u32 GetHighestLevelMonInParty(void);
 u32 CalculateExperienceToAdd(u32);
 void DoCatchUpStepExperience(u32);
 void DoCatchUpEffortValues(u32);
-void DoCatchUpMehanics(u32);
+void DoCatchUpMechanics(u32);
 
 void CatchUpStepExperience(void)
 {
@@ -29,7 +29,7 @@ void CatchUpStepExperience(void)
     for (partyIndex = 0; partyIndex < PARTY_SIZE; partyIndex++)
     {
         if (ShouldGainCatchUpStepExperience(highestLevel,partyIndex))
-            DoCatchUpMehanics(partyIndex);
+            DoCatchUpMechanics(partyIndex);
     }
 }
 
@@ -60,7 +60,7 @@ bool32 ShouldGainCatchUpStepExperience(u32 highestLevel, u32 partyIndex)
     return TRUE;
 }
 
-u32 GetRequriedExperience(u32 partyIndex)
+u32 GetRequiredExperience(u32 partyIndex)
 {
     u32 level = GetMonData(&gParties[B_TRAINER_PLAYER][partyIndex], MON_DATA_LEVEL);
     u32 species;
@@ -114,7 +114,7 @@ u32 GetHighestLevelMonInParty(void)
 
 u32 CalculateExperienceToAdd(u32 partyIndex)
 {
-    u32 experience = GetRequriedExperience(partyIndex);
+    u32 experience = GetRequiredExperience(partyIndex);
     u32 growthRateDivisor = ConvertGrowthRateToConstant(partyIndex);
 
     return (experience / growthRateDivisor);
@@ -136,7 +136,7 @@ bool32 ShouldGainCatchUpEffortValues(u32 partyIndex)
     return (currentTotal < MAX_TOTAL_EVS);
 }
 
-void DoCatchUpMehanics(u32 partyIndex)
+void DoCatchUpMechanics(u32 partyIndex)
 {
     DoCatchUpStepExperience(partyIndex);
 
