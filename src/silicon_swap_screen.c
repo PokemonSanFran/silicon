@@ -13,9 +13,13 @@
 #include "dma3.h"
 #include "event_data.h"
 #include "frontier_pass.h"
+#include "line_break.h"
+#include "nameplate.h"
+#include "pokemon.h"
 #include "frontier_util.h"
 #include "malloc.h"
 #include "menu.h"
+#include "tv.h"
 #include "menu_helpers.h"
 #include "move.h"
 #include "overworld.h"
@@ -64,6 +68,7 @@ static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id)
 static u32 SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId);
 static void SiliconSwap_InitWindows(void);
 static void SiliconSwap_InitMsgboxWindow(void);
+static void SiliconSwap_PrintMsgboxWindow(void);
 static void Task_HandleInput(u8 taskId);
 static void DisplayHelpBar(enum SiliconSwapWindows windowId);
 static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId);
@@ -217,7 +222,8 @@ static const struct {
 };
 
 static const u16 siliconSwapPalettesText[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/palettes/text.gbapal");
-static const u16 siliconSwapPalettesInterface[] = INCBIN_U16("graphics/ui_menus/silicon_frontier/convention/background.gbapal");
+
+static const u16 siliconSwapPalettesInterface[] = INCGFX_U16("graphics/ui_menus/silicon_frontier/convention/background.png", ".gbapal");
 
 static const struct WindowTemplate sSiliconSwapWindows[] =
 {
@@ -243,10 +249,19 @@ static const struct WindowTemplate sSiliconSwapWindows[] =
     {
         .bg = BG0_SILICONSWAP_MSGBOX,
         .tilemapLeft = 1,
-        .tilemapTop = 11,
+        .tilemapTop = 12,
         .width = DISPLAY_TILE_WIDTH - 2,
-        .height = 6,
+        .height = 5,
         .paletteNum = SILICONSWAP_PALETTE_MSGBOX_ID,
+    },
+    [WIN_SILICONSWAP_MSGBOX_TOP] =
+    {
+        .bg = BG0_SILICONSWAP_MSGBOX,
+        .tilemapLeft = 0,
+        .tilemapTop = 11,
+        .width = DISPLAY_TILE_WIDTH,
+        .height = 1,
+        .paletteNum = SILICONSWAP_PALETTE_INTERFACE_ID,
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -418,8 +433,8 @@ void Task_SiliconSwap_Init(u8 taskId)
 
     CleanupOverworldWindowsAndTilemaps();
 
-    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE : SILICONSWAP_STATE_BATTLE_MESSAGE;
-    initalState = SILICONSWAP_STATE_RESET_MESSAGE;
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE;
+    initalState = SILICONSWAP_STATE_RESET_MESSAGE_PLAYER;
     SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI,initalState);
     DestroyTask(taskId);
 }
@@ -488,6 +503,7 @@ void SiliconSwap_SetupCallback(void)
             gMain.state++;
             break;
         case SILICONSWAP_SETUP_CALLBACK_PRINT_TEXT:
+            SiliconSwap_PrintMsgboxWindow();
             DisplayHelpBar(WIN_SILICONSWAP_HELP_BAR);
             gMain.state++;
             break;
@@ -523,7 +539,7 @@ static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id)
     sSiliconSwapState->spriteId[spriteId] = id;
 }
 
-static u32 SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId)
+static u32 UNUSED SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId)
 {
     return sSiliconSwapState->spriteId[spriteId];
 }
@@ -542,17 +558,70 @@ static void SiliconSwap_InitWindows(void)
         baseBlock += (templates[windowId].width * templates[windowId].height);
     }
     DeactivateAllTextPrinters();
+    LoadMessageBoxGfx(WIN_SILICONSWAP_MSGBOX,SILICONSWAP_MSGBOX_BASE_TILE,SILICONSWAP_PALETTE_MSGBOX_SLOT);
 }
 
 static void SiliconSwap_InitMsgboxWindow(void)
 {
+    return;
     u32 lastWindow = WIN_SILICONSWAP_HELP_BAR;
     AddWindow(&sSiliconSwapWindows[WIN_SILICONSWAP_MSGBOX]);
-    LoadMessageBoxGfx(WIN_SILICONSWAP_MSGBOX,SILICONSWAP_MSGBOX_BASE_TILE,SILICONSWAP_PALETTE_MSGBOX_SLOT);
     u32 baseBlock = GetWindowAttribute(lastWindow,WINDOW_BASE_BLOCK);
     baseBlock += (sSiliconSwapWindows[lastWindow].width * sSiliconSwapWindows[lastWindow].height);
     SetWindowAttribute(WIN_SILICONSWAP_MSGBOX, WINDOW_BASE_BLOCK, baseBlock);
     ClearWindowCopyToVram(WIN_SILICONSWAP_MSGBOX);
+}
+
+static void SiliconSwap_BuildMsgboxString(u32 windowId, u32 fontId)
+{
+    u32 lineSpacing = GetFontAttribute(fontId, FONTATTR_LINE_SPACING);
+    u32 oldHeight = GetWindowAttribute(windowId, WINDOW_HEIGHT);
+    u32 oldWidth = GetWindowAttribute(windowId, WINDOW_WIDTH);
+    u32 letterHeight = GetFontAttribute(fontId, FONTATTR_MAX_LETTER_HEIGHT);
+    u32 maxLines = (TILE_TO_PIXELS(oldHeight)+ lineSpacing) / (letterHeight + lineSpacing);
+
+    enum SiliconSwapStates state = SiliconSwap_GetCurrentState();
+    enum PartnerIds partner = SiliconFrontier_GetCurrentPartner();
+
+    switch (state)
+    {
+        default:
+        case SILICONSWAP_STATE_RESET_MESSAGE_PLAYER:
+            BufferPartySizeForChallenge();
+            StringCopy(gStringVar1,COMPOUND_STRING("{PLAYER}"));
+            ConvertIntToDecimalStringN(gStringVar3, SILICON_FRONTIER_FACTORY_RESET, STR_CONV_MODE_LEFT_ALIGN, CountDigits(SILICON_FRONTIER_FACTORY_RESET));
+            break;
+        case SILICONSWAP_STATE_RESET_MESSAGE_PARTNER:
+            BufferPartySizeForChallenge();
+            GetFrontierTrainerName(gStringVar1, partner);
+            ConvertIntToDecimalStringN(gStringVar3, SILICON_FRONTIER_FACTORY_RESET, STR_CONV_MODE_LEFT_ALIGN, CountDigits(SILICON_FRONTIER_FACTORY_RESET));
+            break;
+    }
+    StringExpandPlaceholders(gStringVar4,COMPOUND_STRING("Select {STR_VAR_2} Pokemon to be used by {STR_VAR_1} for the next {STR_VAR_3} battles."));
+    StripLineBreaks(gStringVar4);
+    BreakStringNaive(gStringVar4,TILE_TO_PIXELS(oldWidth),maxLines,fontId,HIDE_SCROLL_PROMPT);
+}
+
+static void SiliconSwap_PrintMsgboxWindow(void)
+{
+    u32 fontId = FONT_NORMAL;
+    u32 windowId = WIN_SILICONSWAP_MSGBOX;
+    u32 x = 0;
+    u32 y = 0;
+    u32 lineSpacing = GetFontAttribute(fontId, FONTATTR_LINE_SPACING);
+    u32 letterSpacing = GetFontAttribute(fontId, FONTATTR_LETTER_SPACING);
+    u32 letterHeight = GetFontAttribute(fontId, FONTATTR_MAX_LETTER_HEIGHT);
+
+    SiliconSwap_InitMsgboxWindow();
+    DrawDialogFrameWithCustomTileAndPalette(windowId, FALSE, SILICONSWAP_MSGBOX_BASE_TILE, SILICONSWAP_PALETTE_MSGBOX_ID);
+
+    SiliconSwap_BuildMsgboxString(windowId,fontId);
+    AddTextPrinterParameterized4(windowId, fontId, x, y, letterSpacing, lineSpacing, sSiliconSwapWindowFontColors[SILICONSWAP_FONT_COLOR_BLACK], TEXT_SKIP_DRAW, gStringVar4);
+    CopyWindowToVram(windowId, COPYWIN_GFX);
+
+    DrawTopMessageBoxTiles(WIN_SILICONSWAP_MSGBOX_TOP, SILICONSWAP_MSGBOX_TOP_BASE_TILE, SILICONSWAP_MSGBOX_TOP_BASE_TILE_MIDDLE ,SILICONSWAP_MSGBOX_TOP_BASE_TILE_END);
+    PutWindowTilemap(WIN_SILICONSWAP_MSGBOX_TOP);
+    CopyWindowToVram(WIN_SILICONSWAP_MSGBOX_TOP, COPYWIN_FULL);
 }
 
 static void Task_HandleInput(u8 taskId)
@@ -664,7 +733,7 @@ static void SiliconSwap_LoadChosenPokemon(void)
 {
     enum SiliconSwapStates state = SiliconSwap_GetCurrentState();
 
-    if (state == SILICONSWAP_STATE_RESET_MESSAGE)
+    if (state == SILICONSWAP_STATE_RESET_MESSAGE_PLAYER)
         SiliconSwap_GeneratePokemonForReset();
 }
 
@@ -749,7 +818,7 @@ static enum BattleSide SiliconSwap_GetSideFromCursor(void)
 
 static u32 SiliconSwap_GetCursorXYFromPosition(u32 position, u32 axis)
 {
-    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE : SILICONSWAP_STATE_BATTLE_MESSAGE;
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE;
 
     if (initalState <= SILICONSWAP_STATE_RESET_COMPLETE)
         return conventionResetMonIconCoordinates[position][axis];
