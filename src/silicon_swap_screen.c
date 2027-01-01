@@ -62,19 +62,27 @@ void Task_SiliconSwap_Init(u8 taskId);
 static bool8 SiliconSwap_AllocateStructs(void);
 void SiliconSwap_SetupCallback(void);
 static void SiliconSwap_InitializeBackgroundsAndLoadGraphics(void);
-static void SiliconSwap_CreateHandleTask(void);
 static void SiliconSwap_ResetAllSpriteIds(void);
 static void SiliconSwap_SaveSpriteId(enum SiliconSwapSpriteIds spriteId, u32 id);
 static u32 SiliconSwap_GetSpriteId(enum SiliconSwapSpriteIds spriteId);
 static void SiliconSwap_InitWindows(void);
 static void SiliconSwap_InitMsgboxWindow(void);
 static void SiliconSwap_PrintMsgboxWindow(void);
-static void Task_HandleInput(u8 taskId);
+static void Task_HandleInput_Generic(u8 taskId);
+static void Task_HandleInput_Complete(u8 taskId);
+static void Task_HandleInput_PreviewGoToReturnFrom(u8 taskId);
+static void Task_HandleInput_Confirm(u8 taskId);
+static void Task_HandleInput_MonMenu(u8 taskId);
+static void Task_HandleInput_SelectMon(u8 taskId);
+static void Task_HandleInput_Message(u8 taskId);
+static void SiliconSwap_UpdateHandleTaskFromState(u8 taskId);
+static void SiliconSwap_CreateHandleTaskFromState(void);
 static void DisplayHelpBar(enum SiliconSwapWindows windowId);
 static void SiliconSwap_PrintHelpBarText(enum SiliconSwapWindows windowId);
 static void SiliconSwap_MoveCursor(s32 direction);
 static void SiliconSwap_SetCurrentState(enum SiliconSwapStates state);
 static enum SiliconSwapStates SiliconSwap_GetCurrentState(void);
+static void SiliconSwap_ChangeCurrentState(enum SiliconSwapMovement direction);
 static void SiliconSwap_ZeroChosenPokemon(void);
 static void SiliconSwap_LoadChosenPokemon(void);
 static void SiliconSwap_GeneratePokemonForReset(void);
@@ -83,6 +91,7 @@ static enum BattleSide SiliconSwap_GetSideFromCursor(void);
 static void SiliconSwap_CreatePlayerCursorSprite(void);
 static void SiliconSwap_DisplayActualMon(u32 index);
 static u32 SiliconSwap_GetMonXYFromPosition(u32 position, u32 axis);
+static void SiliconSwap_DestroyMsgboxWindow(void);
 static void SiliconSwap_DisplayAllActualMons(void);
 
 struct SiliconSwapState *sSiliconSwapState = NULL;
@@ -433,7 +442,7 @@ void Task_SiliconSwap_Init(u8 taskId)
 
     CleanupOverworldWindowsAndTilemaps();
 
-    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE;
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE_PLAYER;
     initalState = SILICONSWAP_STATE_RESET_MESSAGE_PLAYER;
     SiliconSwap_InitializeAndSaveCallback(CB2_StartMenu_ReturnToUI,initalState);
     DestroyTask(taskId);
@@ -508,7 +517,7 @@ void SiliconSwap_SetupCallback(void)
             gMain.state++;
             break;
         case SILICONSWAP_SETUP_CALLBACK_START_CONTROL_TASK:
-            SiliconSwap_CreateHandleTask();
+            SiliconSwap_CreateHandleTaskFromState();
             BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
             SetVBlankCallback(SiliconSwap_VBlankCB);
             SetMainCallback2(SiliconSwap_MainCB);
@@ -522,10 +531,6 @@ static void SiliconSwap_InitializeBackgroundsAndLoadGraphics(void)
         LoadGraphics();
     else
         SiliconSwap_FadescreenAndExitGracefully();
-}
-static void SiliconSwap_CreateHandleTask(void)
-{
-    CreateTask(Task_HandleInput,0);
 }
 
 static void SiliconSwap_ResetAllSpriteIds(void)
@@ -624,7 +629,98 @@ static void SiliconSwap_PrintMsgboxWindow(void)
     CopyWindowToVram(WIN_SILICONSWAP_MSGBOX_TOP, COPYWIN_FULL);
 }
 
-static void Task_HandleInput(u8 taskId)
+static void Task_HandleInput_Message(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+    if (JOY_NEW(JOY_EXCL_DPAD) || JOY_REPEAT(JOY_EXCL_DPAD))
+    {
+        SiliconSwap_DestroyMsgboxWindow();
+        SiliconSwap_ChangeCurrentState(SILICONSWAP_INCREMENT);
+        SiliconSwap_UpdateHandleTaskFromState(taskId);
+        return;
+    }
+}
+
+static void Task_HandleInput_SelectMon(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+}
+
+static void Task_HandleInput_MonMenu(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+}
+
+static void Task_HandleInput_Confirm(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+}
+
+static void Task_HandleInput_Complete(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+
+}
+
+static void Task_HandleInput_PreviewGoToReturnFrom(u8 taskId)
+{
+    if (gPaletteFade.active)
+        return;
+}
+
+static void (* const siliconSwapInputTaskLUT[SILICONSWAP_STATE_COUNT])(u8 taskId) =
+{
+    [SILICONSWAP_STATE_RESET_MESSAGE_PLAYER] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_RESET_SELECT_MON_PLAYER] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_RESET_MON_MENU_PLAYER] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_RESET_CONFIRM_PLAYER] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_RESET_MESSAGE_PARTNER] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_RESET_SELECT_MON_PARTNER] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_RESET_MON_MENU_PARTNER] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_RESET_CONFIRM_PARTNER] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_RESET_COMPLETE] = Task_HandleInput_Complete,
+    [SILICONSWAP_STATE_BATTLE_PREVIEW_GO_TO] = Task_HandleInput_PreviewGoToReturnFrom,
+    [SILICONSWAP_STATE_BATTLE_PREVIEW_SELECT_MON] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_BATTLE_PREVIEW_MON_MENU] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_BATTLE_PREVIEW_RETURN_FROM] = Task_HandleInput_PreviewGoToReturnFrom,
+    [SILICONSWAP_STATE_BATTLE_MESSAGE_PLAYER] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_BATTLE_SELECT_MON_PLAYER] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_BATTLE_MON_MENU_PLAYER] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_BATTLE_CONFIRM_PLAYER] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_BATTLE_MESSAGE_PARTNER] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_BATTLE_SELECT_MON_PARTNER] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_BATTLE_MON_MENU_PARTNER] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_BATTLE_CONFIRM_PARTNER] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_BATTLE_MESSAGE_ENEMY_A] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_BATTLE_SELECT_MON_ENEMY_A] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_BATTLE_MON_MENU_ENEMY_A] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_BATTLE_CONFIRM_ENEMY_A] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_BATTLE_MESSAGE_ENEMY_B] = Task_HandleInput_Message,
+    [SILICONSWAP_STATE_BATTLE_SELECT_MON_ENEMY_B] = Task_HandleInput_SelectMon,
+    [SILICONSWAP_STATE_BATTLE_MON_MENU_ENEMY_B] = Task_HandleInput_MonMenu,
+    [SILICONSWAP_STATE_BATTLE_CONFIRM_ENEMY_B] = Task_HandleInput_Confirm,
+    [SILICONSWAP_STATE_BATTLE_COMPLETE] = Task_HandleInput_Complete,
+};
+
+static void SiliconSwap_CreateHandleTaskFromState(void)
+{
+    enum SiliconSwapStates state = SiliconSwap_GetCurrentState();
+    CreateTask(siliconSwapInputTaskLUT[state],0);
+}
+
+static void SiliconSwap_UpdateHandleTaskFromState(u8 taskId)
+{
+    enum SiliconSwapStates state = SiliconSwap_GetCurrentState();
+    gTasks[taskId].func = siliconSwapInputTaskLUT[state];
+}
+
+static void Task_HandleInput_Generic(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
@@ -647,12 +743,12 @@ static void Task_HandleInput(u8 taskId)
 
     if (JOY_NEW(DPAD_LEFT) || JOY_REPEAT(DPAD_LEFT))
     {
-        SiliconSwap_MoveCursor(SILICONSWAP_DECREMENT_POSITION);
+        SiliconSwap_MoveCursor(SILICONSWAP_DECREMENT);
     }
 
     if (JOY_NEW(DPAD_RIGHT) || JOY_REPEAT(DPAD_RIGHT))
     {
-        SiliconSwap_MoveCursor(SILICONSWAP_INCREMENT_POSITION);
+        SiliconSwap_MoveCursor(SILICONSWAP_INCREMENT);
     }
 
     if (JOY_NEW(START_BUTTON) || JOY_REPEAT(START_BUTTON))
@@ -724,6 +820,47 @@ static enum SiliconSwapStates SiliconSwap_GetCurrentState(void)
     return sSiliconSwapState->currentState;
 }
 
+static void SiliconSwap_ChangeCurrentState(enum SiliconSwapMovement direction)
+{
+    enum SiliconSwapStates original = SiliconSwap_GetCurrentState();
+    enum SiliconSwapStates proposedNew = original + direction;
+    bool32 isIncrease = (direction > 0);
+    bool32 isMulti = SiliconFroniter_IsCurrentChallengeTypeMulti();
+
+    switch (original)
+    {
+        case SILICONSWAP_STATE_RESET_CONFIRM_PLAYER:
+            if (isIncrease == FALSE || isMulti == FALSE)
+                proposedNew = SILICONSWAP_STATE_RESET_COMPLETE;
+            break;
+        case SILICONSWAP_STATE_BATTLE_CONFIRM_ENEMY_A:
+            if (isIncrease == FALSE || isMulti == FALSE)
+                proposedNew = SILICONSWAP_STATE_BATTLE_COMPLETE;
+            break;
+        default:
+            break;
+    }
+
+    if (proposedNew < SILICONSWAP_STATE_RESET_MESSAGE_PLAYER)
+        proposedNew = SILICONSWAP_STATE_RESET_MESSAGE_PLAYER;
+    else if (proposedNew > SILICONSWAP_STATE_BATTLE_COMPLETE)
+        proposedNew = SILICONSWAP_STATE_BATTLE_COMPLETE;
+
+    SiliconSwap_SetCurrentState(proposedNew);
+}
+
+static void SiliconSwap_DecrementCurrentState(void)
+{
+    enum SiliconSwapStates old = SiliconSwap_GetCurrentState();
+
+    if (old <= SILICONSWAP_STATE_RESET_MESSAGE_PLAYER)
+        return;
+
+    old--;
+
+    SiliconSwap_SetCurrentState(old);
+}
+
 static void SiliconSwap_SetCurrentState(enum SiliconSwapStates state)
 {
     sSiliconSwapState->currentState = state;
@@ -784,6 +921,21 @@ static void SpriteCB_Cursor(struct Sprite* sprite)
     u32 position = SiliconSwap_GetCursorPosition();
     sprite->x = SiliconSwap_GetCursorXYFromPosition(position,AXIS_X);
     sprite->y = SiliconSwap_GetCursorXYFromPosition(position,AXIS_Y);
+
+    switch (SiliconSwap_GetCurrentState())
+    {
+        case SILICONSWAP_STATE_RESET_MESSAGE_PLAYER:
+        case SILICONSWAP_STATE_RESET_MESSAGE_PARTNER:
+        case SILICONSWAP_STATE_BATTLE_MESSAGE_PLAYER:
+        case SILICONSWAP_STATE_BATTLE_MESSAGE_ENEMY_A:
+        case SILICONSWAP_STATE_BATTLE_MESSAGE_PARTNER:
+        case SILICONSWAP_STATE_BATTLE_MESSAGE_ENEMY_B:
+            sprite->invisible = TRUE;
+            break;
+        default: 
+            sprite->invisible = FALSE;
+            break;
+    }
 }
 
 static void SiliconSwap_CreatePlayerCursorSprite(void)
@@ -818,7 +970,7 @@ static enum BattleSide SiliconSwap_GetSideFromCursor(void)
 
 static u32 SiliconSwap_GetCursorXYFromPosition(u32 position, u32 axis)
 {
-    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE;
+    enum SiliconSwapStates initalState = (SiliconFrontier_ShouldFactoryResetParty()) ? SILICONSWAP_STATE_RESET_MESSAGE_PLAYER : SILICONSWAP_STATE_BATTLE_MESSAGE_PLAYER;
 
     if (initalState <= SILICONSWAP_STATE_RESET_COMPLETE)
         return conventionResetMonIconCoordinates[position][axis];
@@ -851,4 +1003,10 @@ static u32 SiliconSwap_GetMonXYFromPosition(u32 position, u32 axis)
 {
     return conventionResetMonIconCoordinates[position][axis];
     return SiliconSwap_GetCursorXYFromPosition(position,axis);
+}
+
+static void SiliconSwap_DestroyMsgboxWindow(void)
+{
+    ClearDialogWindowAndFrameToTransparent(WIN_SILICONSWAP_MSGBOX,TRUE);
+    ClearWindowCopyToVram(WIN_SILICONSWAP_MSGBOX_TOP);
 }
